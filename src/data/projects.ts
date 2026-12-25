@@ -6,6 +6,8 @@ export interface ProjectItem {
   approach: string;
   result: string;
   tools: string[];
+  /** Replace 'TODO' with a live demo URL when available. */
+  demoUrl?: string;
   /** Replace 'TODO' with a public repository URL when available. */
   repoUrl: string;
 }
@@ -20,6 +22,7 @@ export interface ProjectsSectionData {
     approach: string;
     result: string;
     tools: string;
+    demoLink: string;
     repoLink: string;
   };
   items: ProjectItem[];
@@ -28,7 +31,7 @@ export interface ProjectsSectionData {
 export const projectsSection: ProjectsSectionData = {
   heading: 'Projects',
   subheading:
-    'Selected bioinformatics and molecular data workflows presented in a Problem, Approach, and Result structure.',
+    'Selected bioinformatics, laboratory systems, and molecular data workflows presented in a Problem, Approach, and Result structure.',
   sampleBadge: 'SAMPLE',
   sampleDisclaimer:
     'Some cards below are sample placeholders illustrating the project layout.',
@@ -37,9 +40,24 @@ export const projectsSection: ProjectsSectionData = {
     approach: 'Approach',
     result: 'Result',
     tools: 'Tools',
+    demoLink: 'Live demo',
     repoLink: 'View repository'
   },
   items: [
+    {
+      id: 'lims-sample-simulation',
+      title: 'Laboratory Sample Management LIMS (Interactive Simulation)',
+      isSample: false,
+      problem:
+        'Tracking aliquoted biological specimens across freezer boxes, remaining volumes, freeze-thaw cycles, and role-restricted patient identifiers is error-prone when handled across disconnected spreadsheets.',
+      approach:
+        'Built a zero-dependency static LIMS prototype featuring automated 9×9 cryobox slot assignment, tube check-out and return with volume and freeze-thaw logging, live search, audit trails, and role-based views (Lab Officer vs. Researcher with masked identifiers) using synthetic client-side data.',
+      result:
+        'Published an interactive browser demo on GitHub Pages demonstrating traceable sample registration, storage mapping, and inventory auditing without exposing real clinical records.',
+      tools: ['LIMS', 'HTML5', 'CSS3', 'JavaScript', 'localStorage', 'GitHub Pages'],
+      demoUrl: 'https://mnawawii.github.io/lims-simulation/',
+      repoUrl: 'https://github.com/mnawawii/lims-simulation'
+    },
     {
       id: 'tngs-batch-rmarkdown-pipeline',
       title: 'TB Targeted NGS Batch Analysis & Resistance Grading Pipeline',
@@ -51,6 +69,7 @@ export const projectsSection: ProjectsSectionData = {
       result:
         'Delivered repeatable, SOP-traceable batch reports supporting targeted NGS analysis across 24+ processed samples without exposing patient-identifying information.',
       tools: ['R Markdown', 'R', 'Deeplex Myc-TB', 'Illumina MiSeq i100 Plus', 'WHO Catalogue v2'],
+      demoUrl: 'TODO',
       repoUrl: 'TODO'
     },
     {
@@ -64,6 +83,7 @@ export const projectsSection: ProjectsSectionData = {
       result:
         'Completed B.Sc. thesis at Universitas Padjadjaran establishing molecular barcode identifications of local T. laeviceps food plant taxa.',
       tools: ['ITS2', 'trnH-psbA', 'Sanger Sequencing', 'MEGA12', 'BioEdit', 'BLAST'],
+      demoUrl: 'TODO',
       repoUrl: 'TODO'
     },
     {
@@ -77,6 +97,7 @@ export const projectsSection: ProjectsSectionData = {
       result:
         'Validated taxonomy and standardized thousands of species records for Konsorsium Biologi Indonesia (KOBI) into interoperable Darwin Core tables.',
       tools: ['Darwin Core', 'Taxonomy Validation', 'Excel', 'QGIS'],
+      demoUrl: 'TODO',
       repoUrl: 'TODO'
     }
   ]
