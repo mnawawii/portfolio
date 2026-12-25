@@ -1,0 +1,238 @@
+---
+import { profile } from '../data/profile';
+import { getVisiblePublications } from '../data/publications';
+import { withBase } from '../utils/helpers';
+
+const hasPublications = getVisiblePublications().length > 0;
+const navItems = profile.navigation.filter(
+  (item) => !item.requiresPublications || hasPublications
+);
+const homeHref = withBase('/');
+---
+
+<header
+  id="top"
+  class="sticky top-0 z-40 border-b border-slate-200/80 bg-stone-50/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90"
+>
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+    <a
+      href={homeHref}
+      aria-label={profile.ui.brandAriaLabel}
+      class="flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-900 transition-colors duration-150 hover:text-teal-700 dark:text-slate-100 dark:hover:text-teal-400"
+    >
+      <span
+        class="inline-block h-2.5 w-2.5 rounded-full bg-teal-700 dark:bg-teal-400"
+        aria-hidden="true"
+      ></span>
+      <span>{profile.name}</span>
+    </a>
+
+    <div class="flex items-center gap-2 sm:gap-5">
+      <nav aria-label={profile.ui.navAriaLabel} class="hidden md:block">
+        <ul class="flex items-center gap-6">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-sm font-medium text-slate-600 transition-colors duration-150 hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label={profile.ui.themeToggleLabel}
+        aria-pressed="false"
+        data-dark-label={profile.ui.themeDarkLabel}
+        data-light-label={profile.ui.themeLightLabel}
+        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-150 hover:border-teal-700/40 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-teal-300"
+      >
+        <svg
+          class="h-4 w-4 hidden dark:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg
+          class="h-4 w-4 block dark:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <span id="theme-toggle-text" class="hidden sm:inline">
+          {profile.ui.themeDarkLabel}
+        </span>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={profile.ui.mobileMenuOpenLabel}
+        data-open-label={profile.ui.mobileMenuOpenLabel}
+        data-close-label={profile.ui.mobileMenuCloseLabel}
+        class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition-colors duration-150 hover:border-teal-700/40 hover:text-teal-700 md:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-teal-300"
+      >
+        <svg
+          id="mobile-menu-icon-open"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+        <svg
+          id="mobile-menu-icon-close"
+          class="hidden h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    aria-label={profile.ui.navAriaLabel}
+    hidden
+    class="border-t border-slate-200 bg-stone-50 px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100 hover:text-teal-700 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-teal-400"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var toggleBtn = document.getElementById('theme-toggle');
+    var toggleText = document.getElementById('theme-toggle-text');
+    var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function syncThemeUI(isDark) {
+      root.classList.toggle('dark', isDark);
+      root.style.colorScheme = isDark ? 'dark' : 'light';
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', String(isDark));
+        var darkLabel = toggleBtn.getAttribute('data-dark-label') || '';
+        var lightLabel = toggleBtn.getAttribute('data-light-label') || '';
+        if (toggleText) {
+          toggleText.textContent = isDark ? lightLabel : darkLabel;
+        }
+      }
+    }
+
+    syncThemeUI(root.classList.contains('dark'));
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        var nextIsDark = !root.classList.contains('dark');
+        try {
+          localStorage.setItem('theme', nextIsDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeUI(nextIsDark);
+      });
+    }
+
+    mediaQuery.addEventListener('change', function (event) {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch (e) {}
+      if (!stored) {
+        syncThemeUI(event.matches);
+      }
+    });
+
+    var menuBtn = document.getElementById('mobile-menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+    var openIcon = document.getElementById('mobile-menu-icon-open');
+    var closeIcon = document.getElementById('mobile-menu-icon-close');
+
+    function setMenuOpen(isOpen) {
+      if (!menuBtn || !mobileNav) return;
+      mobileNav.hidden = !isOpen;
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      var openLabel = menuBtn.getAttribute('data-open-label') || '';
+      var closeLabel = menuBtn.getAttribute('data-close-label') || '';
+      menuBtn.setAttribute('aria-label', isOpen ? closeLabel : openLabel);
+      if (openIcon) openIcon.classList.toggle('hidden', isOpen);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !isOpen);
+    }
+
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', function () {
+        setMenuOpen(mobileNav.hidden);
+      });
+
+      mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !mobileNav.hidden) {
+          setMenuOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  })();
+</script>

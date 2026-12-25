@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { withBase } from '../utils/helpers';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = profile.seo.title,
+  description = profile.seo.description
+} = Astro.props;
+
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? 'https://mnawawii.github.io'
+).toString();
+const faviconHref = withBase('favicon.svg');
+const ogImageUrl = new URL(
+  withBase(profile.seo.ogImage),
+  Astro.site ?? 'https://mnawawii.github.io'
+).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.seo.author} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={profile.seo.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={profile.seo.ogImageAlt} />
+
+    <!-- Twitter / Summary Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Prevent theme flash before paint -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (!stored && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col selection:bg-teal-200/70 selection:text-slate-900 dark:selection:bg-teal-800/70 dark:selection:text-slate-100">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white dark:focus:bg-teal-400 dark:focus:text-slate-950"
+    >
+      {profile.ui.skipToContent}
+    </a>
+    <slot />
+  </body>
+</html>
