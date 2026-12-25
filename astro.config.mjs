@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://mnawawii.github.io',
-  base: '/bioinfo-portfolio',
+  base: '/portfolio',
   vite: {
     plugins: [tailwindcss()]
   }
