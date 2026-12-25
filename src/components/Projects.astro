@@ -1,7 +1,7 @@
 ---
 import { projectsSection } from '../data/projects';
 import { profile } from '../data/profile';
-import { isTodo } from '../utils/helpers';
+import { isTodo, withBase } from '../utils/helpers';
 
 const hasSampleCards = projectsSection.items.some((item) => item.isSample);
 ---
@@ -37,6 +37,10 @@ const hasSampleCards = projectsSection.items.some((item) => item.isSample);
         projectsSection.items.map((project) => {
           const hasDemo = !isTodo(project.demoUrl);
           const hasRepo = !isTodo(project.repoUrl);
+          const preview = project.preview;
+          const hasInteractive = Boolean(
+            preview && !isTodo(preview.interactiveUrl)
+          );
           return (
             <article class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/70">
               <div class="flex flex-wrap items-start justify-between gap-3">
@@ -106,6 +110,66 @@ const hasSampleCards = projectsSection.items.some((item) => item.isSample);
                 )}
               </div>
 
+              {preview && (
+                <figure
+                  data-project-preview
+                  class="mt-5 overflow-hidden rounded-lg border border-slate-200 bg-stone-50 dark:border-slate-800 dark:bg-slate-950"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-100/80 px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span
+                        class="flex items-center gap-1.5 shrink-0"
+                        aria-hidden="true"
+                      >
+                        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+                        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+                        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+                      </span>
+                      <span class="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
+                        {preview.displayUrl}
+                      </span>
+                    </div>
+
+                    {hasInteractive && (
+                      <button
+                        type="button"
+                        data-preview-toggle
+                        aria-pressed="false"
+                        data-interactive-url={preview.interactiveUrl}
+                        data-iframe-title={preview.iframeTitle}
+                        data-label-interactive={
+                          projectsSection.labels.interactivePreview
+                        }
+                        data-label-static={projectsSection.labels.staticPreview}
+                        class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition-colors duration-150 hover:border-teal-700 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300"
+                      >
+                        {projectsSection.labels.interactivePreview}
+                      </button>
+                    )}
+                  </div>
+
+                  <div data-preview-stage class="bg-white">
+                    <img
+                      data-preview-image
+                      src={withBase(preview.imageSrc)}
+                      alt={preview.imageAlt}
+                      width="1009"
+                      height="622"
+                      loading="lazy"
+                      decoding="async"
+                      class="block h-auto w-full"
+                    />
+                    {hasInteractive && (
+                      <div data-preview-iframe-slot hidden class="w-full" />
+                    )}
+                  </div>
+
+                  <figcaption class="border-t border-slate-200 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                    {preview.caption}
+                  </figcaption>
+                </figure>
+              )}
+
               <dl class="mt-5 grid gap-5 md:grid-cols-3">
                 <div>
                   <dt class="font-mono text-xs font-medium tracking-wide text-teal-700 uppercase dark:text-teal-400">
@@ -154,3 +218,44 @@ const hasSampleCards = projectsSection.items.some((item) => item.isSample);
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    document
+      .querySelectorAll('[data-project-preview]')
+      .forEach(function (figure) {
+        var toggle = figure.querySelector('[data-preview-toggle]');
+        var img = figure.querySelector('[data-preview-image]');
+        var slot = figure.querySelector('[data-preview-iframe-slot]');
+        if (!toggle || !img || !slot) return;
+
+        toggle.addEventListener('click', function () {
+          var active = toggle.getAttribute('aria-pressed') === 'true';
+          var nextActive = !active;
+          toggle.setAttribute('aria-pressed', String(nextActive));
+          toggle.textContent = nextActive
+            ? toggle.getAttribute('data-label-static') || ''
+            : toggle.getAttribute('data-label-interactive') || '';
+
+          if (nextActive) {
+            if (!slot.querySelector('iframe')) {
+              var iframe = document.createElement('iframe');
+              iframe.src = toggle.getAttribute('data-interactive-url') || '';
+              iframe.title = toggle.getAttribute('data-iframe-title') || '';
+              iframe.className = 'block h-[540px] w-full border-0 sm:h-[640px]';
+              iframe.setAttribute(
+                'sandbox',
+                'allow-scripts allow-same-origin allow-forms'
+              );
+              slot.appendChild(iframe);
+            }
+            img.hidden = true;
+            slot.hidden = false;
+          } else {
+            slot.hidden = true;
+            img.hidden = false;
+          }
+        });
+      });
+  })();
+</script>

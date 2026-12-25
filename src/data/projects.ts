@@ -1,3 +1,12 @@
+export interface ProjectPreview {
+  imageSrc: string;
+  imageAlt: string;
+  caption: string;
+  displayUrl: string;
+  interactiveUrl?: string;
+  iframeTitle: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -6,6 +15,7 @@ export interface ProjectItem {
   approach: string;
   result: string;
   tools: string[];
+  preview?: ProjectPreview;
   /** Replace 'TODO' with a live demo URL when available. */
   demoUrl?: string;
   /** Replace 'TODO' with a public repository URL when available. */
@@ -24,6 +34,8 @@ export interface ProjectsSectionData {
     tools: string;
     demoLink: string;
     repoLink: string;
+    interactivePreview: string;
+    staticPreview: string;
   };
   items: ProjectItem[];
 }
@@ -41,13 +53,25 @@ export const projectsSection: ProjectsSectionData = {
     result: 'Result',
     tools: 'Tools',
     demoLink: 'Live demo',
-    repoLink: 'View repository'
+    repoLink: 'View repository',
+    interactivePreview: 'Interactive preview',
+    staticPreview: 'Static preview'
   },
   items: [
     {
       id: 'lims-sample-simulation',
       title: 'Laboratory Sample Management LIMS (Interactive Simulation)',
       isSample: false,
+      preview: {
+        imageSrc: 'images/lims-ui-preview.webp',
+        imageAlt:
+          'Screenshot of the LIMS Sample Management interface showing the 9x9 freezer cryobox map (BOX-PLS-001) and selected aliquot tube details (S-26-0001-A1) with status, remaining volume, and freeze-thaw count',
+        caption:
+          'Cryobox storage map (9×9 grid) and aliquot inspection view using synthetic sample data. Switch to Interactive preview to test registration, check-out, and role views directly.',
+        displayUrl: 'mnawawii.github.io/lims-simulation',
+        interactiveUrl: 'https://mnawawii.github.io/lims-simulation/',
+        iframeTitle: 'Interactive LIMS Sample Management Simulation'
+      },
       problem:
         'Tracking aliquoted biological specimens across freezer boxes, remaining volumes, freeze-thaw cycles, and role-restricted patient identifiers is error-prone when handled across disconnected spreadsheets.',
       approach:
