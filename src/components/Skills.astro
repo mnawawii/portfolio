@@ -20,10 +20,15 @@ import { skillsSection } from '../data/skills';
       </p>
     </div>
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    <div class="mt-8 grid gap-5 md:grid-cols-6">
       {
-        skillsSection.categories.map((category) => (
-          <article class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/70">
+        skillsSection.categories.map((category, index) => (
+          <article
+            class:list={[
+              'rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/70',
+              index < 3 ? 'md:col-span-2' : 'md:col-span-3'
+            ]}
+          >
             <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
               {category.name}
             </h3>

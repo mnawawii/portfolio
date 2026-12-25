@@ -6,7 +6,7 @@ export interface ProjectItem {
   approach: string;
   result: string;
   tools: string[];
-  /** Replace 'TODO' with a public repository URL when ready. */
+  /** Replace 'TODO' with a public repository URL when available. */
   repoUrl: string;
 }
 
@@ -28,10 +28,10 @@ export interface ProjectsSectionData {
 export const projectsSection: ProjectsSectionData = {
   heading: 'Projects',
   subheading:
-    'Structured case studies following a Problem, Approach, and Result format.',
+    'Selected bioinformatics and molecular data workflows presented in a Problem, Approach, and Result structure.',
   sampleBadge: 'SAMPLE',
   sampleDisclaimer:
-    'The cards below are sample placeholders illustrating the project layout. Real project details and public repositories will replace them once documented.',
+    'Some cards below are sample placeholders illustrating the project layout.',
   labels: {
     problem: 'Problem',
     approach: 'Approach',
@@ -41,42 +41,42 @@ export const projectsSection: ProjectsSectionData = {
   },
   items: [
     {
-      id: 'sample-qpcr-assay-qc',
-      title: 'qPCR Primer & Probe Screening Checklist',
-      isSample: true,
+      id: 'tngs-batch-rmarkdown-pipeline',
+      title: 'TB Targeted NGS Batch Analysis & Resistance Grading Pipeline',
+      isSample: false,
       problem:
-        'TODO: Document a concrete primer/probe design bottleneck, such as checking melting temperature balance, dimer risk, and target specificity across candidate regions before wet-lab ordering.',
+        'Consolidating Deeplex Myc-TB outputs, Illumina MiSeq i100 Plus run summaries, and laboratory spreadsheets manually across targeted NGS batches is time-consuming and prone to transcription inconsistencies.',
       approach:
-        'TODO: Describe the reproducible screening workflow combining sequence alignment, thermodynamic parameter checks, and structured SOP summary tables.',
+        'Built an automated R Markdown pipeline that ingests Deeplex reports, sequencing summaries, and structured Excel sheets, then maps detected variants to drug-resistance grades following the WHO mutation catalogue (2nd edition).',
       result:
-        'TODO: Summarize the verifiable outcome (for example, standardized design review checklists and reduced manual verification steps without exposing unpublished assay data).',
-      tools: ['qPCR Design', 'Sanger QC', 'GLP/SOP'],
+        'Delivered repeatable, SOP-traceable batch reports supporting targeted NGS analysis across 24+ processed samples without exposing patient-identifying information.',
+      tools: ['R Markdown', 'R', 'Deeplex Myc-TB', 'Illumina MiSeq i100 Plus', 'WHO Catalogue v2'],
       repoUrl: 'TODO'
     },
     {
-      id: 'sample-dna-barcoding-dwc',
-      title: 'Plant DNA Barcoding & Darwin Core Curation',
-      isSample: true,
+      id: 'stingless-bee-dna-barcoding',
+      title: 'Stingless Bee Food Plant DNA Barcoding (Undergraduate Thesis)',
+      isSample: false,
       problem:
-        'TODO: Describe a biodiversity metadata challenge where Sanger barcode traces and voucher records use inconsistent taxonomic or collection fields across spreadsheets.',
+        'Identifying floral food sources of the stingless bee (Tetragonula laeviceps Smith, 1857) in Sumedang Regency, West Java requires reliable molecular taxonomy beyond morphological inspection alone.',
       approach:
-        'TODO: Outline the sequence quality trimming, consensus review, and metadata normalization pipeline mapping fields to the Darwin Core standard.',
+        'Applied dual-locus plant DNA barcoding targeting ITS2 and trnH-psbA markers, combining wet-lab DNA extraction, PCR, and Sanger sequencing with sequence editing, alignment, and taxonomic verification.',
       result:
-        'TODO: Report the clean curated schema and validation checks ready for repository submission or public biodiversity catalogs.',
-      tools: ['Plant DNA Barcoding', 'Sanger Sequencing', 'Darwin Core'],
+        'Completed B.Sc. thesis at Universitas Padjadjaran establishing molecular barcode identifications of local T. laeviceps food plant taxa.',
+      tools: ['ITS2', 'trnH-psbA', 'Sanger Sequencing', 'MEGA12', 'BioEdit', 'BLAST'],
       repoUrl: 'TODO'
     },
     {
-      id: 'sample-sequencing-qc-report',
-      title: 'Sequencing Run QC Summary Template',
-      isSample: true,
+      id: 'kobi-darwin-core-curation',
+      title: 'Biodiversity Occurrence Curation in Darwin Core (KOBI)',
+      isSample: false,
       problem:
-        'TODO: Describe the need for a concise, standardized quality summary across Illumina MiSeq/NextSeq runs to support routine laboratory review.',
+        'Multi-source Indonesian biodiversity records frequently contain inconsistent taxonomic nomenclature and non-standard spreadsheet schemas, hindering downstream aggregation and reuse.',
       approach:
-        'TODO: Detail the lightweight parsing and reporting workflow that aggregates non-sensitive run-level metrics into an auditable static report.',
+        'Audited species names against authoritative taxonomic references and mapped heterogeneous occurrence attributes into standardized Darwin Core fields.',
       result:
-        'TODO: Present the resulting reproducible QC summary format designed for clear handoff between wet-lab and bioinformatics review.',
-      tools: ['Illumina MiSeq/NextSeq', 'Static Web', 'GLP/SOP'],
+        'Validated taxonomy and standardized thousands of species records for Konsorsium Biologi Indonesia (KOBI) into interoperable Darwin Core tables.',
+      tools: ['Darwin Core', 'Taxonomy Validation', 'Excel', 'QGIS'],
       repoUrl: 'TODO'
     }
   ]

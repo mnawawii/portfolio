@@ -2,8 +2,8 @@
   <rect width="1200" height="630" fill="#0f172a"/>
   <rect x="64" y="64" width="1072" height="502" rx="24" fill="#111827" stroke="#1e293b" stroke-width="2"/>
   <rect x="112" y="124" width="64" height="6" rx="3" fill="#2dd4bf"/>
-  <text x="112" y="218" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="700">Muhamad</text>
-  <text x="112" y="278" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="500">Biomolecular Analyst · RC3ID, Universitas Padjadjaran</text>
-  <text x="112" y="346" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="24">Molecular Biology · Sequencing · qPCR Assay Design · Bioinformatics</text>
+  <text x="112" y="218" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="60" font-weight="700">Muhamad Nawawi</text>
+  <text x="112" y="278" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="500">Biomolecular Analyst · RC3ID, Universitas Padjadjaran</text>
+  <text x="112" y="346" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="24">Molecular Biology · Illumina WGS &amp; tNGS · TB Bioinformatics</text>
   <text x="112" y="492" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="22">mnawawii.github.io/bioinfo-portfolio</text>
 </svg>
