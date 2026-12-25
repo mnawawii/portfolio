@@ -1,0 +1,689 @@
+---
+import type { PipelinePreviewData } from '../data/projects';
+import { withBase } from '../utils/helpers';
+
+interface Props {
+  projectId: string;
+  preview: PipelinePreviewData;
+}
+
+const { projectId, preview } = Astro.props;
+const multiqcUrl = withBase(preview.multiqcPath);
+const baseId = `${projectId}-preview`;
+const archTabId = `${baseId}-tab-architecture`;
+const multiqcTabId = `${baseId}-tab-multiqc`;
+const vcfTabId = `${baseId}-tab-vcf`;
+const archPanelId = `${baseId}-panel-architecture`;
+const multiqcPanelId = `${baseId}-panel-multiqc`;
+const vcfPanelId = `${baseId}-panel-vcf`;
+---
+
+<figure
+  id={baseId}
+  data-pipeline-preview
+  class="mt-5 scroll-mt-24 overflow-hidden rounded-lg border border-slate-200 bg-stone-50 dark:border-slate-800 dark:bg-slate-950"
+>
+  <!-- Top chrome & tab bar -->
+  <div
+    class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-100/80 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900"
+  >
+    <div class="flex min-w-0 items-center gap-2.5">
+      <span class="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+      </span>
+      <span class="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
+        {preview.displayPath}
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div
+        role="tablist"
+        aria-label="Pipeline preview sections"
+        class="inline-flex flex-wrap rounded-md border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-950"
+      >
+        <button
+          id={archTabId}
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls={archPanelId}
+          data-pipeline-tab="architecture"
+          class="rounded px-2.5 py-1 font-mono text-xs font-medium transition-colors duration-150 bg-teal-700 text-white dark:bg-teal-400 dark:text-slate-950"
+        >
+          Workflow Architecture
+        </button>
+        <button
+          id={multiqcTabId}
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls={multiqcPanelId}
+          data-pipeline-tab="multiqc"
+          class="rounded px-2.5 py-1 font-mono text-xs font-medium transition-colors duration-150 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+        >
+          Live MultiQC Report
+        </button>
+        <button
+          id={vcfTabId}
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls={vcfPanelId}
+          data-pipeline-tab="vcf"
+          class="rounded px-2.5 py-1 font-mono text-xs font-medium transition-colors duration-150 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+        >
+          VCF Validation (5/5)
+        </button>
+      </div>
+
+      <a
+        href={multiqcUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition-colors duration-150 hover:border-teal-700 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300"
+      >
+        <span>Open Fullscreen</span>
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 3h6v6" />
+          <path d="M10 14 21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Tab 1: Workflow Architecture -->
+  <div
+    id={archPanelId}
+    role="tabpanel"
+    aria-labelledby={archTabId}
+    data-pipeline-panel="architecture"
+    class="bg-white p-4 sm:p-6 dark:bg-slate-950"
+  >
+    <div class="overflow-x-auto">
+      <svg
+        viewBox="0 0 960 270"
+        class="mx-auto block h-auto w-full min-w-[680px]"
+        role="img"
+        aria-label="Variant calling workflow architecture: Raw FASTQ feeds FastQC and fastp; fastp and reference genome feed BWA-MEM and Samtools; aligned BAM feeds BCFtools Call and Filter producing filtered VCF; all QC metrics aggregate into MultiQC."
+      >
+        <defs>
+          <marker
+            id={`${baseId}-arrow`}
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="fill-teal-700 dark:fill-teal-400" />
+          </marker>
+          <marker
+            id={`${baseId}-arrow-qc`}
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="fill-slate-400 dark:fill-slate-500" />
+          </marker>
+        </defs>
+
+        <!-- Primary data-flow edges -->
+        <path
+          d="M 155 110 L 200 110"
+          fill="none"
+          stroke-width="2"
+          class="stroke-teal-700 dark:stroke-teal-400"
+          marker-end={`url(#${baseId}-arrow)`}
+        />
+        <path
+          d="M 155 92 L 178 92 L 178 46 L 200 46"
+          fill="none"
+          stroke-width="1.75"
+          stroke-dasharray="4 3"
+          class="stroke-slate-400 dark:stroke-slate-500"
+          marker-end={`url(#${baseId}-arrow-qc)`}
+        />
+        <path
+          d="M 355 110 L 405 110"
+          fill="none"
+          stroke-width="2"
+          class="stroke-teal-700 dark:stroke-teal-400"
+          marker-end={`url(#${baseId}-arrow)`}
+        />
+        <path
+          d="M 575 110 L 620 110"
+          fill="none"
+          stroke-width="2"
+          class="stroke-teal-700 dark:stroke-teal-400"
+          marker-end={`url(#${baseId}-arrow)`}
+        />
+        <path
+          d="M 785 110 L 820 110"
+          fill="none"
+          stroke-width="2"
+          class="stroke-teal-700 dark:stroke-teal-400"
+          marker-end={`url(#${baseId}-arrow)`}
+        />
+
+        <!-- Reference genome edge -->
+        <path
+          d="M 490 198 L 490 156"
+          fill="none"
+          stroke-width="1.75"
+          class="stroke-teal-700 dark:stroke-teal-400"
+          marker-end={`url(#${baseId}-arrow)`}
+        />
+        <path
+          d="M 555 224 L 702 224 L 702 156"
+          fill="none"
+          stroke-width="1.75"
+          class="stroke-teal-700 dark:stroke-teal-400"
+          marker-end={`url(#${baseId}-arrow)`}
+        />
+
+        <!-- QC aggregation dashed edges to MultiQC -->
+        <path
+          d="M 355 46 L 882 46 L 882 178"
+          fill="none"
+          stroke-width="1.5"
+          stroke-dasharray="4 3"
+          class="stroke-slate-400 dark:stroke-slate-500"
+          marker-end={`url(#${baseId}-arrow-qc)`}
+        />
+        <path
+          d="M 278 148 L 278 170 L 846 170 L 846 178"
+          fill="none"
+          stroke-width="1.5"
+          stroke-dasharray="4 3"
+          class="stroke-slate-400 dark:stroke-slate-500"
+          marker-end={`url(#${baseId}-arrow-qc)`}
+        />
+        <path
+          d="M 520 148 L 520 170"
+          fill="none"
+          stroke-width="1.5"
+          stroke-dasharray="4 3"
+          class="stroke-slate-400 dark:stroke-slate-500"
+        />
+        <path
+          d="M 730 148 L 730 170"
+          fill="none"
+          stroke-width="1.5"
+          stroke-dasharray="4 3"
+          class="stroke-slate-400 dark:stroke-slate-500"
+        />
+
+        <!-- Node 1: Raw FASTQ -->
+        <g transform="translate(15, 72)">
+          <rect
+            width="140"
+            height="76"
+            rx="10"
+            class="fill-stone-50 stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700"
+            stroke-width="1.5"
+          />
+          <text
+            x="70"
+            y="26"
+            text-anchor="middle"
+            class="fill-teal-700 font-mono text-[10px] font-semibold uppercase dark:fill-teal-400"
+          >
+            Input
+          </text>
+          <text
+            x="70"
+            y="45"
+            text-anchor="middle"
+            class="fill-slate-900 text-[13px] font-semibold dark:fill-slate-100"
+          >
+            Raw FASTQ
+          </text>
+          <text
+            x="70"
+            y="62"
+            text-anchor="middle"
+            class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
+          >
+            PE R1/R2 + CSV
+          </text>
+        </g>
+
+        <!-- Node 2a: FastQC -->
+        <g transform="translate(205, 16)">
+          <rect
+            width="150"
+            height="58"
+            rx="10"
+            class="fill-slate-50 stroke-slate-300 dark:fill-slate-900/80 dark:stroke-slate-700"
+            stroke-width="1.5"
+          />
+          <text
+            x="75"
+            y="25"
+            text-anchor="middle"
+            class="fill-slate-900 text-[12px] font-semibold dark:fill-slate-100"
+          >
+            FastQC
+          </text>
+          <text
+            x="75"
+            y="43"
+            text-anchor="middle"
+            class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
+          >
+            Raw Read QC
+          </text>
+        </g>
+
+        <!-- Node 2b: fastp -->
+        <g transform="translate(205, 82)">
+          <rect
+            width="150"
+            height="66"
+            rx="10"
+            class="fill-teal-50/70 stroke-teal-700/40 dark:fill-teal-950/40 dark:stroke-teal-400/40"
+            stroke-width="1.5"
+          />
+          <text
+            x="75"
+            y="24"
+            text-anchor="middle"
+            class="fill-teal-700 font-mono text-[10px] font-semibold uppercase dark:fill-teal-400"
+          >
+            Trim &amp; Filter
+          </text>
+          <text
+            x="75"
+            y="43"
+            text-anchor="middle"
+            class="fill-slate-900 text-[13px] font-semibold dark:fill-slate-100"
+          >
+            fastp
+          </text>
+          <text
+            x="75"
+            y="58"
+            text-anchor="middle"
+            class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
+          >
+            Q20 · PE Adapters
+          </text>
+        </g>
+
+        <!-- Node 3: BWA-MEM + Samtools -->
+        <g transform="translate(410, 72)">
+          <rect
+            width="165"
+            height="76"
+            rx="10"
+            class="fill-teal-50/70 stroke-teal-700/40 dark:fill-teal-950/40 dark:stroke-teal-400/40"
+            stroke-width="1.5"
+          />
+          <text
+            x="82.5"
+            y="24"
+            text-anchor="middle"
+            class="fill-teal-700 font-mono text-[10px] font-semibold uppercase dark:fill-teal-400"
+          >
+            Alignment
+          </text>
+          <text
+            x="82.5"
+            y="44"
+            text-anchor="middle"
+            class="fill-slate-900 text-[13px] font-semibold dark:fill-slate-100"
+          >
+            BWA-MEM + Samtools
+          </text>
+          <text
+            x="82.5"
+            y="62"
+            text-anchor="middle"
+            class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
+          >
+            Align · Sort · Index
+          </text>
+        </g>
+
+        <!-- Node 3b: Reference Genome -->
+        <g transform="translate(425, 200)">
+          <rect
+            width="130"
+            height="48"
+            rx="8"
+            class="fill-stone-50 stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700"
+            stroke-width="1.5"
+          />
+          <text
+            x="65"
+            y="22"
+            text-anchor="middle"
+            class="fill-slate-900 text-[12px] font-semibold dark:fill-slate-100"
+          >
+            Reference Genome
+          </text>
+          <text
+            x="65"
+            y="38"
+            text-anchor="middle"
+            class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
+          >
+            ref.fa + BWA/FAI
+          </text>
+        </g>
+
+        <!-- Node 4: BCFtools Call/Filter -->
+        <g transform="translate(625, 72)">
+          <rect
+            width="160"
+            height="76"
+            rx="10"
+            class="fill-teal-50/70 stroke-teal-700/40 dark:fill-teal-950/40 dark:stroke-teal-400/40"
+            stroke-width="1.5"
+          />
+          <text
+            x="80"
+            y="24"
+            text-anchor="middle"
+            class="fill-teal-700 font-mono text-[10px] font-semibold uppercase dark:fill-teal-400"
+          >
+            Variant Calling
+          </text>
+          <text
+            x="80"
+            y="44"
+            text-anchor="middle"
+            class="fill-slate-900 text-[13px] font-semibold dark:fill-slate-100"
+          >
+            BCFtools Call/Filter
+          </text>
+          <text
+            x="80"
+            y="62"
+            text-anchor="middle"
+            class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
+          >
+            mpileup · QUAL≥20 · DP≥5
+          </text>
+        </g>
+
+        <!-- Node 5a: Filtered VCF -->
+        <g transform="translate(825, 76)">
+          <rect
+            width="120"
+            height="68"
+            rx="10"
+            class="fill-emerald-50/80 stroke-emerald-600/50 dark:fill-emerald-950/40 dark:stroke-emerald-400/50"
+            stroke-width="1.5"
+          />
+          <text
+            x="60"
+            y="24"
+            text-anchor="middle"
+            class="fill-emerald-700 font-mono text-[10px] font-semibold uppercase dark:fill-emerald-400"
+          >
+            Output
+          </text>
+          <text
+            x="60"
+            y="43"
+            text-anchor="middle"
+            class="fill-slate-900 text-[13px] font-semibold dark:fill-slate-100"
+          >
+            Filtered VCF
+          </text>
+          <text
+            x="60"
+            y="58"
+            text-anchor="middle"
+            class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
+          >
+            .vcf.gz + .tbi
+          </text>
+        </g>
+
+        <!-- Node 5b: MultiQC Report -->
+        <g transform="translate(825, 182)">
+          <rect
+            width="120"
+            height="68"
+            rx="10"
+            class="fill-emerald-50/80 stroke-emerald-600/50 dark:fill-emerald-950/40 dark:stroke-emerald-400/50"
+            stroke-width="1.5"
+          />
+          <text
+            x="60"
+            y="24"
+            text-anchor="middle"
+            class="fill-emerald-700 font-mono text-[10px] font-semibold uppercase dark:fill-emerald-400"
+          >
+            Report
+          </text>
+          <text
+            x="60"
+            y="43"
+            text-anchor="middle"
+            class="fill-slate-900 text-[13px] font-semibold dark:fill-slate-100"
+          >
+            MultiQC
+          </text>
+          <text
+            x="60"
+            y="58"
+            text-anchor="middle"
+            class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
+          >
+            Aggregated QC
+          </text>
+        </g>
+      </svg>
+    </div>
+
+    <div
+      class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-3 font-mono text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400"
+    >
+      <span>Containers: pinned BioContainers (<code class="text-slate-800 dark:text-slate-200">quay.io/biocontainers</code>)</span>
+      <span class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+        <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+        100% mapped (6,666/6,666 reads) · 5/5 SNPs verified in CI
+      </span>
+    </div>
+  </div>
+
+  <!-- Tab 2: Live MultiQC Report Preview -->
+  <div
+    id={multiqcPanelId}
+    role="tabpanel"
+    aria-labelledby={multiqcTabId}
+    data-pipeline-panel="multiqc"
+    hidden
+    class="bg-white dark:bg-slate-950"
+  >
+    <div
+      class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400"
+    >
+      <span>
+        Interactive MultiQC v1.35 report aggregating FastQC, fastp, Samtools, and BCFtools metrics.
+      </span>
+      <a
+        href={multiqcUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-2 hover:text-teal-800 dark:text-teal-400 dark:decoration-teal-400/40 dark:hover:text-teal-300"
+      >
+        Open Fullscreen ↗
+      </a>
+    </div>
+    <iframe
+      data-multiqc-iframe
+      data-src={multiqcUrl}
+      title={preview.iframeTitle}
+      class="block min-h-[600px] h-[640px] w-full border-0 bg-white"
+      loading="lazy"
+    />
+    <noscript>
+      <div class="p-6 text-center text-sm text-slate-600 dark:text-slate-300">
+        <a
+          href={multiqcUrl}
+          class="font-medium text-teal-700 underline dark:text-teal-400"
+        >
+          Open the static MultiQC report directly
+        </a>
+      </div>
+    </noscript>
+  </div>
+
+  <!-- Tab 3: VCF Validation Output -->
+  <div
+    id={vcfPanelId}
+    role="tabpanel"
+    aria-labelledby={vcfTabId}
+    data-pipeline-panel="vcf"
+    hidden
+    class="bg-slate-950 p-4 text-slate-100 sm:p-5"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+      <div class="font-mono text-xs text-slate-300">
+        <span class="text-teal-400 select-none">$ </span>
+        <span>{preview.vcfCommand}</span>
+      </div>
+      <span
+        class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-300"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+        {preview.validationBadge}
+      </span>
+    </div>
+
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full border-collapse text-left font-mono text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-slate-400">
+            <th scope="col" class="py-2 pr-4 font-medium">CHROM</th>
+            <th scope="col" class="py-2 pr-4 font-medium">POS</th>
+            <th scope="col" class="py-2 pr-4 font-medium">REF</th>
+            <th scope="col" class="py-2 pr-4 font-medium">ALT</th>
+            <th scope="col" class="py-2 pr-4 font-medium">QUAL</th>
+            <th scope="col" class="py-2 pr-4 font-medium">DP</th>
+            <th scope="col" class="py-2 pr-4 font-medium">GT</th>
+            <th scope="col" class="py-2 font-medium">FILTER</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80">
+          {
+            preview.variants.map((v) => (
+              <tr class="transition-colors hover:bg-slate-900/70">
+                <td class="py-2.5 pr-4 text-slate-200">{v.chrom}</td>
+                <td class="py-2.5 pr-4 text-slate-100">{v.pos.toLocaleString('en-US')}</td>
+                <td class="py-2.5 pr-4">
+                  <span class="inline-block rounded bg-slate-800 px-1.5 py-0.5 text-slate-200">
+                    {v.ref}
+                  </span>
+                </td>
+                <td class="py-2.5 pr-4">
+                  <span class="inline-block rounded bg-teal-500/15 px-1.5 py-0.5 font-semibold text-teal-300">
+                    {v.alt}
+                  </span>
+                </td>
+                <td class="py-2.5 pr-4 text-slate-200">{v.qual.toFixed(1)}</td>
+                <td class="py-2.5 pr-4 text-slate-200">{v.dp}x</td>
+                <td class="py-2.5 pr-4 text-amber-300">{v.gt}</td>
+                <td class="py-2.5">
+                  <span class="inline-block rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[11px] text-emerald-300">
+                    {v.filter}
+                  </span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-3 border-t border-slate-800 pt-2.5 font-mono text-[11px] text-slate-400">
+      {preview.validationSummary}
+    </p>
+  </div>
+
+  <figcaption
+    class="border-t border-slate-200 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400"
+  >
+    {preview.caption}
+  </figcaption>
+</figure>
+
+<script is:inline>
+  (function () {
+    document
+      .querySelectorAll('[data-pipeline-preview]')
+      .forEach(function (container) {
+        if (container.getAttribute('data-pipeline-bound') === 'true') return;
+        container.setAttribute('data-pipeline-bound', 'true');
+
+        var tabs = container.querySelectorAll('[data-pipeline-tab]');
+        var panels = container.querySelectorAll('[data-pipeline-panel]');
+        var activeClasses = [
+          'bg-teal-700',
+          'text-white',
+          'dark:bg-teal-400',
+          'dark:text-slate-950'
+        ];
+        var inactiveClasses = [
+          'text-slate-600',
+          'hover:text-slate-900',
+          'dark:text-slate-300',
+          'dark:hover:text-white'
+        ];
+
+        function activate(tabName) {
+          tabs.forEach(function (btn) {
+            var isSelected = btn.getAttribute('data-pipeline-tab') === tabName;
+            btn.setAttribute('aria-selected', String(isSelected));
+            activeClasses.forEach(function (c) {
+              btn.classList.toggle(c, isSelected);
+            });
+            inactiveClasses.forEach(function (c) {
+              btn.classList.toggle(c, !isSelected);
+            });
+          });
+
+          panels.forEach(function (panel) {
+            var match = panel.getAttribute('data-pipeline-panel') === tabName;
+            panel.hidden = !match;
+            if (match && tabName === 'multiqc') {
+              var iframe = panel.querySelector('[data-multiqc-iframe]');
+              if (iframe && !iframe.getAttribute('src')) {
+                iframe.setAttribute(
+                  'src',
+                  iframe.getAttribute('data-src') || ''
+                );
+              }
+            }
+          });
+        }
+
+        tabs.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activate(btn.getAttribute('data-pipeline-tab'));
+          });
+        });
+      });
+  })();
+</script>

@@ -2,6 +2,7 @@
 import { projectsSection } from '../data/projects';
 import { profile } from '../data/profile';
 import { isTodo, withBase } from '../utils/helpers';
+import PipelinePreview from './PipelinePreview.astro';
 
 const hasSampleCards = projectsSection.items.some((item) => item.isSample);
 ---
@@ -36,22 +37,33 @@ const hasSampleCards = projectsSection.items.some((item) => item.isSample);
       {
         projectsSection.items.map((project) => {
           const hasDemo = !isTodo(project.demoUrl);
+          const isInternalDemo = Boolean(
+            hasDemo && project.demoUrl?.startsWith('#')
+          );
           const hasRepo = !isTodo(project.repoUrl);
           const preview = project.preview;
+          const pipelinePreview = project.pipelinePreview;
           const hasInteractive = Boolean(
             preview && !isTodo(preview.interactiveUrl)
           );
           return (
             <article class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/70">
               <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                    {project.title}
-                  </h3>
-                  {project.isSample && (
-                    <span class="rounded border border-teal-700/30 bg-teal-700/10 px-2 py-0.5 font-mono text-xs font-semibold tracking-wide text-teal-800 dark:border-teal-400/30 dark:bg-teal-400/15 dark:text-teal-300">
-                      {projectsSection.sampleBadge}
-                    </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                      {project.title}
+                    </h3>
+                    {project.isSample && (
+                      <span class="rounded border border-teal-700/30 bg-teal-700/10 px-2 py-0.5 font-mono text-xs font-semibold tracking-wide text-teal-800 dark:border-teal-400/30 dark:bg-teal-400/15 dark:text-teal-300">
+                        {projectsSection.sampleBadge}
+                      </span>
+                    )}
+                  </div>
+                  {project.summary && (
+                    <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {project.summary}
+                    </p>
                   )}
                 </div>
 
@@ -60,25 +72,49 @@ const hasSampleCards = projectsSection.items.some((item) => item.isSample);
                     {hasDemo && (
                       <a
                         href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={isInternalDemo ? undefined : '_blank'}
+                        rel={isInternalDemo ? undefined : 'noopener noreferrer'}
                         class="inline-flex items-center gap-1.5 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
                       >
-                        <span>{projectsSection.labels.demoLink}</span>
-                        <svg
-                          class="h-3.5 w-3.5"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M7 17 17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
-                        <span class="sr-only">{profile.ui.externalLinkHint}</span>
+                        <span>
+                          {isInternalDemo
+                            ? projectsSection.labels.previewLink
+                            : projectsSection.labels.demoLink}
+                        </span>
+                        {isInternalDemo ? (
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg>
+                        ) : (
+                          <>
+                            <svg
+                              class="h-3.5 w-3.5"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M7 17 17 7" />
+                              <path d="M7 7h10v10" />
+                            </svg>
+                            <span class="sr-only">
+                              {profile.ui.externalLinkHint}
+                            </span>
+                          </>
+                        )}
                       </a>
                     )}
 
@@ -109,6 +145,13 @@ const hasSampleCards = projectsSection.items.some((item) => item.isSample);
                   </div>
                 )}
               </div>
+
+              {pipelinePreview && (
+                <PipelinePreview
+                  projectId={project.id}
+                  preview={pipelinePreview}
+                />
+              )}
 
               {preview && (
                 <figure

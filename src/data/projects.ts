@@ -7,16 +7,40 @@ export interface ProjectPreview {
   iframeTitle: string;
 }
 
+export interface VcfVariantRow {
+  chrom: string;
+  pos: number;
+  ref: string;
+  alt: string;
+  qual: number;
+  dp: number;
+  gt: string;
+  filter: string;
+}
+
+export interface PipelinePreviewData {
+  displayPath: string;
+  multiqcPath: string;
+  iframeTitle: string;
+  caption: string;
+  vcfCommand: string;
+  validationBadge: string;
+  validationSummary: string;
+  variants: VcfVariantRow[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
+  summary?: string;
   isSample: boolean;
   problem: string;
   approach: string;
   result: string;
   tools: string[];
   preview?: ProjectPreview;
-  /** Replace 'TODO' with a live demo URL when available. */
+  pipelinePreview?: PipelinePreviewData;
+  /** Replace 'TODO' with a live demo URL or in-page preview anchor when available. */
   demoUrl?: string;
   /** Replace 'TODO' with a public repository URL when available. */
   repoUrl: string;
@@ -33,6 +57,7 @@ export interface ProjectsSectionData {
     result: string;
     tools: string;
     demoLink: string;
+    previewLink: string;
     repoLink: string;
     interactivePreview: string;
     staticPreview: string;
@@ -53,11 +78,99 @@ export const projectsSection: ProjectsSectionData = {
     result: 'Result',
     tools: 'Tools',
     demoLink: 'Live demo',
+    previewLink: 'Live preview',
     repoLink: 'View repository',
     interactivePreview: 'Interactive preview',
     staticPreview: 'Static preview'
   },
   items: [
+    {
+      id: 'nf-variant-calling',
+      title: 'Reproducible Variant Calling Pipeline (nf-variant-calling)',
+      summary:
+        'Modular Nextflow DSL2 + Biocontainers pipeline for paired-end WGS/WES variant calling with automated synthetic validation and CI/CD.',
+      isSample: false,
+      pipelinePreview: {
+        displayPath: 'mnawawii/nf-variant-calling · nextflow run main.nf -profile test,docker',
+        multiqcPath: 'previews/nf-variant-calling/multiqc_report.html',
+        iframeTitle: 'Interactive MultiQC Report for nf-variant-calling',
+        caption:
+          'Explore the DSL2 workflow DAG, inspect the static MultiQC v1.35 report generated from the synthetic test run, or verify the 5/5 recovered homozygous SNPs in the filtered VCF.',
+        vcfCommand: 'bcftools view -H results/variants/sample1.filtered.vcf.gz',
+        validationBadge: '5/5 Ground-Truth SNPs Recovered · 0 False Positives',
+        validationSummary:
+          'Synthetic 50 kb chr1 reference · 20.0x PE150 (3,333 pairs, seed 42) · 100.0% mapped · Validated automatically via GitHub Actions CI.',
+        variants: [
+          {
+            chrom: 'chr1',
+            pos: 5000,
+            ref: 'C',
+            alt: 'T',
+            qual: 225.4,
+            dp: 25,
+            gt: '1/1',
+            filter: 'PASS'
+          },
+          {
+            chrom: 'chr1',
+            pos: 15000,
+            ref: 'A',
+            alt: 'G',
+            qual: 225.4,
+            dp: 20,
+            gt: '1/1',
+            filter: 'PASS'
+          },
+          {
+            chrom: 'chr1',
+            pos: 25000,
+            ref: 'G',
+            alt: 'A',
+            qual: 225.4,
+            dp: 17,
+            gt: '1/1',
+            filter: 'PASS'
+          },
+          {
+            chrom: 'chr1',
+            pos: 35000,
+            ref: 'C',
+            alt: 'A',
+            qual: 225.4,
+            dp: 15,
+            gt: '1/1',
+            filter: 'PASS'
+          },
+          {
+            chrom: 'chr1',
+            pos: 45000,
+            ref: 'T',
+            alt: 'G',
+            qual: 225.4,
+            dp: 20,
+            gt: '1/1',
+            filter: 'PASS'
+          }
+        ]
+      },
+      problem:
+        'Ad-hoc shell scripts for paired-end short-read variant calling frequently suffer from unpinned tool versions, fragile environment dependencies, and a lack of automated ground-truth regression checks.',
+      approach:
+        'Engineered a modular Nextflow DSL2 pipeline pairing CSV samplesheet ingestion with version-pinned BioContainers (FastQC, fastp, BWA-MEM + Samtools, BCFtools, and MultiQC), a deterministic Python stdlib synthetic read generator with 5 planted homozygous SNPs, and GitHub Actions CI.',
+      result:
+        'Achieved 100% read alignment (6,666/6,666 properly paired reads) and 5/5 ground-truth SNP recovery with 0 false positives in automated Docker CI runs, outputting indexed VCFs and an interactive MultiQC report.',
+      tools: [
+        'Nextflow DSL2',
+        'Docker',
+        'BWA-MEM',
+        'BCFtools',
+        'FastQC',
+        'MultiQC',
+        'GitHub Actions'
+      ],
+      demoUrl: '#nf-variant-calling-preview',
+      repoUrl: 'https://github.com/mnawawii/nf-variant-calling'
+    },
     {
       id: 'lims-sample-simulation',
       title: 'Laboratory Sample Management LIMS (Interactive Simulation)',
