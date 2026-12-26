@@ -36,6 +36,7 @@ const hasSampleCards = projectsSection.items.some((item) => item.isSample);
     <div class="mt-8 space-y-6">
       {
         projectsSection.items.map((project) => {
+          const hasCaseStudy = !isTodo(project.caseStudyUrl);
           const hasDemo = !isTodo(project.demoUrl);
           const isInternalDemo = Boolean(
             hasDemo && project.demoUrl?.startsWith('#')
@@ -67,8 +68,30 @@ const hasSampleCards = projectsSection.items.some((item) => item.isSample);
                   )}
                 </div>
 
-                {(hasDemo || hasRepo) && (
+                {(hasCaseStudy || hasDemo || hasRepo) && (
                   <div class="flex flex-wrap items-center gap-4">
+                    {hasCaseStudy && project.caseStudyUrl && (
+                      <a
+                        href={withBase(project.caseStudyUrl)}
+                        class="inline-flex items-center gap-1.5 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
+                      >
+                        <span>{projectsSection.labels.caseStudyLink}</span>
+                        <svg
+                          class="h-3.5 w-3.5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </a>
+                    )}
+
                     {hasDemo && (
                       <a
                         href={project.demoUrl}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 492" width="820" height="492" role="img" aria-label="Mycobacterium tuberculosis lineage distribution across 30 isolates">
+<rect width="100%" height="100%" fill="#ffffff" rx="8"/>
+<text x="16" y="22" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600" fill="#0f172a">M. tuberculosis Sub-lineage Distribution (n = 30)</text>
+<text x="16" y="38" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">Main lineages: lineage1: 2 · lineage2: 9 · lineage4: 19</text>
+<text x="255" y="62" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage2.2.1</text>
+<rect x="265" y="50" width="485.0" height="16" rx="4" fill="#0f766e" fill-opacity="0.88"/>
+<text x="758.0" y="62" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">6</text>
+<text x="255" y="88" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.3.3</text>
+<rect x="265" y="76" width="242.5" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="515.5" y="88" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">3</text>
+<text x="255" y="114" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.1.2.1</text>
+<rect x="265" y="102" width="242.5" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="515.5" y="114" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">3</text>
+<text x="255" y="140" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.6.2.2</text>
+<rect x="265" y="128" width="161.7" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="434.7" y="140" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">2</text>
+<text x="255" y="166" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.3.4.2</text>
+<rect x="265" y="154" width="161.7" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="434.7" y="166" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">2</text>
+<text x="255" y="192" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage2.2.1.1</text>
+<rect x="265" y="180" width="161.7" height="16" rx="4" fill="#0f766e" fill-opacity="0.88"/>
+<text x="434.7" y="192" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">2</text>
+<text x="255" y="218" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.4.1.1</text>
+<rect x="265" y="206" width="161.7" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="434.7" y="218" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">2</text>
+<text x="255" y="244" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.2.2</text>
+<rect x="265" y="232" width="161.7" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="434.7" y="244" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">2</text>
+<text x="255" y="270" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.3.2</text>
+<rect x="265" y="258" width="80.8" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="353.8" y="270" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">1</text>
+<text x="255" y="296" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.3.2.1</text>
+<rect x="265" y="284" width="80.8" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="353.8" y="296" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">1</text>
+<text x="255" y="322" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage1.2.2.2</text>
+<rect x="265" y="310" width="80.8" height="16" rx="4" fill="#6366f1" fill-opacity="0.88"/>
+<text x="353.8" y="322" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">1</text>
+<text x="255" y="348" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.1.2.1;lineage4.3.3 (mixed)</text>
+<rect x="265" y="336" width="80.8" height="16" rx="4" fill="#dc2626" fill-opacity="0.88"/>
+<text x="353.8" y="348" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">1</text>
+<text x="255" y="374" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.8</text>
+<rect x="265" y="362" width="80.8" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="353.8" y="374" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">1</text>
+<text x="255" y="400" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage1.1.2</text>
+<rect x="265" y="388" width="80.8" height="16" rx="4" fill="#6366f1" fill-opacity="0.88"/>
+<text x="353.8" y="400" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">1</text>
+<text x="255" y="426" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage4.1.2</text>
+<rect x="265" y="414" width="80.8" height="16" rx="4" fill="#0284c7" fill-opacity="0.88"/>
+<text x="353.8" y="426" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">1</text>
+<text x="255" y="452" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#334155">lineage2.2.2</text>
+<rect x="265" y="440" width="80.8" height="16" rx="4" fill="#0f766e" fill-opacity="0.88"/>
+<text x="353.8" y="452" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#0f172a">1</text>
+</svg>

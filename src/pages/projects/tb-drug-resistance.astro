@@ -1,0 +1,840 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { withBase } from '../../utils/helpers';
+
+const repoUrl = 'https://github.com/mnawawii/tb-drug-resistance-pipeline';
+const projectsHomeHref = `${withBase('/')}#projects`;
+const reportHref = withBase('previews/tb-drug-resistance/tb_resistance_report.html');
+const figPerf = withBase('previews/tb-drug-resistance/performance_wilson_ci.svg');
+const figHeatmap = withBase('previews/tb-drug-resistance/resistance_heatmap.svg');
+const figLineage = withBase('previews/tb-drug-resistance/lineage_distribution.svg');
+const figQc = withBase('previews/tb-drug-resistance/qc_coverage_depth.svg');
+
+interface DrugMetric {
+  drug: string;
+  code: string;
+  n: number;
+  phenoR: number;
+  phenoS: number;
+  tp: number;
+  tn: number;
+  fp: number;
+  fn: number;
+  sens: string;
+  sensCi: string;
+  spec: string;
+  specCi: string;
+  ppv: string;
+  ppvCi: string;
+  npv: string;
+  npvCi: string;
+}
+
+const drugMetrics: DrugMetric[] = [
+  {
+    drug: 'Rifampicin',
+    code: 'RIF',
+    n: 29,
+    phenoR: 22,
+    phenoS: 7,
+    tp: 21,
+    tn: 5,
+    fp: 2,
+    fn: 1,
+    sens: '95.45%',
+    sensCi: '78.20–99.19',
+    spec: '71.43%',
+    specCi: '35.89–91.78',
+    ppv: '91.30%',
+    ppvCi: '73.20–97.58',
+    npv: '83.33%',
+    npvCi: '43.65–96.99'
+  },
+  {
+    drug: 'Isoniazid',
+    code: 'INH',
+    n: 29,
+    phenoR: 17,
+    phenoS: 12,
+    tp: 16,
+    tn: 10,
+    fp: 2,
+    fn: 1,
+    sens: '94.12%',
+    sensCi: '73.02–98.95',
+    spec: '83.33%',
+    specCi: '55.20–95.30',
+    ppv: '88.89%',
+    ppvCi: '67.20–96.90',
+    npv: '90.91%',
+    npvCi: '62.26–98.38'
+  },
+  {
+    drug: 'Ethambutol',
+    code: 'EMB',
+    n: 29,
+    phenoR: 16,
+    phenoS: 13,
+    tp: 14,
+    tn: 12,
+    fp: 1,
+    fn: 2,
+    sens: '87.50%',
+    sensCi: '63.98–96.50',
+    spec: '92.31%',
+    specCi: '66.69–98.63',
+    ppv: '93.33%',
+    ppvCi: '70.18–98.81',
+    npv: '85.71%',
+    npvCi: '60.06–95.99'
+  },
+  {
+    drug: 'Levofloxacin',
+    code: 'LEV',
+    n: 29,
+    phenoR: 8,
+    phenoS: 21,
+    tp: 7,
+    tn: 19,
+    fp: 2,
+    fn: 1,
+    sens: '87.50%',
+    sensCi: '52.91–97.76',
+    spec: '90.48%',
+    specCi: '71.09–97.35',
+    ppv: '77.78%',
+    ppvCi: '45.26–93.68',
+    npv: '95.00%',
+    npvCi: '76.39–99.11'
+  },
+  {
+    drug: 'Moxifloxacin',
+    code: 'MXF',
+    n: 29,
+    phenoR: 7,
+    phenoS: 22,
+    tp: 6,
+    tn: 19,
+    fp: 3,
+    fn: 1,
+    sens: '85.71%',
+    sensCi: '48.69–97.43',
+    spec: '86.36%',
+    specCi: '66.67–95.25',
+    ppv: '66.67%',
+    ppvCi: '35.42–87.94',
+    npv: '95.00%',
+    npvCi: '76.39–99.11'
+  },
+  {
+    drug: 'Amikacin',
+    code: 'AMI',
+    n: 29,
+    phenoR: 6,
+    phenoS: 23,
+    tp: 4,
+    tn: 22,
+    fp: 1,
+    fn: 2,
+    sens: '66.67%',
+    sensCi: '30.00–90.32',
+    spec: '95.65%',
+    specCi: '79.01–99.23',
+    ppv: '80.00%',
+    ppvCi: '37.55–96.38',
+    npv: '91.67%',
+    npvCi: '74.15–97.68'
+  }
+];
+
+interface DiscordantIsolate {
+  sampleId: string;
+  lineage: string;
+  depth: string;
+  drugs: string;
+  type: 'FP' | 'FN';
+  pdstSummary: string;
+  variants: string;
+  hypothesis: string;
+}
+
+const discordantIsolates: DiscordantIsolate[] = [
+  {
+    sampleId: 'ERR4796869',
+    lineage: 'lineage2.2.1',
+    depth: '90.0x',
+    drugs: 'RIF, INH, EMB, LEV, MXF, AMI (6/6)',
+    type: 'FP',
+    pdstSummary: 'Pan-susceptible pDST (RIF 0.12, INH <=0.025, EMB <=0.06, LEV <=0.12, MXF <=0.06, AMI <=0.25 mg/L)',
+    variants:
+      'rpoB p.Ser450Leu (82x, AF 1.00); katG p.Ser315Thr (90x, AF 1.00); inhA c.-777C>T (103x, AF 1.00); embB p.Gln497Arg (99x, AF 1.00); gyrA p.Asp94Gly (122x, AF 1.00); rrs n.1401A>G (63x, AF 0.22); eis c.-14C>T (118x, AF 0.62)',
+    hypothesis:
+      'Hypothesis: Sample swap or tube mislabeling between pDST culture and WGS DNA library (6/6 drugs inverted simultaneously across 5 independent canonical loci, with secondary heteroresistance at rrs/eis).'
+  },
+  {
+    sampleId: 'ERR4809063',
+    lineage: 'lineage4.4.1.1',
+    depth: '94.0x',
+    drugs: 'RIF, INH, EMB, LEV, MXF, AMI (6/6)',
+    type: 'FN',
+    pdstSummary: 'High-MIC XDR-TB pDST (RIF >4, INH >1.6, EMB >8, LEV >8, MXF >4, AMI >8, BDQ 2.0, LZD >2 mg/L)',
+    variants:
+      '0 drug-resistance variants across all 21 drugs in who_v3 (only lineage/Group 3 variants such as glpK c.1361dupA and rrs n.-187C>T)',
+    hypothesis:
+      'Hypothesis: Mirror-image sample swap or metadata mismatch pairing an extreme high-MIC XDR phenotype with a wild-type genome at 94x depth and 98.89% >=10x breadth.'
+  },
+  {
+    sampleId: 'ERR4813274',
+    lineage: 'lineage4.3.3',
+    depth: '132.0x',
+    drugs: 'RIF, INH (2/6)',
+    type: 'FP',
+    pdstSummary: 'Susceptible pDST (RIF 0.06 mg/L, INH 0.05 mg/L)',
+    variants:
+      'rpoB p.Ser450Leu (166x, AF 0.1988, Assoc w R); inhA c.-777C>T (115x, AF 0.1304, Assoc w R)',
+    hypothesis:
+      'Hypothesis: Sub-clonal heteroresistance or minor (~13–20%) cross-contamination detected by deep WGS (132x) that did not outgrow the ~80–87% susceptible majority on broth microdilution.'
+  },
+  {
+    sampleId: 'ERR4813953',
+    lineage: 'lineage4.1.2.1;lineage4.3.3 (mixed)',
+    depth: '108.0x',
+    drugs: 'EMB, AMI (2/6)',
+    type: 'FN',
+    pdstSummary: 'Resistant pDST (EMB 8.0 mg/L, AMI 2.0 mg/L)',
+    variants:
+      'EMB: embB p.Gln497Arg present in qc_fail_variants at 98x depth, AF 0.0918 (Assoc w R, just below TB-Profiler default 10% AF cutoff). AMI: rrs n.-187C>T (152x, AF 1.00, Uncertain).',
+    hypothesis:
+      'Hypothesis: Sub-threshold heteroresistance in a mixed/polyclonal infection (L4.1.2.1 + L4.3.3) for EMB (9.18% vs 10% AF filter), plus borderline AMI MIC one dilution above the 1.0 mg/L ECOFF.'
+  },
+  {
+    sampleId: 'ERR4798358',
+    lineage: 'lineage2.2.1',
+    depth: '103.0x',
+    drugs: 'LEV, MXF (2/6)',
+    type: 'FP',
+    pdstSummary: 'Susceptible FQ pDST in MDR-TB background (LEV 0.5 mg/L, MXF 0.25 mg/L)',
+    variants: 'gyrA p.Ala90Val (105x, AF 1.00, Assoc w R)',
+    hypothesis:
+      'Hypothesis: Low-level fluoroquinolone resistance variant (gyrA A90V) whose MIC frequently straddles or falls one dilution below the 1.0 mg/L broth microdilution ECOFF.'
+  },
+  {
+    sampleId: 'ERR4797695',
+    lineage: 'lineage2.2.1.1',
+    depth: '71.0x',
+    drugs: 'MXF (1/6; LEV is TP at 2.0 mg/L)',
+    type: 'FP',
+    pdstSummary: 'Borderline MXF pDST at 1.0 mg/L (exactly on the 1.0 mg/L ECOFF; LEV 2.0 mg/L R)',
+    variants: 'gyrA p.Asp94His (90x, AF 1.00, Assoc w R)',
+    hypothesis:
+      'Hypothesis: Borderline MIC landing directly on the 1.0 mg/L MXF ECOFF (<=1.0 S / >=2.0 R) while elevating LEV MIC above its cutoff.'
+  }
+];
+
+const strataCounts = [
+  { label: 'Susceptible', count: 8, detail: 'Pan-S across RIF, INH, EMB, LEV, MXF, AMI' },
+  { label: 'RR-TB (non-MDR)', count: 5, detail: 'RIF-R, INH-S, FQ-S' },
+  { label: 'MDR-TB', count: 9, detail: 'RIF-R, INH-R, FQ-S' },
+  { label: 'pre-XDR-TB', count: 6, detail: 'WHO 2021: MDR/RR + LEV-R or MXF-R' },
+  { label: 'XDR-TB', count: 2, detail: 'WHO 2021: pre-XDR + BDQ-R / LZD-R (HIGH)' }
+];
+
+const techStack = [
+  'Nextflow DSL2',
+  'Docker (BioContainers)',
+  'TB-Profiler 7.0.1 (who_v3 · 618cf0ff)',
+  'FastQC 0.13.0',
+  'fastp 1.4.0',
+  'MultiQC 1.35',
+  'Python 3 (stdlib)',
+  'GitHub Actions CI'
+];
+---
+
+<BaseLayout
+  title="M. tuberculosis WGS Drug-Resistance Case Study — Muhamad Nawawi"
+  description="End-to-end Nextflow DSL2 and BioContainers validation of TB-Profiler (WHO v3) drug-resistance predictions against public CRyPTIC Consortium phenotypic DST across 30 global M. tuberculosis isolates."
+>
+  <Navbar />
+
+  <main id="main-content" class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <!-- Back link -->
+      <a
+        href={projectsHomeHref}
+        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-teal-700 transition-colors hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </svg>
+        <span>Back to Projects</span>
+      </a>
+
+      <!-- Research-only disclaimer -->
+      <aside
+        role="note"
+        aria-label="Research disclaimer"
+        class="mt-5 rounded-lg border border-amber-300/80 bg-amber-50/90 px-4 py-3 text-sm text-amber-950 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-100"
+      >
+        <strong class="font-semibold">Research Project — Not a Diagnostic Tool:</strong>
+        This case study evaluates a public bioinformatics workflow on open-access CRyPTIC Consortium sequencing and phenotypic data for research benchmarking and portfolio demonstration only. It is not validated for clinical diagnosis or patient management.
+      </aside>
+
+      <!-- Hero header -->
+      <header class="mt-6 border-b border-slate-200/80 pb-8 dark:border-slate-800/80">
+        <p class="font-mono text-xs font-semibold tracking-wider text-teal-700 uppercase dark:text-teal-400">
+          Bioinformatics Case Study · Nextflow DSL2 + Docker
+        </p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
+          Mycobacterium tuberculosis WGS Drug-Resistance Prediction &amp; pDST Validation
+        </h1>
+        <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-400">
+          Reproducible whole-genome sequencing workflow benchmarking TB-Profiler (<code class="font-mono text-sm">7.0.1</code>, pinned <code class="font-mono text-sm">who_v3</code> database commit <code class="font-mono text-sm">618cf0ff</code>) against quantitative broth microdilution phenotypic drug susceptibility testing (pDST) from the public CRyPTIC Consortium compendium.
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
+          >
+            <span>View GitHub repository</span>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+          <a
+            href={reportHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-teal-700 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300"
+          >
+            <span>Open standalone HTML report</span>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 3h6v6" />
+              <path d="M10 14 21 3" />
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </svg>
+          </a>
+        </div>
+
+        <ul aria-label="Technology stack" class="mt-5 flex flex-wrap gap-2">
+          {
+            techStack.map((item) => (
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </header>
+
+      <!-- KPI strip -->
+      <section aria-label="Key validation metrics" class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
+          <p class="font-mono text-[11px] font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
+            Public Cohort
+          </p>
+          <p class="mt-1 text-2xl font-bold text-teal-700 dark:text-teal-400">30</p>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">CRyPTIC isolates · 8 sites</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
+          <p class="font-mono text-[11px] font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
+            WGS QC Gate
+          </p>
+          <p class="mt-1 text-2xl font-bold text-teal-700 dark:text-teal-400">29 / 30</p>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">1 excluded (ERR2184327)</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
+          <p class="font-mono text-[11px] font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
+            Overall Concordance
+          </p>
+          <p class="mt-1 text-2xl font-bold text-teal-700 dark:text-teal-400">89.1%</p>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">155 / 174 drug tests</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
+          <p class="font-mono text-[11px] font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
+            Discordant Pairs
+          </p>
+          <p class="mt-1 text-2xl font-bold text-teal-700 dark:text-teal-400">19</p>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Across 6 unique isolates</p>
+        </div>
+      </section>
+
+      <!-- 1. Problem -->
+      <section class="mt-10 space-y-3">
+        <h2 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+          1. Problem
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          Culture-based phenotypic drug susceptibility testing (pDST) for <em>Mycobacterium tuberculosis</em> takes weeks and requires BSL-3 containment, driving widespread adoption of whole-genome sequencing (WGS) for antimicrobial resistance (AMR) profiling. However, turning raw paired-end reads into trustworthy resistance calls demands strict reproducibility (version-pinned containers and mutation catalogues), objective WGS quality gates that catch subtle locus dropout, and systematic concordance analysis against quantitative pDST to understand where genotypic prediction fails.
+        </p>
+      </section>
+
+      <!-- 2. Data -->
+      <section class="mt-10 space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+          2. Public Data &amp; Cohort Design
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          All sequencing data and quantitative minimum inhibitory concentrations (MICs) were sourced exclusively from the open-access{' '}
+          <a
+            href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3001721"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-2 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+          >
+            CRyPTIC Consortium compendium
+          </a>{' '}
+          (release table <code class="font-mono text-xs">CRyPTIC_reuse_table_20240917.csv</code> on EBI FTP, accessed <code class="font-mono text-xs">2026-12-26</code>) and verified per run against the{' '}
+          <a
+            href="https://www.ebi.ac.uk/ena/portal/api/filereport"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-2 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+          >
+            ENA Portal API
+          </a>
+          . Using a deterministic seed (<code class="font-mono text-xs">SEED = 2026</code>), 30 paired-end Illumina isolates (<code class="font-mono text-xs">7.52 GB</code> compressed FASTQ, MD5-verified) spanning 8 CRyPTIC laboratory sites were stratified across WHO 2021 resistance classes using <code class="font-mono text-xs">HIGH</code>-quality binary phenotypes for five core antibiotics (RIF, INH, EMB, LEV, MXF) plus amikacin (AMI):
+        </p>
+
+        <div class="grid gap-3 sm:grid-cols-5">
+          {
+            strataCounts.map((s) => (
+              <div class="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900/70">
+                <p class="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">
+                  {s.label}
+                </p>
+                <p class="mt-1 text-xl font-bold text-slate-900 dark:text-slate-100">
+                  n = {s.count}
+                </p>
+                <p class="mt-1 text-xs leading-snug text-slate-600 dark:text-slate-400">
+                  {s.detail}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 3. Workflow Diagram -->
+      <section class="mt-10 space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+          3. Reproducible Pipeline Architecture
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          Implemented in Nextflow DSL2 with version-pinned BioContainers (<code class="font-mono text-xs">fastqc:0.13.0</code>, <code class="font-mono text-xs">fastp:1.4.0</code>, <code class="font-mono text-xs">tb-profiler:7.0.1</code>, <code class="font-mono text-xs">multiqc:1.35</code>) and runtime verification of the <code class="font-mono text-xs">who_v3</code> database commit (<code class="font-mono text-xs">618cf0ff</code>). A fast synthetic <code class="font-mono text-xs">-profile test,docker</code> profile generates H37Rv target-gene reads with a planted <code class="font-mono text-xs">rpoB p.Ser450Leu</code> mutation on the fly in GitHub Actions CI without committing FASTQ or BAM files.
+        </p>
+
+        <figure class="overflow-hidden rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900/70">
+          <div class="overflow-x-auto">
+            <svg
+              viewBox="0 0 960 230"
+              class="mx-auto block h-auto w-full min-w-[680px]"
+              role="img"
+              aria-label="Workflow architecture: ENA paired FASTQs with MD5 verification feed FastQC and fastp; trimmed reads feed TB-Profiler 7.0.1 with pinned who_v3 database and samtools depth; outputs feed TB-Profiler collate, QC flagging, MultiQC, and Python validation producing metrics and HTML report."
+            >
+              <defs>
+                <marker
+                  id="tb-arrow"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="fill-teal-700 dark:fill-teal-400" />
+                </marker>
+                <marker
+                  id="tb-arrow-muted"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="fill-slate-400 dark:fill-slate-500" />
+                </marker>
+              </defs>
+
+              <!-- Edges -->
+              <path d="M 155 105 L 200 105" fill="none" stroke-width="2" class="stroke-teal-700 dark:stroke-teal-400" marker-end="url(#tb-arrow)" />
+              <path d="M 155 86 L 178 86 L 178 44 L 200 44" fill="none" stroke-width="1.5" stroke-dasharray="4 3" class="stroke-slate-400 dark:stroke-slate-500" marker-end="url(#tb-arrow-muted)" />
+              <path d="M 345 105 L 392 105" fill="none" stroke-width="2" class="stroke-teal-700 dark:stroke-teal-400" marker-end="url(#tb-arrow)" />
+              <path d="M 580 105 L 625 105" fill="none" stroke-width="2" class="stroke-teal-700 dark:stroke-teal-400" marker-end="url(#tb-arrow)" />
+              <path d="M 775 105 L 815 105" fill="none" stroke-width="2" class="stroke-teal-700 dark:stroke-teal-400" marker-end="url(#tb-arrow)" />
+              <!-- QC dashed edges to MultiQC -->
+              <path d="M 345 44 L 700 44 L 700 162" fill="none" stroke-width="1.5" stroke-dasharray="4 3" class="stroke-slate-400 dark:stroke-slate-500" marker-end="url(#tb-arrow-muted)" />
+              <path d="M 272 140 L 272 192 L 625 192" fill="none" stroke-width="1.5" stroke-dasharray="4 3" class="stroke-slate-400 dark:stroke-slate-500" marker-end="url(#tb-arrow-muted)" />
+              <path d="M 486 144 L 486 192" fill="none" stroke-width="1.5" stroke-dasharray="4 3" class="stroke-slate-400 dark:stroke-slate-500" />
+
+              <!-- Node 1: ENA Download -->
+              <g transform="translate(15, 68)">
+                <rect width="140" height="74" rx="10" class="fill-stone-50 stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" stroke-width="1.5" />
+                <text x="70" y="24" text-anchor="middle" class="fill-teal-700 font-mono text-[10px] font-semibold uppercase dark:fill-teal-400">Input</text>
+                <text x="70" y="43" text-anchor="middle" class="fill-slate-900 text-[12.5px] font-semibold dark:fill-slate-100">ENA Paired FASTQ</text>
+                <text x="70" y="60" text-anchor="middle" class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400">wget + MD5 check</text>
+              </g>
+
+              <!-- Node 2a: FastQC -->
+              <g transform="translate(205, 16)">
+                <rect width="140" height="54" rx="10" class="fill-slate-50 stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" stroke-width="1.5" />
+                <text x="70" y="24" text-anchor="middle" class="fill-slate-900 text-[12px] font-semibold dark:fill-slate-100">FastQC 0.13</text>
+                <text x="70" y="40" text-anchor="middle" class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400">Raw Read QC</text>
+              </g>
+
+              <!-- Node 2b: fastp -->
+              <g transform="translate(205, 76)">
+                <rect width="140" height="62" rx="10" class="fill-teal-50/70 stroke-teal-700/40 dark:fill-teal-950/40 dark:stroke-teal-400/40" stroke-width="1.5" />
+                <text x="70" y="22" text-anchor="middle" class="fill-teal-700 font-mono text-[10px] font-semibold uppercase dark:fill-teal-400">Trimming</text>
+                <text x="70" y="40" text-anchor="middle" class="fill-slate-900 text-[12.5px] font-semibold dark:fill-slate-100">fastp 1.4</text>
+                <text x="70" y="54" text-anchor="middle" class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400">Q20 · Len &gt;=50</text>
+              </g>
+
+              <!-- Node 3: TB-Profiler -->
+              <g transform="translate(397, 66)">
+                <rect width="183" height="78" rx="10" class="fill-teal-50/70 stroke-teal-700/40 dark:fill-teal-950/40 dark:stroke-teal-400/40" stroke-width="1.5" />
+                <text x="91.5" y="23" text-anchor="middle" class="fill-teal-700 font-mono text-[10px] font-semibold uppercase dark:fill-teal-400">AMR &amp; Lineage</text>
+                <text x="91.5" y="42" text-anchor="middle" class="fill-slate-900 text-[12.5px] font-semibold dark:fill-slate-100">TB-Profiler 7.0.1</text>
+                <text x="91.5" y="58" text-anchor="middle" class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400">who_v3 (618cf0ff)</text>
+                <text x="91.5" y="71" text-anchor="middle" class="fill-slate-500 font-mono text-[9.5px] dark:fill-slate-400">+ samtools depth cov10x</text>
+              </g>
+
+              <!-- Node 4a: Collate + QC -->
+              <g transform="translate(630, 68)">
+                <rect width="145" height="74" rx="10" class="fill-teal-50/70 stroke-teal-700/40 dark:fill-teal-950/40 dark:stroke-teal-400/40" stroke-width="1.5" />
+                <text x="72.5" y="24" text-anchor="middle" class="fill-teal-700 font-mono text-[10px] font-semibold uppercase dark:fill-teal-400">Cohort Gate</text>
+                <text x="72.5" y="43" text-anchor="middle" class="fill-slate-900 text-[12px] font-semibold dark:fill-slate-100">Collate &amp; QC Flag</text>
+                <text x="72.5" y="60" text-anchor="middle" class="fill-slate-500 font-mono text-[9.5px] dark:fill-slate-400">&gt;=30x · &gt;=90% · &gt;=95%</text>
+              </g>
+
+              <!-- Node 4b: MultiQC -->
+              <g transform="translate(630, 166)">
+                <rect width="145" height="50" rx="10" class="fill-slate-50 stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" stroke-width="1.5" />
+                <text x="72.5" y="23" text-anchor="middle" class="fill-slate-900 text-[12px] font-semibold dark:fill-slate-100">MultiQC 1.35</text>
+                <text x="72.5" y="39" text-anchor="middle" class="fill-slate-500 font-mono text-[10px] dark:fill-slate-400">Aggregated QC</text>
+              </g>
+
+              <!-- Node 5: Validation & Report -->
+              <g transform="translate(820, 68)">
+                <rect width="128" height="74" rx="10" class="fill-emerald-50/80 stroke-emerald-600/50 dark:fill-emerald-950/40 dark:stroke-emerald-400/50" stroke-width="1.5" />
+                <text x="64" y="24" text-anchor="middle" class="fill-emerald-700 font-mono text-[10px] font-semibold uppercase dark:fill-emerald-400">Benchmark</text>
+                <text x="64" y="43" text-anchor="middle" class="fill-slate-900 text-[12px] font-semibold dark:fill-slate-100">pDST Validation</text>
+                <text x="64" y="60" text-anchor="middle" class="fill-slate-500 font-mono text-[9.5px] dark:fill-slate-400">95% Wilson + HTML</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="mt-3 border-t border-slate-200/80 pt-3 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+            Pre-specified WGS QC thresholds: median genome depth &ge; 30x (for heteroresistance sensitivity in GC-rich loci), &ge; 90% reads mapped to H37Rv (NTM/contamination filter), and &ge; 95% H37Rv breadth at &ge; 10x depth (locus-dropout guard).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 4. Performance per Drug & Visual Figures -->
+      <section class="mt-10 space-y-5">
+        <div>
+          <h2 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+            4. Validation Performance per Drug (n = 29 QC-Passing Isolates)
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+            Pre-specified exclusion rules removed <strong>1 QC-failing isolate</strong> (<code class="font-mono text-xs">ERR2184327</code>, Susceptible, <code class="font-mono text-xs">lineage4.3.2</code>) due to GC-bias coverage dropout (<code class="font-mono text-xs">87.29%</code> genome breadth at &ge;10x and 150 missing resistance positions despite 110x median depth). Zero samples were excluded for missing or non-HIGH phenotypes (<code class="font-mono text-xs">n_excluded_phenotype = 0</code>). Only WHO Groups 1 and 2 (<code class="font-mono text-xs">dr_variants</code>) triggered a genotypic resistance call; WHO Group 3 uncertain variants were treated as predicted susceptible and logged for discordance review.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+          <table class="w-full border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 font-mono text-[11px] text-slate-600 uppercase dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+                <th scope="col" class="px-3.5 py-3">Drug</th>
+                <th scope="col" class="px-3 py-3">n (R/S)</th>
+                <th scope="col" class="px-2.5 py-3">TP</th>
+                <th scope="col" class="px-2.5 py-3">TN</th>
+                <th scope="col" class="px-2.5 py-3">FP</th>
+                <th scope="col" class="px-2.5 py-3">FN</th>
+                <th scope="col" class="px-3 py-3">Sensitivity (95% CI)</th>
+                <th scope="col" class="px-3 py-3">Specificity (95% CI)</th>
+                <th scope="col" class="px-3 py-3">PPV (95% CI)</th>
+                <th scope="col" class="px-3 py-3">NPV (95% CI)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200/80 dark:divide-slate-800">
+              {
+                drugMetrics.map((m) => (
+                  <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                    <td class="px-3.5 py-3 font-medium text-slate-900 dark:text-slate-100">
+                      {m.drug}{' '}
+                      <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        ({m.code})
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 font-mono text-xs text-slate-700 dark:text-slate-300">
+                      {m.n}{' '}
+                      <span class="text-slate-500 dark:text-slate-400">
+                        ({m.phenoR}/{m.phenoS})
+                      </span>
+                    </td>
+                    <td class="px-2.5 py-3 font-mono text-slate-700 dark:text-slate-300">{m.tp}</td>
+                    <td class="px-2.5 py-3 font-mono text-slate-700 dark:text-slate-300">{m.tn}</td>
+                    <td class="px-2.5 py-3 font-mono text-amber-700 dark:text-amber-400">{m.fp}</td>
+                    <td class="px-2.5 py-3 font-mono text-rose-700 dark:text-rose-400">{m.fn}</td>
+                    <td class="px-3 py-3 font-mono">
+                      <span class="font-semibold text-teal-700 dark:text-teal-400">{m.sens}</span>
+                      <span class="block text-[11px] text-slate-500 dark:text-slate-400">
+                        ({m.sensCi})
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 font-mono">
+                      <span class="font-semibold text-slate-900 dark:text-slate-100">{m.spec}</span>
+                      <span class="block text-[11px] text-slate-500 dark:text-slate-400">
+                        ({m.specCi})
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 font-mono text-slate-700 dark:text-slate-300">
+                      {m.ppv}
+                      <span class="block text-[11px] text-slate-500 dark:text-slate-400">
+                        ({m.ppvCi})
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 font-mono text-slate-700 dark:text-slate-300">
+                      {m.npv}
+                      <span class="block text-[11px] text-slate-500 dark:text-slate-400">
+                        ({m.npvCi})
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Figures grid -->
+        <div class="grid gap-5 lg:grid-cols-2">
+          <figure class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+            <div class="bg-white p-3">
+              <img
+                src={figPerf}
+                alt="Forest plot of sensitivity and specificity with 95 percent Wilson confidence intervals across six drugs"
+                loading="lazy"
+                class="block h-auto w-full"
+              />
+            </div>
+            <figcaption class="border-t border-slate-200 px-4 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              Sensitivity and specificity point estimates with 95% Wilson score intervals (n = 29).
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+            <div class="bg-white p-3">
+              <img
+                src={figQc}
+                alt="Scatter plot of genome median depth versus genome breadth at 10x depth highlighting ERR2184327 below the 95 percent cutoff"
+                loading="lazy"
+                class="block h-auto w-full"
+              />
+            </div>
+            <figcaption class="border-t border-slate-200 px-4 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              WGS QC gate: 29/30 passed; ERR2184327 flagged for GC-bias dropout (87.29% breadth &ge;10x).
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-xl border border-slate-200 bg-white lg:col-span-2 dark:border-slate-800 dark:bg-slate-900/70">
+            <div class="bg-white p-3">
+              <img
+                src={figHeatmap}
+                alt="30-isolate by 6-drug genotype versus phenotype concordance heatmap"
+                loading="lazy"
+                class="mx-auto block h-auto w-full max-w-4xl"
+              />
+            </div>
+            <figcaption class="border-t border-slate-200 px-4 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              Per-isolate concordance matrix across all 30 isolates and 6 drugs (155/174 concordant in QC-passing cohort; ERR2184327 marked QC-FAIL).
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-xl border border-slate-200 bg-white lg:col-span-2 dark:border-slate-800 dark:bg-slate-900/70">
+            <div class="bg-white p-3">
+              <img
+                src={figLineage}
+                alt="Horizontal bar chart of Mycobacterium tuberculosis sub-lineage counts across 30 isolates"
+                loading="lazy"
+                class="mx-auto block h-auto w-full max-w-4xl"
+              />
+            </div>
+            <figcaption class="border-t border-slate-200 px-4 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              Phylogenetic diversity: Lineage 4 (n = 19, including 1 mixed L4.1.2.1;L4.3.3 infection), Lineage 2 (n = 9), and Lineage 1 (n = 2).
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 5. Discordant Cases -->
+      <section class="mt-10 space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+          5. Discordant Case Investigation (19 pairs across 6 isolates)
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          All 19 discordant calls in the QC-passing cohort cluster in 6 isolates (with 12 of 19 arising from two pan-drug inversions). Plausible biological and technical explanations below are explicitly labelled as <strong>hypotheses</strong> grounded in observed read depth, allele frequency (AF), and quantitative MICs:
+        </p>
+
+        <div class="space-y-4">
+          {
+            discordantIsolates.map((item) => (
+              <article class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900/70">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <code class="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-900 dark:bg-slate-800 dark:text-slate-100">
+                      {item.sampleId}
+                    </code>
+                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                      {item.lineage} · {item.depth}
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-medium text-slate-700 dark:text-slate-300">
+                      {item.drugs}
+                    </span>
+                    <span
+                      class:list={[
+                        'rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold',
+                        item.type === 'FP'
+                          ? 'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300'
+                          : 'bg-rose-100 text-rose-900 dark:bg-rose-500/20 dark:text-rose-300'
+                      ]}
+                    >
+                      {item.type}
+                    </span>
+                  </div>
+                </div>
+
+                <dl class="mt-3 space-y-2 text-xs leading-relaxed sm:text-sm">
+                  <div>
+                    <dt class="inline font-mono text-[11px] font-semibold text-teal-700 uppercase dark:text-teal-400">
+                      Phenotype:{' '}
+                    </dt>
+                    <dd class="inline text-slate-700 dark:text-slate-300">{item.pdstSummary}</dd>
+                  </div>
+                  <div>
+                    <dt class="inline font-mono text-[11px] font-semibold text-teal-700 uppercase dark:text-teal-400">
+                      Observed Variants:{' '}
+                    </dt>
+                    <dd class="inline font-mono text-xs text-slate-700 dark:text-slate-300">
+                      {item.variants}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="inline font-mono text-[11px] font-semibold text-teal-700 uppercase dark:text-teal-400">
+                      Explanation:{' '}
+                    </dt>
+                    <dd class="inline text-slate-700 dark:text-slate-300">{item.hypothesis}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 6. Limitations -->
+      <section class="mt-10 space-y-3">
+        <h2 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+          6. Key Limitations
+        </h2>
+        <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          <li>
+            <strong>Small, resistance-enriched sample set (n = 29 evaluated):</strong> Stratified enrichment (e.g., 22/29 RIF-resistant) alters predictive values directly; <strong>PPV and NPV here do not reflect real-world clinical settings</strong> where drug-resistant TB prevalence is much lower, and 95% Wilson intervals remain wide for drugs with few resistant isolates (LEV, MXF, AMI).
+          </li>
+          <li>
+            <strong>CRyPTIC–WHO catalogue overlap:</strong> Public CRyPTIC Consortium isolates contributed substantially to building the WHO <em>M. tuberculosis</em> mutation catalogues embedded in TB-Profiler (<code class="font-mono text-xs">who_v3</code>). Sensitivity and specificity observed here may therefore be optimistic compared with wholly independent prospective cohorts.
+          </li>
+          <li>
+            <strong>Phenotypic reference &amp; pre-analytical noise:</strong> Binary ECOFF thresholds compress continuous MIC distributions around borderline variants (<code class="font-mono text-xs">gyrA A90V/D94H</code>, <code class="font-mono text-xs">embB</code>), while occasional culture–WGS sample swaps disproportionately affect small-cohort summary metrics.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. Role & Links -->
+      <section class="mt-10 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/70">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          7. My Role &amp; Project Links
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          Designed and built the project end-to-end: reproducible CRyPTIC/ENA cohort selection with MD5 verification, modular Nextflow DSL2 + BioContainers pipeline with pinned <code class="font-mono text-xs">who_v3</code> database enforcement and justified WGS QC gates, unit-tested Python statistical validation (95% Wilson score intervals and discordant variant inspection), static HTML/SVG report generation, and automated GitHub Actions CI.
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-4 text-sm">
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 font-medium text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+          >
+            <span>github.com/mnawawii/tb-drug-resistance-pipeline</span>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+          <a
+            href={reportHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-slate-700 underline decoration-slate-400 underline-offset-2 hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400"
+          >
+            Standalone HTML report
+          </a>
+          <a
+            href={projectsHomeHref}
+            class="font-medium text-slate-700 underline decoration-slate-400 underline-offset-2 hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400"
+          >
+            Back to all projects
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

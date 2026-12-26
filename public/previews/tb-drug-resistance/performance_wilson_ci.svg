@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 368" width="800" height="368" role="img" aria-label="Sensitivity and specificity with 95 percent Wilson confidence intervals per drug">
+<rect width="100%" height="100%" fill="#ffffff" rx="8"/>
+<text x="16" y="22" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600" fill="#0f172a">Genotypic Prediction Performance per Drug (n = 29 QC-Passing Isolates, 95% Wilson CIs)</text>
+<circle cx="24" cy="38" r="4" fill="#0f766e"/><text x="33" y="42" font-family="ui-monospace,monospace" font-size="10" fill="#334155">Sensitivity</text><circle cx="122" cy="38" r="4" fill="#0284c7"/><text x="131" y="42" font-family="ui-monospace,monospace" font-size="10" fill="#334155">Specificity</text>
+<line x1="160.0" y1="48" x2="160.0" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="160.0" y="340" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">0%</text>
+<line x1="281.2" y1="48" x2="281.2" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="281.2" y="340" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">25%</text>
+<line x1="402.5" y1="48" x2="402.5" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="402.5" y="340" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">50%</text>
+<line x1="523.8" y1="48" x2="523.8" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="523.8" y="340" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">75%</text>
+<line x1="645.0" y1="48" x2="645.0" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="645.0" y="340" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">100%</text>
+<text x="148" y="75.0" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Rifampicin (RIF)</text>
+<line x1="539.3" y1="63.0" x2="641.1" y2="63.0" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="622.9" cy="63.0" r="4.5" fill="#0f766e"/>
+<text x="655" y="66.5" font-family="ui-monospace,monospace" font-size="10" fill="#0f766e">Se 95.5% (78.2-99.2)</text>
+<line x1="334.1" y1="79.0" x2="605.1" y2="79.0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="506.4" cy="79.0" r="4.5" fill="#0284c7"/>
+<text x="655" y="82.5" font-family="ui-monospace,monospace" font-size="10" fill="#0284c7">Sp 71.4% (35.9-91.8)</text>
+<text x="148" y="121.0" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Isoniazid (INH)</text>
+<line x1="514.1" y1="109.0" x2="639.9" y2="109.0" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="616.5" cy="109.0" r="4.5" fill="#0f766e"/>
+<text x="655" y="112.5" font-family="ui-monospace,monospace" font-size="10" fill="#0f766e">Se 94.1% (73.0-99.0)</text>
+<line x1="427.7" y1="125.0" x2="622.2" y2="125.0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="564.2" cy="125.0" r="4.5" fill="#0284c7"/>
+<text x="655" y="128.5" font-family="ui-monospace,monospace" font-size="10" fill="#0284c7">Sp 83.3% (55.2-95.3)</text>
+<text x="148" y="167.0" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Ethambutol (EMB)</text>
+<line x1="470.3" y1="155.0" x2="628.0" y2="155.0" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="584.4" cy="155.0" r="4.5" fill="#0f766e"/>
+<text x="655" y="158.5" font-family="ui-monospace,monospace" font-size="10" fill="#0f766e">Se 87.5% (64.0-96.5)</text>
+<line x1="483.4" y1="171.0" x2="638.4" y2="171.0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="607.7" cy="171.0" r="4.5" fill="#0284c7"/>
+<text x="655" y="174.5" font-family="ui-monospace,monospace" font-size="10" fill="#0284c7">Sp 92.3% (66.7-98.6)</text>
+<text x="148" y="213.0" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Levofloxacin (LEV)</text>
+<line x1="416.6" y1="201.0" x2="634.1" y2="201.0" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="584.4" cy="201.0" r="4.5" fill="#0f766e"/>
+<text x="655" y="204.5" font-family="ui-monospace,monospace" font-size="10" fill="#0f766e">Se 87.5% (52.9-97.8)</text>
+<line x1="504.8" y1="217.0" x2="632.1" y2="217.0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="598.8" cy="217.0" r="4.5" fill="#0284c7"/>
+<text x="655" y="220.5" font-family="ui-monospace,monospace" font-size="10" fill="#0284c7">Sp 90.5% (71.1-97.3)</text>
+<text x="148" y="259.0" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Moxifloxacin (MXF)</text>
+<line x1="396.1" y1="247.0" x2="632.5" y2="247.0" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="575.7" cy="247.0" r="4.5" fill="#0f766e"/>
+<text x="655" y="250.5" font-family="ui-monospace,monospace" font-size="10" fill="#0f766e">Se 85.7% (48.7-97.4)</text>
+<line x1="483.3" y1="263.0" x2="622.0" y2="263.0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="578.8" cy="263.0" r="4.5" fill="#0284c7"/>
+<text x="655" y="266.5" font-family="ui-monospace,monospace" font-size="10" fill="#0284c7">Sp 86.4% (66.7-95.2)</text>
+<text x="148" y="305.0" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Amikacin (AMI)</text>
+<line x1="305.5" y1="293.0" x2="598.1" y2="293.0" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="483.3" cy="293.0" r="4.5" fill="#0f766e"/>
+<text x="655" y="296.5" font-family="ui-monospace,monospace" font-size="10" fill="#0f766e">Se 66.7% (30.0-90.3)</text>
+<line x1="543.2" y1="309.0" x2="641.3" y2="309.0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="623.9" cy="309.0" r="4.5" fill="#0284c7"/>
+<text x="655" y="312.5" font-family="ui-monospace,monospace" font-size="10" fill="#0284c7">Sp 95.7% (79.0-99.2)</text>
+<text x="402.5" y="358" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#475569">Metric Percentage (%) with 95% Wilson Score Confidence Interval</text>
+</svg>

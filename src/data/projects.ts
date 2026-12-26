@@ -40,6 +40,8 @@ export interface ProjectItem {
   tools: string[];
   preview?: ProjectPreview;
   pipelinePreview?: PipelinePreviewData;
+  /** Optional internal path to a dedicated case study page (opens in same tab via withBase). */
+  caseStudyUrl?: string;
   /** Replace 'TODO' with a live demo URL or in-page preview anchor when available. */
   demoUrl?: string;
   /** Replace 'TODO' with a public repository URL when available. */
@@ -56,6 +58,7 @@ export interface ProjectsSectionData {
     approach: string;
     result: string;
     tools: string;
+    caseStudyLink: string;
     demoLink: string;
     previewLink: string;
     repoLink: string;
@@ -77,6 +80,7 @@ export const projectsSection: ProjectsSectionData = {
     approach: 'Approach',
     result: 'Result',
     tools: 'Tools',
+    caseStudyLink: 'Read case study',
     demoLink: 'Live demo',
     previewLink: 'Live preview',
     repoLink: 'View repository',
@@ -84,6 +88,32 @@ export const projectsSection: ProjectsSectionData = {
     staticPreview: 'Static preview'
   },
   items: [
+    {
+      id: 'tb-drug-resistance-pipeline',
+      title: 'Mycobacterium tuberculosis WGS Drug-Resistance Prediction & pDST Validation',
+      summary:
+        'Reproducible Nextflow DSL2 + BioContainers pipeline predicting M. tuberculosis drug resistance with TB-Profiler (WHO v3) and validating calls against public CRyPTIC Consortium pDST across 30 global isolates (research project, not a diagnostic tool).',
+      isSample: false,
+      problem:
+        'Genotypic drug-resistance prediction from Mycobacterium tuberculosis whole-genome sequencing requires version-pinned tools, objective WGS QC gating, and rigorous statistical benchmarking against phenotypic drug susceptibility testing (pDST) to expose discordances such as heteroresistance, borderline MICs, and pre-analytical sample swaps.',
+      approach:
+        'Selected a reproducible 30-isolate stratified cohort (8 Susceptible, 5 RR-TB, 9 MDR-TB, 6 pre-XDR-TB, 2 XDR-TB across 8 CRyPTIC sites) with MD5-verified ENA Illumina reads, built a Nextflow DSL2 + Docker pipeline (FastQC, fastp, TB-Profiler 7.0.1 with pinned who_v3 commit 618cf0ff, samtools depth QC flagging, collate, MultiQC, and GitHub Actions CI), and implemented unit-tested Python validation computing 95% Wilson CIs and hypothesis-labelled discordant case analysis.',
+      result:
+        'Processed 30/30 isolates cleanly (29/30 passed WGS QC; 1 flagged for GC-bias dropout at 87.3% >=10x breadth), achieving 89.1% overall concordance (155/174 tests across 6 drugs; RIF sensitivity 95.5%, INH 94.1%, EMB 87.5%, LEV 87.5%, MXF 85.7%, AMI 66.7%) and tracing all 19 discordant calls to 6 isolates including suspected sample swaps, sub-threshold embB Q497R heteroresistance (9.2% AF), and borderline gyrA MICs.',
+      tools: [
+        'Nextflow DSL2',
+        'Docker',
+        'TB-Profiler 7.0.1',
+        'WHO v3',
+        'FastQC',
+        'fastp',
+        'MultiQC',
+        'Python',
+        'GitHub Actions'
+      ],
+      caseStudyUrl: 'projects/tb-drug-resistance/',
+      repoUrl: 'https://github.com/mnawawii/tb-drug-resistance-pipeline'
+    },
     {
       id: 'nf-variant-calling',
       title: 'Reproducible Variant Calling Pipeline (nf-variant-calling)',
