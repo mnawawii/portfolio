@@ -87,15 +87,15 @@ export const profile: ProfileData = {
   roleSince: 'July 2026 – Present',
   location: 'Bandung, Indonesia',
   tagline:
-    'Biology graduate (Cum Laude) bridging BSL2+ molecular testing, Illumina whole-genome and targeted sequencing, and reproducible bioinformatics analysis in Linux, Python, and R.',
+    'I run tuberculosis molecular testing and Illumina sequencing at RC3ID, Universitas Padjadjaran. I also write Nextflow, Python, and R workflows to check sequencing quality and analyze results.',
   photo: {
     src: 'images/profile.jpg',
     alt: 'Portrait of Muhamad Nawawi, Biomolecular Analyst'
   },
   aboutHeading: 'About',
   aboutParagraphs: [
-    'I am a Biomolecular Analyst at the Research Center for Care and Control of Infectious Disease (RC3ID), Universitas Padjadjaran, in Bandung, Indonesia. My daily work focuses on tuberculosis molecular testing, whole genome sequencing, and targeted NGS on the Illumina MiSeq i100 Plus, combining BSL2+ wet-lab execution with sequencing data analysis in Linux, Python, and R.',
-    'Previously, I completed a research internship in the In-Vitro Diagnostic (IVD) Division at the Stem Cell and Cancer Institute (PT Kalbe Farma Tbk.), where I developed and optimized real-time PCR IVD kits and performed clinical NGS and Sanger sequencing workflows. I graduated Cum Laude in Biology (Molecular Biology) from Universitas Padjadjaran and also contribute to plant DNA barcoding, Darwin Core biodiversity curation, and scientific web development.'
+    'My day-to-day work splits between the BSL2+ lab and the command line. I handle sputum decontamination, DNA extraction, Xpert MTB/RIF testing, and whole-genome and targeted sequencing on the Illumina MiSeq i100 Plus, then check run quality and process batch outputs in Linux, Python, and R.',
+    'Before this role, I interned in the IVD Division at the Stem Cell and Cancer Institute (PT Kalbe Farma Tbk.), helping develop real-time PCR diagnostic kits and running Sanger and clinical NGS workflows. Outside infectious disease work, I used plant DNA barcoding for my undergraduate thesis and cleaned biodiversity occurrence records in Darwin Core for KOBI.'
   ],
   education: {
     label: 'Education',
@@ -131,7 +131,7 @@ export const profile: ProfileData = {
   seo: {
     title: 'Muhamad Nawawi — Biomolecular Analyst & Bioinformatics Portfolio',
     description:
-      'Portfolio of Muhamad Nawawi, Biomolecular Analyst at RC3ID, Universitas Padjadjaran. Experience in Illumina WGS/tNGS, TB bioinformatics, qPCR IVD assay development, Sanger sequencing, and Darwin Core curation.',
+      'Portfolio of Muhamad Nawawi, Biomolecular Analyst at RC3ID, Universitas Padjadjaran. Experience in Illumina WGS and targeted NGS, TB bioinformatics, qPCR IVD assay development, Sanger sequencing, and Darwin Core curation.',
     ogImage: 'og-card.svg',
     ogImageAlt: 'Muhamad Nawawi — Biomolecular Analyst and Bioinformatics Portfolio',
     locale: 'en_US',
@@ -154,10 +154,10 @@ export const profile: ProfileData = {
     externalLinkHint: '(opens in a new tab)',
     contactHeading: 'Contact',
     contactIntro:
-      'Open to connecting with recruiters, principal investigators, and research collaborators across molecular biology, sequencing, and bioinformatics.',
-    contactAvailabilityNote: 'Based in Bandung, Indonesia · contact.nawawi@gmail.com',
+      'If you are hiring or looking to collaborate on molecular biology, sequencing, or TB bioinformatics work, feel free to send me an email.',
+    contactAvailabilityNote: 'Bandung, Indonesia · contact.nawawi@gmail.com',
     backToTopLabel: 'Back to top',
-    footerNote: 'Built with Astro and Tailwind CSS.'
+    footerNote: ''
   },
   navigation: [
     { id: 'about', label: 'About', href: '#about' },

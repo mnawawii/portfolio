@@ -19,7 +19,7 @@ export interface ExperienceSectionData {
 
 export const experienceSection: ExperienceSectionData = {
   heading: 'Experience',
-  subheading: 'Molecular laboratory, diagnostic development, and data curation roles.',
+  subheading: '',
   currentBadge: 'Current',
   items: [
     {
@@ -31,14 +31,14 @@ export const experienceSection: ExperienceSectionData = {
       period: 'July 2026 – Present',
       current: true,
       summary:
-        'Conducting tuberculosis-focused molecular diagnostics, whole genome sequencing, targeted NGS, and automated batch reporting under BSL2+ and SOP standards.',
+        'I run tuberculosis molecular testing, whole-genome and targeted sequencing, and batch reporting under BSL2+ and SOP standards.',
       highlights: [
-        'Processed ~42 samples for whole genome sequencing (library preparation, library QC, sequencing run) on the Illumina MiSeq i100 Plus with ~95% success.',
+        'Processed ~42 samples for whole-genome sequencing (library prep, library QC, and sequencing runs) on the Illumina MiSeq i100 Plus with ~95% success.',
         'Processed 24+ samples for targeted NGS using Deeplex Myc-TB on the Illumina MiSeq i100 Plus with a 98% success rate.',
-        'Extracted DNA from 50+ samples using QIAamp DNA Mini Kit (QIAGEN) and an InstaGene–BioSpec protocol with AMPure XP bead purification.',
-        'Performed weekly NALC-NaOH sputum decontamination and Xpert MTB/RIF testing (2–7 samples/week) for M. tuberculosis and rifampicin resistance detection.',
-        'Developed an R Markdown pipeline for tNGS batch analysis integrating Deeplex reports, sequencing summaries, and Excel data with drug-resistance grading based on the WHO mutation catalogue (2nd edition).',
-        'Maintained SOP-compliant laboratory documentation to ensure full result traceability.'
+        'Extracted DNA from 50+ samples using the QIAamp DNA Mini Kit (QIAGEN) and an InstaGene–BioSpec protocol with AMPure XP bead cleanup.',
+        'Run weekly NALC-NaOH sputum decontamination and Xpert MTB/RIF testing (2–7 samples/week) for M. tuberculosis and rifampicin resistance detection.',
+        'Built an R Markdown pipeline for targeted NGS batch analysis combining Deeplex reports, sequencing summaries, and Excel sheets, with drug-resistance grading based on the WHO mutation catalogue (2nd edition).',
+        'Keep SOP-compliant lab records so results remain traceable.'
       ]
     },
     {
@@ -50,12 +50,12 @@ export const experienceSection: ExperienceSectionData = {
       period: 'February 2026 – June 2026',
       current: false,
       summary:
-        'Supported real-time PCR IVD assay development, clinical NGS workflows, and Sanger sequencing validation under GLP protocols.',
+        'I worked on real-time PCR IVD kit development, clinical NGS workflows, and Sanger sequencing under GLP protocols.',
       highlights: [
-        'Developed and optimized real-time PCR IVD kits, including primer/probe design, reagent formulation, singleplex and multiplex mastermix preparation, and batch QC.',
-        'Performed NGS workflows from library preparation to bioinformatics analysis on clinical samples from genetic disease cases.',
-        'Executed Sanger sequencing on an Applied Biosystems platform (BigDye and BrilliantDye chemistry) and analyzed traces using MEGA12, BioEdit, Python, and Bash.',
-        'Validated DNA extraction procedures and tested assay performance with synthetic DNA standards and clinical specimens under GLP and chain-of-custody protocols.'
+        'Helped develop and optimize real-time PCR IVD kits, including primer/probe design, reagent formulation, singleplex and multiplex mastermix prep, and batch QC.',
+        'Ran NGS workflows from library preparation through bioinformatics analysis on clinical samples from genetic disease cases.',
+        'Ran Sanger sequencing on an Applied Biosystems platform (BigDye and BrilliantDye chemistry) and analyzed traces with MEGA12, BioEdit, Python, and Bash.',
+        'Validated DNA extraction procedures and tested assay performance with synthetic DNA standards and clinical samples under GLP and chain-of-custody protocols.'
       ]
     },
     {
@@ -67,10 +67,10 @@ export const experienceSection: ExperienceSectionData = {
       period: 'September 2024 – April 2025',
       current: false,
       summary:
-        'Guided undergraduate practical sessions and evaluated laboratory coursework across molecular and taxonomic modules.',
+        'I taught lab modules and graded coursework for undergraduate biology classes.',
       highlights: [
-        'Demonstrated DNA isolation, PCR, gel electrophoresis, and cytogenetics modules to 35+ undergraduate students.',
-        'Reviewed and provided feedback on 100+ student laboratory reports.'
+        'Demonstrated DNA isolation, PCR, gel electrophoresis, and cytogenetics practicals to 35+ undergraduate students.',
+        'Reviewed and gave feedback on 100+ student lab reports.'
       ]
     },
     {
@@ -81,9 +81,9 @@ export const experienceSection: ExperienceSectionData = {
       period: 'February 2024 – June 2024',
       current: false,
       summary:
-        'Curated and harmonized biodiversity occurrence records to interoperable international data standards.',
+        'I checked species taxonomy and standardized biodiversity occurrence records into Darwin Core tables.',
       highlights: [
-        'Validated taxonomic names and standardized thousands of species occurrence records into the Darwin Core format.'
+        'Verified taxonomic names and formatted thousands of species occurrence records into the Darwin Core standard.'
       ]
     }
   ]

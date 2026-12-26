@@ -11,79 +11,77 @@ const hasOrcid = !isTodo(profile.links.orcid);
 <section
   id="contact"
   aria-labelledby="contact-heading"
-  class="py-16 sm:py-20"
+  class="py-14 sm:py-18"
 >
   <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900/70">
-      <div class="max-w-2xl">
-        <h2
-          id="contact-heading"
-          class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50"
-        >
-          {profile.ui.contactHeading}
-        </h2>
-        <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          {profile.ui.contactIntro}
-        </p>
-        <p class="mt-2 font-mono text-xs text-slate-600 dark:text-slate-400">
-          {profile.ui.contactAvailabilityNote}
-        </p>
-      </div>
+    <div class="max-w-2xl">
+      <h2
+        id="contact-heading"
+        class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50"
+      >
+        {profile.ui.contactHeading}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        {profile.ui.contactIntro}
+      </p>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        {profile.ui.contactAvailabilityNote}
+      </p>
+    </div>
 
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        {
-          hasEmail && (
-            <a
-              href={`mailto:${profile.links.email}`}
-              class="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
-            >
-              <span>{profile.ui.emailButtonLabel}</span>
-            </a>
-          )
-        }
+    <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
+      {
+        hasEmail && (
+          <a
+            href={`mailto:${profile.links.email}`}
+            class="inline-flex items-center rounded-md bg-teal-700 px-4 py-2 font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
+          >
+            {profile.ui.emailButtonLabel}
+          </a>
+        )
+      }
 
-        {
-          hasGithub && (
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-stone-50 px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 hover:border-teal-700 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300"
-            >
-              <span>{profile.ui.githubButtonLabel}</span>
-              <span class="sr-only">{profile.ui.externalLinkHint}</span>
-            </a>
-          )
-        }
+      {
+        hasGithub && (
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-teal-700 hover:decoration-teal-700 dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-teal-400 dark:hover:decoration-teal-400"
+          >
+            <span>{profile.ui.githubButtonLabel}</span>
+            <span class="sr-only">{profile.ui.externalLinkHint}</span>
+          </a>
+        )
+      }
 
-        {
-          hasLinkedin && (
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-stone-50 px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 hover:border-teal-700 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300"
-            >
-              <span>{profile.ui.linkedinButtonLabel}</span>
-              <span class="sr-only">{profile.ui.externalLinkHint}</span>
-            </a>
-          )
-        }
+      {
+        hasLinkedin && (
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-teal-700 hover:decoration-teal-700 dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-teal-400 dark:hover:decoration-teal-400"
+          >
+            <span>{profile.ui.linkedinButtonLabel}</span>
+            <span class="sr-only">{profile.ui.externalLinkHint}</span>
+          </a>
+        )
+      }
 
-        {
-          hasOrcid && (
-            <a
-              href={profile.links.orcid}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-stone-50 px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 hover:border-teal-700 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300"
-            >
-              <span>{profile.ui.orcidButtonLabel}</span>
-              <span class="sr-only">{profile.ui.externalLinkHint}</span>
-            </a>
-          )
-        }
-      </div>
+      {
+        hasOrcid && (
+          <a
+            href={profile.links.orcid}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-teal-700 hover:decoration-teal-700 dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-teal-400 dark:hover:decoration-teal-400"
+          >
+            <span>{profile.ui.orcidButtonLabel}</span>
+            <span class="sr-only">{profile.ui.externalLinkHint}</span>
+          </a>
+        )
+      }
     </div>
   </div>
 </section>

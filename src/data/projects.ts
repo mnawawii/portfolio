@@ -1,12 +1,3 @@
-export interface ProjectPreview {
-  imageSrc: string;
-  imageAlt: string;
-  caption: string;
-  displayUrl: string;
-  interactiveUrl?: string;
-  iframeTitle: string;
-}
-
 export interface VcfVariantRow {
   chrom: string;
   pos: number;
@@ -24,82 +15,100 @@ export interface PipelinePreviewData {
   iframeTitle: string;
   caption: string;
   vcfCommand: string;
-  validationBadge: string;
+  validationNote: string;
   validationSummary: string;
   variants: VcfVariantRow[];
 }
 
-export interface ProjectItem {
+export interface ProjectFigure {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  note: string;
+}
+
+export interface FeaturedProjectItem {
   id: string;
   title: string;
-  summary?: string;
-  isSample: boolean;
-  problem: string;
-  approach: string;
-  result: string;
-  tools: string[];
-  preview?: ProjectPreview;
+  subtitle: string;
+  paragraphs: string[];
+  metrics?: ProjectMetric[];
+  figures?: ProjectFigure[];
   pipelinePreview?: PipelinePreviewData;
-  /** Optional internal path to a dedicated case study page (opens in same tab via withBase). */
+  tools: string[];
+  /** Internal path to a dedicated case study page (resolved via withBase). */
   caseStudyUrl?: string;
-  /** Replace 'TODO' with a live demo URL or in-page preview anchor when available. */
-  demoUrl?: string;
-  /** Replace 'TODO' with a public repository URL when available. */
+  /** Optional internal path to a standalone HTML report (resolved via withBase). */
+  reportUrl?: string;
+  /** Public repository URL. */
   repoUrl: string;
+}
+
+export interface CompactProjectItem {
+  id: string;
+  title: string;
+  description: string;
+  tools: string[];
+  demoUrl?: string;
+  repoUrl?: string;
 }
 
 export interface ProjectsSectionData {
   heading: string;
-  subheading: string;
-  sampleBadge: string;
-  sampleDisclaimer: string;
+  otherHeading: string;
   labels: {
-    problem: string;
-    approach: string;
-    result: string;
     tools: string;
     caseStudyLink: string;
+    reportLink: string;
     demoLink: string;
-    previewLink: string;
     repoLink: string;
-    interactivePreview: string;
-    staticPreview: string;
   };
-  items: ProjectItem[];
+  featured: FeaturedProjectItem[];
+  other: CompactProjectItem[];
 }
 
 export const projectsSection: ProjectsSectionData = {
   heading: 'Projects',
-  subheading:
-    'Selected bioinformatics, laboratory systems, and molecular data workflows presented in a Problem, Approach, and Result structure.',
-  sampleBadge: 'SAMPLE',
-  sampleDisclaimer:
-    'Some cards below are sample placeholders illustrating the project layout.',
+  otherHeading: 'Other projects',
   labels: {
-    problem: 'Problem',
-    approach: 'Approach',
-    result: 'Result',
     tools: 'Tools',
-    caseStudyLink: 'Read case study',
+    caseStudyLink: 'Read full case study',
+    reportLink: 'Open HTML report',
     demoLink: 'Live demo',
-    previewLink: 'Live preview',
-    repoLink: 'View repository',
-    interactivePreview: 'Interactive preview',
-    staticPreview: 'Static preview'
+    repoLink: 'GitHub repository'
   },
-  items: [
+  featured: [
     {
       id: 'tb-drug-resistance-pipeline',
       title: 'Mycobacterium tuberculosis WGS Drug-Resistance Prediction & pDST Validation',
-      summary:
-        'Reproducible Nextflow DSL2 + BioContainers pipeline predicting M. tuberculosis drug resistance with TB-Profiler (WHO v3) and validating calls against public CRyPTIC Consortium pDST across 30 global isolates (research project, not a diagnostic tool).',
-      isSample: false,
-      problem:
-        'Genotypic drug-resistance prediction from Mycobacterium tuberculosis whole-genome sequencing requires version-pinned tools, objective WGS QC gating, and rigorous statistical benchmarking against phenotypic drug susceptibility testing (pDST) to expose discordances such as heteroresistance, borderline MICs, and pre-analytical sample swaps.',
-      approach:
-        'Selected a reproducible 30-isolate stratified cohort (8 Susceptible, 5 RR-TB, 9 MDR-TB, 6 pre-XDR-TB, 2 XDR-TB across 8 CRyPTIC sites) with MD5-verified ENA Illumina reads, built a Nextflow DSL2 + Docker pipeline (FastQC, fastp, TB-Profiler 7.0.1 with pinned who_v3 commit 618cf0ff, samtools depth QC flagging, collate, MultiQC, and GitHub Actions CI), and implemented unit-tested Python validation computing 95% Wilson CIs and hypothesis-labelled discordant case analysis.',
-      result:
-        'Processed 30/30 isolates cleanly (29/30 passed WGS QC; 1 flagged for GC-bias dropout at 87.3% >=10x breadth), achieving 89.1% overall concordance (155/174 tests across 6 drugs; RIF sensitivity 95.5%, INH 94.1%, EMB 87.5%, LEV 87.5%, MXF 85.7%, AMI 66.7%) and tracing all 19 discordant calls to 6 isolates including suspected sample swaps, sub-threshold embB Q497R heteroresistance (9.2% AF), and borderline gyrA MICs.',
+      subtitle: 'Nextflow DSL2 · BioContainers · CRyPTIC public cohort (n = 30)',
+      paragraphs: [
+        'I built a containerized Nextflow pipeline to predict M. tuberculosis drug resistance from whole-genome sequencing reads and compare the calls against phenotypic DST (pDST). It runs FastQC, fastp, TB-Profiler 7.0.1 (pinned WHO v3 catalogue, commit 618cf0ff), samtools coverage checks, and MultiQC across 30 public CRyPTIC Consortium isolates from 8 sites. This is a research project built on public data, not a clinical diagnostic tool.',
+        'All 30 isolates finished cleanly. One isolate (ERR2184327) failed the genome coverage check (87.3% at ≥10×) due to GC-bias dropout and was excluded from validation. Across the remaining 29 isolates and 6 drugs, predictions matched pDST in 155/174 tests (89.1% overall; sensitivity: RIF 95.5%, INH 94.1%, EMB 87.5%, LEV 87.5%, MXF 85.7%, AMI 66.7%). All 19 discordant calls came from 6 isolates, pointing to suspected sample swaps, sub-threshold embB Q497R heteroresistance (9.2% allele frequency), and borderline gyrA MICs.'
+      ],
+      metrics: [
+        { label: 'Public cohort', value: '30 isolates', note: '8 CRyPTIC sites' },
+        { label: 'WGS QC gate', value: '29 / 30', note: '1 GC-bias dropout' },
+        { label: 'Concordance', value: '89.1%', note: '155 / 174 drug tests' },
+        { label: 'Discordant pairs', value: '19', note: 'Across 6 isolates' }
+      ],
+      figures: [
+        {
+          src: 'previews/tb-drug-resistance/performance_wilson_ci.svg',
+          alt: 'Forest plot of sensitivity and specificity with 95 percent Wilson confidence intervals across six drugs',
+          caption: 'Sensitivity and specificity with 95% Wilson CIs across 6 drugs (n = 29 QC-passing isolates).'
+        },
+        {
+          src: 'previews/tb-drug-resistance/qc_coverage_depth.svg',
+          alt: 'Scatter plot of genome median depth versus genome breadth at 10x depth highlighting ERR2184327 below the 95 percent cutoff',
+          caption: 'WGS QC gate: 29/30 passed; ERR2184327 flagged at 87.29% breadth ≥10×.'
+        }
+      ],
       tools: [
         'Nextflow DSL2',
         'Docker',
@@ -112,24 +121,28 @@ export const projectsSection: ProjectsSectionData = {
         'GitHub Actions'
       ],
       caseStudyUrl: 'projects/tb-drug-resistance/',
+      reportUrl: 'previews/tb-drug-resistance/tb_resistance_report.html',
       repoUrl: 'https://github.com/mnawawii/tb-drug-resistance-pipeline'
     },
     {
       id: 'nf-variant-calling',
-      title: 'Reproducible Variant Calling Pipeline (nf-variant-calling)',
-      summary:
-        'Modular Nextflow DSL2 + Biocontainers pipeline for paired-end WGS/WES variant calling with automated synthetic validation and CI/CD.',
-      isSample: false,
+      title: 'Paired-End Variant Calling Pipeline (nf-variant-calling)',
+      subtitle: 'Nextflow DSL2 · Pinned BioContainers · Automated CI functional test',
+      paragraphs: [
+        'I wrote a Nextflow DSL2 pipeline for short-read paired-end variant calling so I could run the same workflow without unpinned tools or ad-hoc shell scripts. It reads a CSV samplesheet and runs FastQC, fastp, BWA-MEM with Samtools, BCFtools calling and filtering (QUAL ≥ 20, DP ≥ 5), and MultiQC inside version-pinned BioContainers.',
+        'To test the workflow end-to-end in GitHub Actions without storing large FASTQ files, I added a small Python script (seed 42) that generates synthetic PE150 reads from a 50 kb reference with 5 planted homozygous SNPs. In CI runs, all 6,666 synthetic reads align cleanly and the pipeline recovers all 5 planted SNPs, outputting indexed VCF files and a MultiQC report.'
+      ],
       pipelinePreview: {
         displayPath: 'mnawawii/nf-variant-calling · nextflow run main.nf -profile test,docker',
         multiqcPath: 'previews/nf-variant-calling/multiqc_report.html',
-        iframeTitle: 'Interactive MultiQC Report for nf-variant-calling',
+        iframeTitle: 'MultiQC report for nf-variant-calling synthetic test run',
         caption:
-          'Explore the DSL2 workflow DAG, inspect the static MultiQC v1.35 report generated from the synthetic test run, or verify the 5/5 recovered homozygous SNPs in the filtered VCF.',
+          'Switch between the workflow diagram, the MultiQC v1.35 report from the synthetic test run, and the filtered VCF table.',
         vcfCommand: 'bcftools view -H results/variants/sample1.filtered.vcf.gz',
-        validationBadge: '5/5 Ground-Truth SNPs Recovered · 0 False Positives',
+        validationNote:
+          'Functional test on synthetic data: 50 kb chr1 reference with 5 planted homozygous SNPs (all 5 recovered).',
         validationSummary:
-          'Synthetic 50 kb chr1 reference · 20.0x PE150 (3,333 pairs, seed 42) · 100.0% mapped · Validated automatically via GitHub Actions CI.',
+          '20.0× synthetic PE150 reads (3,333 pairs, seed 42) · 6,666/6,666 reads mapped · run automatically in GitHub Actions CI.',
         variants: [
           {
             chrom: 'chr1',
@@ -183,89 +196,50 @@ export const projectsSection: ProjectsSectionData = {
           }
         ]
       },
-      problem:
-        'Ad-hoc shell scripts for paired-end short-read variant calling frequently suffer from unpinned tool versions, fragile environment dependencies, and a lack of automated ground-truth regression checks.',
-      approach:
-        'Engineered a modular Nextflow DSL2 pipeline pairing CSV samplesheet ingestion with version-pinned BioContainers (FastQC, fastp, BWA-MEM + Samtools, BCFtools, and MultiQC), a deterministic Python stdlib synthetic read generator with 5 planted homozygous SNPs, and GitHub Actions CI.',
-      result:
-        'Achieved 100% read alignment (6,666/6,666 properly paired reads) and 5/5 ground-truth SNP recovery with 0 false positives in automated Docker CI runs, outputting indexed VCFs and an interactive MultiQC report.',
       tools: [
         'Nextflow DSL2',
         'Docker',
         'BWA-MEM',
+        'Samtools',
         'BCFtools',
         'FastQC',
+        'fastp',
         'MultiQC',
         'GitHub Actions'
       ],
-      demoUrl: '#nf-variant-calling-preview',
       repoUrl: 'https://github.com/mnawawii/nf-variant-calling'
-    },
+    }
+  ],
+  other: [
     {
       id: 'lims-sample-simulation',
-      title: 'Laboratory Sample Management LIMS (Interactive Simulation)',
-      isSample: false,
-      preview: {
-        imageSrc: 'images/lims-ui-preview.webp',
-        imageAlt:
-          'Screenshot of the LIMS Sample Management interface showing the 9x9 freezer cryobox map (BOX-PLS-001) and selected aliquot tube details (S-26-0001-A1) with status, remaining volume, and freeze-thaw count',
-        caption:
-          'Cryobox storage map (9×9 grid) and aliquot inspection view using synthetic sample data. Switch to Interactive preview to test registration, check-out, and role views directly.',
-        displayUrl: 'mnawawii.github.io/lims-simulation',
-        interactiveUrl: 'https://mnawawii.github.io/lims-simulation/',
-        iframeTitle: 'Interactive LIMS Sample Management Simulation'
-      },
-      problem:
-        'Tracking aliquoted biological specimens across freezer boxes, remaining volumes, freeze-thaw cycles, and role-restricted patient identifiers is error-prone when handled across disconnected spreadsheets.',
-      approach:
-        'Built a zero-dependency static LIMS prototype featuring automated 9×9 cryobox slot assignment, tube check-out and return with volume and freeze-thaw logging, live search, audit trails, and role-based views (Lab Officer vs. Researcher with masked identifiers) using synthetic client-side data.',
-      result:
-        'Published an interactive browser demo on GitHub Pages demonstrating traceable sample registration, storage mapping, and inventory auditing without exposing real clinical records.',
-      tools: ['LIMS', 'HTML5', 'CSS3', 'JavaScript', 'localStorage', 'GitHub Pages'],
+      title: 'Laboratory Sample Management LIMS (Browser Simulation)',
+      description:
+        'I built a static browser-based LIMS prototype to track 9×9 freezer cryobox slots, remaining tube volumes, and freeze-thaw cycles without juggling spreadsheets. It runs on synthetic client-side data with sample search, check-out and return logging, audit trails, and separate Lab Officer and Researcher views with masked IDs.',
+      tools: ['HTML', 'CSS', 'JavaScript', 'localStorage', 'GitHub Pages'],
       demoUrl: 'https://mnawawii.github.io/lims-simulation/',
       repoUrl: 'https://github.com/mnawawii/lims-simulation'
     },
     {
       id: 'tngs-batch-rmarkdown-pipeline',
-      title: 'TB Targeted NGS Batch Analysis & Resistance Grading Pipeline',
-      isSample: false,
-      problem:
-        'Consolidating Deeplex Myc-TB outputs, Illumina MiSeq i100 Plus run summaries, and laboratory spreadsheets manually across targeted NGS batches is time-consuming and prone to transcription inconsistencies.',
-      approach:
-        'Built an automated R Markdown pipeline that ingests Deeplex reports, sequencing summaries, and structured Excel sheets, then maps detected variants to drug-resistance grades following the WHO mutation catalogue (2nd edition).',
-      result:
-        'Delivered repeatable, SOP-traceable batch reports supporting targeted NGS analysis across 24+ processed samples without exposing patient-identifying information.',
-      tools: ['R Markdown', 'R', 'Deeplex Myc-TB', 'Illumina MiSeq i100 Plus', 'WHO Catalogue v2'],
-      demoUrl: 'TODO',
-      repoUrl: 'TODO'
+      title: 'TB Targeted NGS Batch Reporting (RC3ID)',
+      description:
+        'At RC3ID, I wrote an R Markdown workflow that combines Deeplex Myc-TB outputs, Illumina MiSeq i100 Plus run summaries, and lab spreadsheets into one batch report. It maps detected variants to resistance grades using the WHO mutation catalogue (2nd edition) and has supported 24+ processed samples without exposing patient-identifying data.',
+      tools: ['R Markdown', 'R', 'Deeplex Myc-TB', 'Illumina MiSeq i100 Plus', 'WHO Catalogue v2']
     },
     {
       id: 'stingless-bee-dna-barcoding',
-      title: 'Stingless Bee Food Plant DNA Barcoding (Undergraduate Thesis)',
-      isSample: false,
-      problem:
-        'Identifying floral food sources of the stingless bee (Tetragonula laeviceps Smith, 1857) in Sumedang Regency, West Java requires reliable molecular taxonomy beyond morphological inspection alone.',
-      approach:
-        'Applied dual-locus plant DNA barcoding targeting ITS2 and trnH-psbA markers, combining wet-lab DNA extraction, PCR, and Sanger sequencing with sequence editing, alignment, and taxonomic verification.',
-      result:
-        'Completed B.Sc. thesis at Universitas Padjadjaran establishing molecular barcode identifications of local T. laeviceps food plant taxa.',
-      tools: ['ITS2', 'trnH-psbA', 'Sanger Sequencing', 'MEGA12', 'BioEdit', 'BLAST'],
-      demoUrl: 'TODO',
-      repoUrl: 'TODO'
+      title: 'Stingless Bee Food Plant DNA Barcoding (B.Sc. Thesis)',
+      description:
+        'For my undergraduate thesis at Universitas Padjadjaran, I used ITS2 and trnH-psbA DNA barcoding to identify food plants of the stingless bee (Tetragonula laeviceps Smith, 1857) in Sumedang Regency, West Java. I handled DNA extraction, PCR, and Sanger sequencing, then edited and checked the sequences in BioEdit, MEGA12, and BLAST.',
+      tools: ['ITS2', 'trnH-psbA', 'Sanger Sequencing', 'MEGA12', 'BioEdit', 'BLAST']
     },
     {
       id: 'kobi-darwin-core-curation',
       title: 'Biodiversity Occurrence Curation in Darwin Core (KOBI)',
-      isSample: false,
-      problem:
-        'Multi-source Indonesian biodiversity records frequently contain inconsistent taxonomic nomenclature and non-standard spreadsheet schemas, hindering downstream aggregation and reuse.',
-      approach:
-        'Audited species names against authoritative taxonomic references and mapped heterogeneous occurrence attributes into standardized Darwin Core fields.',
-      result:
-        'Validated taxonomy and standardized thousands of species records for Konsorsium Biologi Indonesia (KOBI) into interoperable Darwin Core tables.',
-      tools: ['Darwin Core', 'Taxonomy Validation', 'Excel', 'QGIS'],
-      demoUrl: 'TODO',
-      repoUrl: 'TODO'
+      description:
+        'For Konsorsium Biologi Indonesia (KOBI), I checked species names against taxonomic references and mapped inconsistent occurrence spreadsheets into standard Darwin Core tables. I validated and standardized thousands of species records so they could be combined and reused across datasets.',
+      tools: ['Darwin Core', 'Taxonomy Validation', 'Excel', 'QGIS']
     }
   ]
 };

@@ -3,325 +3,194 @@ import { projectsSection } from '../data/projects';
 import { profile } from '../data/profile';
 import { isTodo, withBase } from '../utils/helpers';
 import PipelinePreview from './PipelinePreview.astro';
-
-const hasSampleCards = projectsSection.items.some((item) => item.isSample);
 ---
 
 <section
   id="projects"
   aria-labelledby="projects-heading"
-  class="border-b border-slate-200/80 py-16 sm:py-20 dark:border-slate-800/80"
+  class="border-b border-slate-200/80 py-14 sm:py-18 dark:border-slate-800/80"
 >
   <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl">
-      <h2
-        id="projects-heading"
-        class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50"
-      >
-        {projectsSection.heading}
-      </h2>
-      <p class="mt-2 text-base text-slate-600 dark:text-slate-400">
-        {projectsSection.subheading}
-      </p>
-    </div>
+    <h2
+      id="projects-heading"
+      class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50"
+    >
+      {projectsSection.heading}
+    </h2>
 
-    {
-      hasSampleCards && (
-        <p class="mt-4 rounded-lg border border-slate-200 bg-slate-100/80 px-4 py-3 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
-          {projectsSection.sampleDisclaimer}
-        </p>
-      )
-    }
-
-    <div class="mt-8 space-y-6">
+    <!-- Featured projects: detailed full-width layout with real output evidence -->
+    <div class="mt-8 divide-y divide-slate-200 dark:divide-slate-800">
       {
-        projectsSection.items.map((project) => {
+        projectsSection.featured.map((project) => {
           const hasCaseStudy = !isTodo(project.caseStudyUrl);
-          const hasDemo = !isTodo(project.demoUrl);
-          const isInternalDemo = Boolean(
-            hasDemo && project.demoUrl?.startsWith('#')
-          );
+          const hasReport = !isTodo(project.reportUrl);
           const hasRepo = !isTodo(project.repoUrl);
-          const preview = project.preview;
-          const pipelinePreview = project.pipelinePreview;
-          const hasInteractive = Boolean(
-            preview && !isTodo(preview.interactiveUrl)
-          );
           return (
-            <article class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/70">
-              <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                      {project.title}
-                    </h3>
-                    {project.isSample && (
-                      <span class="rounded border border-teal-700/30 bg-teal-700/10 px-2 py-0.5 font-mono text-xs font-semibold tracking-wide text-teal-800 dark:border-teal-400/30 dark:bg-teal-400/15 dark:text-teal-300">
-                        {projectsSection.sampleBadge}
-                      </span>
-                    )}
-                  </div>
-                  {project.summary && (
-                    <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                      {project.summary}
-                    </p>
-                  )}
+            <article class="py-10 first:pt-0">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="max-w-3xl">
+                  <h3 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+                    {project.title}
+                  </h3>
+                  <p class="mt-1 text-sm text-teal-700 dark:text-teal-400">
+                    {project.subtitle}
+                  </p>
                 </div>
 
-                {(hasCaseStudy || hasDemo || hasRepo) && (
-                  <div class="flex flex-wrap items-center gap-4">
-                    {hasCaseStudy && project.caseStudyUrl && (
-                      <a
-                        href={withBase(project.caseStudyUrl)}
-                        class="inline-flex items-center gap-1.5 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
-                      >
-                        <span>{projectsSection.labels.caseStudyLink}</span>
-                        <svg
-                          class="h-3.5 w-3.5"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 12h14" />
-                          <path d="m12 5 7 7-7 7" />
-                        </svg>
-                      </a>
-                    )}
-
-                    {hasDemo && (
-                      <a
-                        href={project.demoUrl}
-                        target={isInternalDemo ? undefined : '_blank'}
-                        rel={isInternalDemo ? undefined : 'noopener noreferrer'}
-                        class="inline-flex items-center gap-1.5 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
-                      >
-                        <span>
-                          {isInternalDemo
-                            ? projectsSection.labels.previewLink
-                            : projectsSection.labels.demoLink}
-                        </span>
-                        {isInternalDemo ? (
-                          <svg
-                            class="h-3.5 w-3.5"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M12 5v14" />
-                            <path d="m19 12-7 7-7-7" />
-                          </svg>
-                        ) : (
-                          <>
-                            <svg
-                              class="h-3.5 w-3.5"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M7 17 17 7" />
-                              <path d="M7 7h10v10" />
-                            </svg>
-                            <span class="sr-only">
-                              {profile.ui.externalLinkHint}
-                            </span>
-                          </>
-                        )}
-                      </a>
-                    )}
-
-                    {hasRepo && (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 transition-colors duration-150 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
-                      >
-                        <span>{projectsSection.labels.repoLink}</span>
-                        <svg
-                          class="h-4 w-4"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M7 17 17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
-                        <span class="sr-only">{profile.ui.externalLinkHint}</span>
-                      </a>
-                    )}
-                  </div>
-                )}
+                <div class="flex flex-wrap items-center gap-4 text-sm">
+                  {hasCaseStudy && project.caseStudyUrl && (
+                    <a
+                      href={withBase(project.caseStudyUrl)}
+                      class="rounded-md bg-teal-700 px-3.5 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
+                    >
+                      {projectsSection.labels.caseStudyLink}
+                    </a>
+                  )}
+                  {hasReport && project.reportUrl && (
+                    <a
+                      href={withBase(project.reportUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-teal-700 hover:decoration-teal-700 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-teal-400 dark:hover:decoration-teal-400"
+                    >
+                      <span>{projectsSection.labels.reportLink}</span>
+                      <span class="sr-only">{profile.ui.externalLinkHint}</span>
+                    </a>
+                  )}
+                  {hasRepo && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-4 transition-colors hover:text-teal-800 dark:text-teal-400 dark:decoration-teal-400/40 dark:hover:text-teal-300"
+                    >
+                      <span>{projectsSection.labels.repoLink}</span>
+                      <span class="sr-only">{profile.ui.externalLinkHint}</span>
+                    </a>
+                  )}
+                </div>
               </div>
 
-              {pipelinePreview && (
+              {project.metrics && project.metrics.length > 0 && (
+                <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-slate-200/80 py-4 sm:grid-cols-4 dark:border-slate-800/80">
+                  {project.metrics.map((metric) => (
+                    <div>
+                      <dt class="text-xs text-slate-500 dark:text-slate-400">
+                        {metric.label}
+                      </dt>
+                      <dd class="mt-0.5 font-mono text-lg font-semibold text-teal-700 dark:text-teal-400">
+                        {metric.value}
+                      </dd>
+                      <dd class="text-xs text-slate-600 dark:text-slate-400">
+                        {metric.note}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              <div class="mt-5 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+                {project.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+
+              {project.figures && project.figures.length > 0 && (
+                <div class="mt-6 grid gap-5 lg:grid-cols-2">
+                  {project.figures.map((fig) => (
+                    <figure class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                      <div class="bg-white p-3">
+                        <img
+                          src={withBase(fig.src)}
+                          alt={fig.alt}
+                          loading="lazy"
+                          decoding="async"
+                          class="block h-auto w-full"
+                        />
+                      </div>
+                      <figcaption class="border-t border-slate-200 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                        {fig.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+
+              {project.pipelinePreview && (
                 <PipelinePreview
                   projectId={project.id}
-                  preview={pipelinePreview}
+                  preview={project.pipelinePreview}
                 />
               )}
 
-              {preview && (
-                <figure
-                  data-project-preview
-                  class="mt-5 overflow-hidden rounded-lg border border-slate-200 bg-stone-50 dark:border-slate-800 dark:bg-slate-950"
-                >
-                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-100/80 px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
-                    <div class="flex min-w-0 items-center gap-2">
-                      <span
-                        class="flex items-center gap-1.5 shrink-0"
-                        aria-hidden="true"
-                      >
-                        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
-                        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
-                        <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
-                      </span>
-                      <span class="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
-                        {preview.displayUrl}
-                      </span>
-                    </div>
-
-                    {hasInteractive && (
-                      <button
-                        type="button"
-                        data-preview-toggle
-                        aria-pressed="false"
-                        data-interactive-url={preview.interactiveUrl}
-                        data-iframe-title={preview.iframeTitle}
-                        data-label-interactive={
-                          projectsSection.labels.interactivePreview
-                        }
-                        data-label-static={projectsSection.labels.staticPreview}
-                        class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition-colors duration-150 hover:border-teal-700 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300"
-                      >
-                        {projectsSection.labels.interactivePreview}
-                      </button>
-                    )}
-                  </div>
-
-                  <div data-preview-stage class="bg-white">
-                    <img
-                      data-preview-image
-                      src={withBase(preview.imageSrc)}
-                      alt={preview.imageAlt}
-                      width="1009"
-                      height="622"
-                      loading="lazy"
-                      decoding="async"
-                      class="block h-auto w-full"
-                    />
-                    {hasInteractive && (
-                      <div data-preview-iframe-slot hidden class="w-full" />
-                    )}
-                  </div>
-
-                  <figcaption class="border-t border-slate-200 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
-                    {preview.caption}
-                  </figcaption>
-                </figure>
-              )}
-
-              <dl class="mt-5 grid gap-5 md:grid-cols-3">
-                <div>
-                  <dt class="font-mono text-xs font-medium tracking-wide text-teal-700 uppercase dark:text-teal-400">
-                    {projectsSection.labels.problem}
-                  </dt>
-                  <dd class="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    {project.problem}
-                  </dd>
-                </div>
-
-                <div>
-                  <dt class="font-mono text-xs font-medium tracking-wide text-teal-700 uppercase dark:text-teal-400">
-                    {projectsSection.labels.approach}
-                  </dt>
-                  <dd class="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    {project.approach}
-                  </dd>
-                </div>
-
-                <div>
-                  <dt class="font-mono text-xs font-medium tracking-wide text-teal-700 uppercase dark:text-teal-400">
-                    {projectsSection.labels.result}
-                  </dt>
-                  <dd class="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    {project.result}
-                  </dd>
-                </div>
-              </dl>
-
-              <div class="mt-5 border-t border-slate-200/80 pt-4 dark:border-slate-800">
-                <ul
-                  aria-label={projectsSection.labels.tools}
-                  class="flex flex-wrap gap-2"
-                >
-                  {project.tools.map((tool) => (
-                    <li class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <p class="mt-5 text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-slate-700 dark:text-slate-300">
+                  {projectsSection.labels.tools}:
+                </span>{' '}
+                {project.tools.join(' · ')}
+              </p>
             </article>
           );
         })
       }
     </div>
+
+    <!-- Other projects: compact two-column layout without heavy bordered cards -->
+    <div class="mt-10 border-t border-slate-200 pt-10 dark:border-slate-800">
+      <h3 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+        {projectsSection.otherHeading}
+      </h3>
+
+      <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+        {
+          projectsSection.other.map((project) => {
+            const hasDemo = !isTodo(project.demoUrl);
+            const hasRepo = !isTodo(project.repoUrl);
+            return (
+              <article class="border-t border-slate-200/80 pt-4 dark:border-slate-800/80">
+                <h4 class="text-base font-semibold text-slate-900 dark:text-slate-100">
+                  {project.title}
+                </h4>
+
+                <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {project.description}
+                </p>
+
+                <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  {project.tools.join(' · ')}
+                </p>
+
+                {(hasDemo || hasRepo) && (
+                  <div class="mt-3 flex flex-wrap items-center gap-4 text-xs font-medium">
+                    {hasDemo && project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-teal-700 underline decoration-teal-700/40 underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:decoration-teal-400/40 dark:hover:text-teal-300"
+                      >
+                        <span>{projectsSection.labels.demoLink}</span>
+                        <span class="sr-only">{profile.ui.externalLinkHint}</span>
+                      </a>
+                    )}
+                    {hasRepo && project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-teal-400"
+                      >
+                        <span>{projectsSection.labels.repoLink}</span>
+                        <span class="sr-only">{profile.ui.externalLinkHint}</span>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
   </div>
 </section>
-
-<script is:inline>
-  (function () {
-    document
-      .querySelectorAll('[data-project-preview]')
-      .forEach(function (figure) {
-        var toggle = figure.querySelector('[data-preview-toggle]');
-        var img = figure.querySelector('[data-preview-image]');
-        var slot = figure.querySelector('[data-preview-iframe-slot]');
-        if (!toggle || !img || !slot) return;
-
-        toggle.addEventListener('click', function () {
-          var active = toggle.getAttribute('aria-pressed') === 'true';
-          var nextActive = !active;
-          toggle.setAttribute('aria-pressed', String(nextActive));
-          toggle.textContent = nextActive
-            ? toggle.getAttribute('data-label-static') || ''
-            : toggle.getAttribute('data-label-interactive') || '';
-
-          if (nextActive) {
-            if (!slot.querySelector('iframe')) {
-              var iframe = document.createElement('iframe');
-              iframe.src = toggle.getAttribute('data-interactive-url') || '';
-              iframe.title = toggle.getAttribute('data-iframe-title') || '';
-              iframe.className = 'block h-[540px] w-full border-0 sm:h-[640px]';
-              iframe.setAttribute(
-                'sandbox',
-                'allow-scripts allow-same-origin allow-forms'
-              );
-              slot.appendChild(iframe);
-            }
-            img.hidden = true;
-            slot.hidden = false;
-          } else {
-            slot.hidden = true;
-            img.hidden = false;
-          }
-        });
-      });
-  })();
-</script>
