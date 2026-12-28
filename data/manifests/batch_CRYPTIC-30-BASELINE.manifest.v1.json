@@ -1,0 +1,3427 @@
+{
+  "schema_version": "1.0.0",
+  "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+  "batch_id": "CRYPTIC-30-BASELINE",
+  "generated_at_utc": "2026-04-06T00:00:00Z",
+  "pipeline_name": "tb-drug-resistance-pipeline",
+  "pipeline_version": "1.0.0",
+  "tool_versions": {
+    "fastqc": "0.12.1",
+    "fastp": "0.23.4",
+    "samtools": "1.21",
+    "tb-profiler": "7.0.1",
+    "multiqc": "1.25.1"
+  },
+  "reference": {
+    "name": "Mycobacterium tuberculosis H37Rv",
+    "accession": "NC_000962.3",
+    "length_bp": 4411532,
+    "sha256": null
+  },
+  "catalogue": {
+    "name": "WHO MTB Mutation Catalogue",
+    "version": "who_v3",
+    "commit": "618cf0ff",
+    "release_date": "2026-03-11"
+  },
+  "summary": {
+    "total_samples": 30,
+    "qc_pass": 29,
+    "qc_warn": 0,
+    "qc_fail": 1,
+    "flagged_heteroresistance_samples": 3,
+    "cluster_count": null,
+    "lineage_counts": {
+      "lineage1": 2,
+      "lineage2": 9,
+      "lineage4": 19
+    },
+    "resistance_counts_by_drug": {
+      "RIF": {
+        "S": 6,
+        "R": 23,
+        "U": 0
+      },
+      "INH": {
+        "S": 11,
+        "R": 18,
+        "U": 0
+      },
+      "EMB": {
+        "S": 14,
+        "R": 15,
+        "U": 0
+      },
+      "LEV": {
+        "S": 20,
+        "R": 9,
+        "U": 0
+      },
+      "MXF": {
+        "S": 20,
+        "R": 9,
+        "U": 0
+      },
+      "AMI": {
+        "S": 24,
+        "R": 5,
+        "U": 0
+      }
+    }
+  },
+  "samples": [
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR2184327",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "FAIL",
+        "reasons": [
+          "LOW_BREADTH_10X"
+        ],
+        "metrics": {
+          "mean_depth": 104.86,
+          "median_depth": 110.0,
+          "breadth_10x_pct": 87.29,
+          "pct_mapped": 99.54,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 89.91,
+          "gc_content_pct": 63.05
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.3.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.3.2"
+        ]
+      },
+      "dr_type": "Not_Evaluated",
+      "resistance": [],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR2510732",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 33.73,
+          "median_depth": 34.0,
+          "breadth_10x_pct": 97.17,
+          "pct_mapped": 99.8,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 95.69,
+          "gc_content_pct": 65.01
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.6.2.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.6.2.2"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR3287312",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 92.6,
+          "median_depth": 93.0,
+          "breadth_10x_pct": 98.76,
+          "pct_mapped": 99.86,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 93.4,
+          "gc_content_pct": 65.44
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.3.4.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.3.4.2"
+        ]
+      },
+      "dr_type": "Pre-XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR3287417",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 107.63,
+          "median_depth": 108.0,
+          "breadth_10x_pct": 99.2,
+          "pct_mapped": 99.63,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 93.19,
+          "gc_content_pct": 65.2
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.1"
+        ]
+      },
+      "dr_type": "RR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR3287775",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 102.27,
+          "median_depth": 103.0,
+          "breadth_10x_pct": 99.37,
+          "pct_mapped": 99.61,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 92.16,
+          "gc_content_pct": 64.73
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.3.3",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.3.3"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4796447",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 103.98,
+          "median_depth": 105.0,
+          "breadth_10x_pct": 99.18,
+          "pct_mapped": 99.66,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 92.71,
+          "gc_content_pct": 65.51
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.1"
+        ]
+      },
+      "dr_type": "XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4796869",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 89.79,
+          "median_depth": 90.0,
+          "breadth_10x_pct": 99.2,
+          "pct_mapped": 99.67,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 89.42,
+          "gc_content_pct": 65.66
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.1"
+        ]
+      },
+      "dr_type": "Pre-XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "rpoB",
+              "hgvs": "p.Ser450Leu",
+              "allele_frequency": 1.0,
+              "depth": 82,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC 0.12 mg/L)."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "inhA",
+              "hgvs": "c.-777C>T",
+              "allele_frequency": 1.0,
+              "depth": 103,
+              "who_confidence_grade": "Assoc w R"
+            },
+            {
+              "gene": "katG",
+              "hgvs": "p.Ser315Thr",
+              "allele_frequency": 1.0,
+              "depth": 90,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC <=0.025 mg/L)."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "embB",
+              "hgvs": "p.Gln497Arg",
+              "allele_frequency": 1.0,
+              "depth": 99,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC <=0.06 mg/L)."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "gyrA",
+              "hgvs": "p.Asp94Gly",
+              "allele_frequency": 1.0,
+              "depth": 122,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC <=0.12 mg/L)."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "gyrA",
+              "hgvs": "p.Asp94Gly",
+              "allele_frequency": 1.0,
+              "depth": 122,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC <=0.06 mg/L)."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "rrs",
+              "hgvs": "n.1401A>G",
+              "allele_frequency": 0.2222,
+              "depth": 63,
+              "who_confidence_grade": "Assoc w R"
+            },
+            {
+              "gene": "eis",
+              "hgvs": "c.-14C>T",
+              "allele_frequency": 0.6186,
+              "depth": 118,
+              "who_confidence_grade": "Assoc w R - Interim"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC <=0.25 mg/L)."
+        }
+      ],
+      "heteroresistance_flags": [
+        {
+          "drug_code": "AMI",
+          "gene": "rrs",
+          "hgvs": "n.1401A>G",
+          "allele_frequency": 0.2222,
+          "depth": 63,
+          "who_confidence_grade": "Assoc w R",
+          "source": "low_freq_caller",
+          "note": "Exploratory Phase 5 baseline signal (suspected_pandrug_sample_swap); does not alter primary S/R/U calls."
+        }
+      ],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4797695",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 71.42,
+          "median_depth": 71.0,
+          "breadth_10x_pct": 99.17,
+          "pct_mapped": 99.65,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 95.71,
+          "gc_content_pct": 65.69
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.1.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.1.1"
+        ]
+      },
+      "dr_type": "Pre-XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "gyrA",
+              "hgvs": "p.Asp94His",
+              "allele_frequency": 1.0,
+              "depth": 90,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC 1.0 mg/L)."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4798358",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 104.06,
+          "median_depth": 103.0,
+          "breadth_10x_pct": 99.19,
+          "pct_mapped": 99.7,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 87.25,
+          "gc_content_pct": 66.51
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.1"
+        ]
+      },
+      "dr_type": "Pre-XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "gyrA",
+              "hgvs": "p.Ala90Val",
+              "allele_frequency": 1.0,
+              "depth": 105,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC 0.5 mg/L)."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "gyrA",
+              "hgvs": "p.Ala90Val",
+              "allele_frequency": 1.0,
+              "depth": 105,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC 0.25 mg/L)."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4808932",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 109.19,
+          "median_depth": 109.0,
+          "breadth_10x_pct": 99.37,
+          "pct_mapped": 99.68,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 91.38,
+          "gc_content_pct": 64.75
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.3.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.3.2.1"
+        ]
+      },
+      "dr_type": "Susceptible",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4809021",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 94.87,
+          "median_depth": 96.0,
+          "breadth_10x_pct": 98.38,
+          "pct_mapped": 99.61,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 89.02,
+          "gc_content_pct": 64.86
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.1"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4809063",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 92.94,
+          "median_depth": 94.0,
+          "breadth_10x_pct": 98.89,
+          "pct_mapped": 99.76,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 91.81,
+          "gc_content_pct": 65.19
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.4.1.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.4.1.1"
+        ]
+      },
+      "dr_type": "Susceptible",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Discordant with pDST (FN; MIC >4 mg/L)."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Discordant with pDST (FN; MIC >1.6 mg/L)."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Discordant with pDST (FN; MIC >8 mg/L)."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Discordant with pDST (FN; MIC >8 mg/L)."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Discordant with pDST (FN; MIC >4 mg/L)."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Discordant with pDST (FN; MIC >8 mg/L)."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4809173",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 105.78,
+          "median_depth": 106.0,
+          "breadth_10x_pct": 99.34,
+          "pct_mapped": 99.74,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 92.64,
+          "gc_content_pct": 64.83
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.4.1.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.4.1.1"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4809239",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 121.79,
+          "median_depth": 123.0,
+          "breadth_10x_pct": 98.86,
+          "pct_mapped": 99.38,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 93.17,
+          "gc_content_pct": 64.89
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage1",
+        "sub_lineage": "lineage1.2.2.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage1.2.2.2"
+        ]
+      },
+      "dr_type": "RR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4813274",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 128.37,
+          "median_depth": 132.0,
+          "breadth_10x_pct": 99.06,
+          "pct_mapped": 99.76,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 93.78,
+          "gc_content_pct": 66.17
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.3.3",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.3.3"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "rpoB",
+              "hgvs": "p.Ser450Leu",
+              "allele_frequency": 0.1988,
+              "depth": 166,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC 0.06 mg/L)."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "inhA",
+              "hgvs": "c.-777C>T",
+              "allele_frequency": 0.1304,
+              "depth": 115,
+              "who_confidence_grade": "Assoc w R"
+            }
+          ],
+          "interpretation_note": "Discordant with pDST (FP; MIC 0.05 mg/L)."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [
+        {
+          "drug_code": "RIF",
+          "gene": "rpoB",
+          "hgvs": "p.Ser450Leu",
+          "allele_frequency": 0.1988,
+          "depth": 166,
+          "who_confidence_grade": "Assoc w R",
+          "source": "low_freq_caller",
+          "note": "Exploratory Phase 5 baseline signal (minority_subclonal_heteroresistance_fp); does not alter primary S/R/U calls."
+        },
+        {
+          "drug_code": "INH",
+          "gene": "inhA",
+          "hgvs": "c.-777C>T",
+          "allele_frequency": 0.1304,
+          "depth": 115,
+          "who_confidence_grade": "Assoc w R",
+          "source": "low_freq_caller",
+          "note": "Exploratory Phase 5 baseline signal (minority_subclonal_heteroresistance_fp); does not alter primary S/R/U calls."
+        }
+      ],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4813946",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 99.38,
+          "median_depth": 101.0,
+          "breadth_10x_pct": 98.46,
+          "pct_mapped": 99.54,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 89.34,
+          "gc_content_pct": 64.79
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.1.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.1.2.1"
+        ]
+      },
+      "dr_type": "RR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4813953",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 106.65,
+          "median_depth": 108.0,
+          "breadth_10x_pct": 99.03,
+          "pct_mapped": 99.6,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 90.29,
+          "gc_content_pct": 64.58
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.1.2.1;lineage4.3.3",
+        "mixed_infection": true,
+        "supporting_lineages": [
+          "lineage4.1.2.1",
+          "lineage4.3.3"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Discordant with pDST (FN; MIC 8.0 mg/L)."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Discordant with pDST (FN; MIC 2.0 mg/L)."
+        }
+      ],
+      "heteroresistance_flags": [
+        {
+          "drug_code": "EMB",
+          "gene": "embB",
+          "hgvs": "p.Gln497Arg",
+          "allele_frequency": 0.0918,
+          "depth": 98,
+          "who_confidence_grade": "Assoc w R",
+          "source": "qc_fail_variants",
+          "note": "Exploratory Phase 5 baseline signal (sub_threshold_heteroresistance_fn); does not alter primary S/R/U calls."
+        }
+      ],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4813977",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 116.62,
+          "median_depth": 118.0,
+          "breadth_10x_pct": 99.47,
+          "pct_mapped": 99.72,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 89.24,
+          "gc_content_pct": 65.34
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.8",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.8"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4814002",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 99.27,
+          "median_depth": 101.0,
+          "breadth_10x_pct": 99.02,
+          "pct_mapped": 99.62,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 89.17,
+          "gc_content_pct": 64.98
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.1.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.1.2.1"
+        ]
+      },
+      "dr_type": "Susceptible",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4814060",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 96.54,
+          "median_depth": 101.0,
+          "breadth_10x_pct": 96.06,
+          "pct_mapped": 99.81,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 90.29,
+          "gc_content_pct": 64.14
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.3.4.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.3.4.2"
+        ]
+      },
+      "dr_type": "Susceptible",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4828371",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 43.47,
+          "median_depth": 39.0,
+          "breadth_10x_pct": 99.03,
+          "pct_mapped": 99.6,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 85.43,
+          "gc_content_pct": 67.0
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.2.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.2.2"
+        ]
+      },
+      "dr_type": "RR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4829158",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 104.02,
+          "median_depth": 106.0,
+          "breadth_10x_pct": 98.25,
+          "pct_mapped": 99.39,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 86.76,
+          "gc_content_pct": 64.94
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.6.2.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.6.2.2"
+        ]
+      },
+      "dr_type": "RR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4830673",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 72.02,
+          "median_depth": 73.0,
+          "breadth_10x_pct": 98.09,
+          "pct_mapped": 99.55,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 85.82,
+          "gc_content_pct": 65.02
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.1.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.1.2.1"
+        ]
+      },
+      "dr_type": "Susceptible",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4830808",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 55.07,
+          "median_depth": 54.0,
+          "breadth_10x_pct": 97.95,
+          "pct_mapped": 99.28,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 89.74,
+          "gc_content_pct": 64.76
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage1",
+        "sub_lineage": "lineage1.1.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage1.1.2"
+        ]
+      },
+      "dr_type": "Pre-XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4831619",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 51.48,
+          "median_depth": 52.0,
+          "breadth_10x_pct": 98.96,
+          "pct_mapped": 99.47,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 89.9,
+          "gc_content_pct": 65.49
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.2.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.2.2"
+        ]
+      },
+      "dr_type": "Pre-XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4831628",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 58.44,
+          "median_depth": 58.0,
+          "breadth_10x_pct": 99.54,
+          "pct_mapped": 99.57,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 90.27,
+          "gc_content_pct": 65.36
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.1.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.1.2"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR4831944",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 46.67,
+          "median_depth": 47.0,
+          "breadth_10x_pct": 97.01,
+          "pct_mapped": 99.52,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 87.69,
+          "gc_content_pct": 64.56
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.1"
+        ]
+      },
+      "dr_type": "MDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR8665808",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 85.99,
+          "median_depth": 85.0,
+          "breadth_10x_pct": 99.21,
+          "pct_mapped": 99.73,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 96.57,
+          "gc_content_pct": 64.53
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage4",
+        "sub_lineage": "lineage4.3.3",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage4.3.3"
+        ]
+      },
+      "dr_type": "Pre-XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR8686157",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 103.66,
+          "median_depth": 105.0,
+          "breadth_10x_pct": 98.83,
+          "pct_mapped": 99.64,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 88.75,
+          "gc_content_pct": 65.33
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.2",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.2"
+        ]
+      },
+      "dr_type": "Pre-XDR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "R",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 compiled deterministically from saved public CRyPTIC 30-isolate baseline tables (tb-drug-resistance-pipeline v1.0.0); not a validated clinical diagnostic tool.",
+      "sample_id": "ERR8699135",
+      "batch_id": "CRYPTIC-30-BASELINE",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-04-06T00:00:00Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.0.0",
+      "tool_versions": {
+        "fastqc": "0.12.1",
+        "fastp": "0.23.4",
+        "samtools": "1.21",
+        "tb-profiler": "7.0.1",
+        "multiqc": "1.25.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": null
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 95.0,
+          "median_depth": 96.0,
+          "breadth_10x_pct": 99.05,
+          "pct_mapped": 99.65,
+          "contamination_estimate_pct": null,
+          "contamination_method": null,
+          "q30_rate_pct": 90.23,
+          "gc_content_pct": 65.35
+        }
+      },
+      "lineage": {
+        "main_lineage": "lineage2",
+        "sub_lineage": "lineage2.2.1.1",
+        "mixed_infection": false,
+        "supporting_lineages": [
+          "lineage2.2.1.1"
+        ]
+      },
+      "dr_type": "Susceptible",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": "Concordant with HIGH-quality CRyPTIC pDST in saved baseline; per-variant HGVS details for concordant calls require local pipeline re-run."
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": null,
+      "artifacts": {
+        "multiqc_report": null,
+        "vcf": null,
+        "vcf_index": null,
+        "bam": null,
+        "bam_index": null,
+        "tbprofiler_json": null,
+        "report": "previews/tb-drug-resistance/tb_resistance_report.html"
+      }
+    }
+  ],
+  "artifacts": {
+    "multiqc_report": null,
+    "batch_report": "previews/tb-drug-resistance/tb_resistance_report.html",
+    "collated_summary": null,
+    "validation_summary": "report/tables/validation_summary.json",
+    "phylogeny_tree": null,
+    "snp_distance_matrix": null
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "batches": {
+    "CRYPTIC-30-BASELINE": {
+      "label": "CRyPTIC Public WGS Cohort (n=30)",
+      "cohort_type": "Public CRyPTIC WGS",
+      "default_site": "Multi-site (CRyPTIC)",
+      "notes": "Compiled deterministically from saved Phase 1/4 baseline logs (29/30 QC PASS, 155/174 pDST concordant). Full-cohort Kraken2 contamination and phylogeny require local 7.52 GB ENA re-run (TODO: run locally)."
+    },
+    "SYNTHETIC-PHYLO-01": {
+      "label": "Synthetic WGS Phylogeny & Cluster Cohort (n=6)",
+      "cohort_type": "Synthetic WGS Demo",
+      "default_site": "synthetic-phylo",
+      "notes": "Live Docker run of tb-drug-resistance-pipeline v1.6.0 (-profile phylo_test,docker) demonstrating masked core-SNP distances, IQ-TREE phylogeny, and 5/12-SNP clustering."
+    },
+    "SYNTHETIC-TNGS-01": {
+      "label": "Synthetic tNGS Amplicon Cohort (n=4)",
+      "cohort_type": "Synthetic tNGS Demo",
+      "default_site": "synthetic-tngs",
+      "notes": "Synthetic Deeplex-like targeted NGS manifest exercising PASS/WARN/FAIL QC gating, WHO Group 3 'U' call handling, and 4.8% minority heteroresistance flagging."
+    },
+    "LIMS-RT-01": {
+      "label": "LIMS \u2192 Pipeline \u2192 LIMS Round-Trip Cohort (n=2)",
+      "cohort_type": "Synthetic LIMS Round-Trip",
+      "default_site": "synthetic-lims",
+      "notes": "Live Docker run of tb-drug-resistance-pipeline v1.7.0 executed directly on samplesheet_LIMS-RT-01.v1.csv exported from lims-simulation."
+    }
+  },
+  "sample_sites": {
+    "ERR2184327": "site.05",
+    "ERR2510732": "site.06",
+    "ERR3287312": "site.05",
+    "ERR3287417": "site.05",
+    "ERR3287775": "site.05",
+    "ERR4796447": "site.04",
+    "ERR4796869": "site.04",
+    "ERR4797695": "site.04",
+    "ERR4798358": "site.04",
+    "ERR4808932": "site.10",
+    "ERR4809021": "site.10",
+    "ERR4809063": "site.10",
+    "ERR4809173": "site.10",
+    "ERR4809239": "site.10",
+    "ERR4813274": "site.05",
+    "ERR4813946": "site.14",
+    "ERR4813953": "site.14",
+    "ERR4813977": "site.14",
+    "ERR4814002": "site.14",
+    "ERR4814060": "site.14",
+    "ERR4828371": "site.08",
+    "ERR4829158": "site.06",
+    "ERR4830673": "site.06",
+    "ERR4830808": "site.06",
+    "ERR4831619": "site.08",
+    "ERR4831628": "site.08",
+    "ERR4831944": "site.08",
+    "ERR8665808": "site.11",
+    "ERR8686157": "site.20",
+    "ERR8699135": "site.20"
+  }
+}
