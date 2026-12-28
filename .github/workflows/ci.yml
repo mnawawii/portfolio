@@ -1,0 +1,24 @@
+name: Build & Dashboard Consistency CI
+
+on:
+  push:
+    branches: [main, 'phase-*']
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build static site (including manifest data generation)
+        run: npm run build
+      - name: Verify manifest-to-dashboard consistency
+        run: npm test

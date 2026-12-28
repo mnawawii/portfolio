@@ -1,0 +1,440 @@
+{
+  "schema_version": "1.0.0",
+  "disclaimer": "Research use only \u2014 generated from public or synthetic sequencing data; not a validated clinical diagnostic tool.",
+  "batch_id": "LIMS-RT-01",
+  "generated_at_utc": "2026-12-27T14:01:03Z",
+  "pipeline_name": "tb-drug-resistance-pipeline",
+  "pipeline_version": "1.7.0",
+  "tool_versions": {
+    "nextflow": "26.10.9",
+    "tb_profiler": "7.0.1"
+  },
+  "reference": {
+    "name": "Mycobacterium tuberculosis H37Rv",
+    "accession": "NC_000962.3",
+    "length_bp": 4411532,
+    "sha256": "7846c3926a60fd6a374a45494abbfd9f175696278ef191a410d6c4eba005a240"
+  },
+  "catalogue": {
+    "name": "WHO MTB Mutation Catalogue",
+    "version": "who_v3",
+    "commit": "618cf0ff",
+    "release_date": "2026-03-11"
+  },
+  "summary": {
+    "total_samples": 2,
+    "qc_pass": 2,
+    "qc_warn": 0,
+    "qc_fail": 0,
+    "flagged_heteroresistance_samples": 0,
+    "cluster_count": 1,
+    "lineage_counts": {},
+    "resistance_counts_by_drug": {
+      "RIF": {
+        "S": 1,
+        "R": 1,
+        "U": 0
+      },
+      "INH": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "EMB": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "PZA": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "LEV": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "MXF": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "BDQ": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "LZD": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "CFZ": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "DLM": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "AMI": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "STM": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      },
+      "ETH": {
+        "S": 2,
+        "R": 0,
+        "U": 0
+      }
+    }
+  },
+  "samples": [
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 generated from public or synthetic sequencing data; not a validated clinical diagnostic tool.",
+      "sample_id": "S-26-0003",
+      "batch_id": "LIMS-RT-01",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-12-27T14:01:03Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.7.0",
+      "tool_versions": {
+        "nextflow": "26.10.9",
+        "tb_profiler": "7.0.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": "7846c3926a60fd6a374a45494abbfd9f175696278ef191a410d6c4eba005a240"
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 1.53,
+          "median_depth": 0.0,
+          "breadth_10x_pct": 4.17,
+          "pct_mapped": 100.0,
+          "contamination_estimate_pct": 0.0,
+          "contamination_method": "kraken2",
+          "q30_rate_pct": 100.0,
+          "gc_content_pct": 64.75
+        }
+      },
+      "lineage": {
+        "main_lineage": null,
+        "sub_lineage": null,
+        "mixed_infection": false,
+        "supporting_lineages": []
+      },
+      "dr_type": "RR-TB",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "R",
+          "supporting_variants": [
+            {
+              "gene": "rpoB",
+              "locus_tag": "Rv0667",
+              "hgvs": "p.Ser450Leu",
+              "nucleotide_change": "c.1349C>T",
+              "variant_type": "missense_variant",
+              "allele_frequency": 1.0,
+              "depth": 39,
+              "who_confidence_grade": "Assoc w R",
+              "filter": "pass"
+            }
+          ],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "PZA",
+          "drug_name": "pyrazinamide",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "BDQ",
+          "drug_name": "bedaquiline",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "LZD",
+          "drug_name": "linezolid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "CFZ",
+          "drug_name": "clofazimine",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "DLM",
+          "drug_name": "delamanid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "STM",
+          "drug_name": "streptomycin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "ETH",
+          "drug_name": "ethionamide",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": {
+        "cluster_id": "CLUST-01",
+        "nearest_neighbour_id": "S-26-0004",
+        "nearest_neighbour_snp_distance": 0,
+        "snp_threshold": 12,
+        "cluster_size": 2,
+        "method": "single_linkage_masked_core_snp"
+      },
+      "artifacts": {
+        "multiqc_report": "results/multiqc/multiqc_report.html",
+        "vcf": "results/variants/S-26-0003.vcf.gz",
+        "vcf_index": "results/variants/S-26-0003.vcf.gz.tbi",
+        "bam": "results/aligned/S-26-0003.bam",
+        "bam_index": "results/aligned/S-26-0003.bam.bai",
+        "tbprofiler_json": "results/tbprofiler/S-26-0003.results.json",
+        "report": "results/reports/samples/S-26-0003.report.html"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disclaimer": "Research use only \u2014 generated from public or synthetic sequencing data; not a validated clinical diagnostic tool.",
+      "sample_id": "S-26-0004",
+      "batch_id": "LIMS-RT-01",
+      "platform": "illumina",
+      "assay": "wgs",
+      "generated_at_utc": "2026-12-27T14:01:03Z",
+      "pipeline_name": "tb-drug-resistance-pipeline",
+      "pipeline_version": "1.7.0",
+      "tool_versions": {
+        "nextflow": "26.10.9",
+        "tb_profiler": "7.0.1"
+      },
+      "reference": {
+        "name": "Mycobacterium tuberculosis H37Rv",
+        "accession": "NC_000962.3",
+        "length_bp": 4411532,
+        "sha256": "7846c3926a60fd6a374a45494abbfd9f175696278ef191a410d6c4eba005a240"
+      },
+      "catalogue": {
+        "name": "WHO MTB Mutation Catalogue",
+        "version": "who_v3",
+        "commit": "618cf0ff",
+        "release_date": "2026-03-11"
+      },
+      "qc": {
+        "status": "PASS",
+        "reasons": [],
+        "metrics": {
+          "mean_depth": 1.53,
+          "median_depth": 0.0,
+          "breadth_10x_pct": 4.17,
+          "pct_mapped": 100.0,
+          "contamination_estimate_pct": 0.0,
+          "contamination_method": "kraken2",
+          "q30_rate_pct": 100.0,
+          "gc_content_pct": 64.75
+        }
+      },
+      "lineage": {
+        "main_lineage": null,
+        "sub_lineage": null,
+        "mixed_infection": false,
+        "supporting_lineages": []
+      },
+      "dr_type": "Susceptible",
+      "resistance": [
+        {
+          "drug_code": "RIF",
+          "drug_name": "rifampicin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "INH",
+          "drug_name": "isoniazid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "EMB",
+          "drug_name": "ethambutol",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "PZA",
+          "drug_name": "pyrazinamide",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "LEV",
+          "drug_name": "levofloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "MXF",
+          "drug_name": "moxifloxacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "BDQ",
+          "drug_name": "bedaquiline",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "LZD",
+          "drug_name": "linezolid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "CFZ",
+          "drug_name": "clofazimine",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "DLM",
+          "drug_name": "delamanid",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "AMI",
+          "drug_name": "amikacin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "STM",
+          "drug_name": "streptomycin",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        },
+        {
+          "drug_code": "ETH",
+          "drug_name": "ethionamide",
+          "call": "S",
+          "supporting_variants": [],
+          "interpretation_note": null
+        }
+      ],
+      "heteroresistance_flags": [],
+      "cluster": {
+        "cluster_id": "CLUST-01",
+        "nearest_neighbour_id": "S-26-0003",
+        "nearest_neighbour_snp_distance": 0,
+        "snp_threshold": 12,
+        "cluster_size": 2,
+        "method": "single_linkage_masked_core_snp"
+      },
+      "artifacts": {
+        "multiqc_report": "results/multiqc/multiqc_report.html",
+        "vcf": "results/variants/S-26-0004.vcf.gz",
+        "vcf_index": "results/variants/S-26-0004.vcf.gz.tbi",
+        "bam": "results/aligned/S-26-0004.bam",
+        "bam_index": "results/aligned/S-26-0004.bam.bai",
+        "tbprofiler_json": "results/tbprofiler/S-26-0004.results.json",
+        "report": "results/reports/samples/S-26-0004.report.html"
+      }
+    }
+  ],
+  "artifacts": {
+    "multiqc_report": "results/multiqc/multiqc_report.html",
+    "batch_report": "results/reports/batch_LIMS-RT-01.report.html",
+    "collated_summary": "results/collated/tbprofiler.txt",
+    "validation_summary": null,
+    "phylogeny_tree": null,
+    "snp_distance_matrix": "results/phylogeny/snp_distance_matrix.tsv"
+  }
+}
