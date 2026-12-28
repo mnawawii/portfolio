@@ -1,0 +1,811 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { withBase } from '../../utils/helpers';
+import dashboardData from '../../data/tbDashboard.generated.json';
+
+const projectsHomeHref = `${withBase('/')}#projects`;
+const caseStudyHref = withBase('projects/tb-drug-resistance/');
+const repoUrl = 'https://github.com/mnawawii/tb-drug-resistance-pipeline';
+
+const { totals, batches, filter_options, drug_catalog, samples } = dashboardData;
+
+const flaggedQcSamples = samples.filter((s) => s.qc_status !== 'PASS');
+const flaggedHetRows = samples.flatMap((s) =>
+  s.heteroresistance_flags.map((flag) => ({
+    sample_id: s.sample_id,
+    batch_id: s.batch_id,
+    site: s.site,
+    assay: s.assay,
+    qc_status: s.qc_status,
+    dr_type: s.dr_type,
+    ...flag
+  }))
+);
+
+const lineageEntries = Object.entries(totals.lineage_counts);
+const maxLineageCount = Math.max(1, ...lineageEntries.map(([, c]) => c));
+
+const drugRows = drug_catalog.map((d) => {
+  const counts = totals.drug_counts[d.code] || { R: 0, U: 0, S: 0, evaluated: 0 };
+  const pctR = counts.evaluated > 0 ? ((counts.R / counts.evaluated) * 100).toFixed(1) : '0.0';
+  const pctU = counts.evaluated > 0 ? ((counts.U / counts.evaluated) * 100).toFixed(1) : '0.0';
+  return { ...d, ...counts, pctR, pctU };
+});
+
+function qcBadgeClass(status: string): string {
+  if (status === 'PASS') {
+    return 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 border border-teal-300 dark:border-teal-800';
+  }
+  if (status === 'WARN') {
+    return 'bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-800';
+  }
+  return 'bg-rose-100 text-rose-950 dark:bg-rose-950 dark:text-rose-200 border border-rose-300 dark:border-rose-800';
+}
+
+function qcSymbol(status: string): string {
+  if (status === 'PASS') return '✓';
+  if (status === 'WARN') return '▲';
+  return '✕';
+}
+
+const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="TB Genomics Manifest Dashboard — Muhamad Nawawi"
+  description="Static build-time Mycobacterium tuberculosis genomics dashboard compiled from versioned Batch Results Manifest v1 JSON files: resistance prevalence, QC pass rates, lineage distribution, cluster overview, and heteroresistance flags."
+>
+  <Navbar />
+
+  <main id="main-content" class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <!-- Navigation breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-3 text-sm">
+        <a
+          href={projectsHomeHref}
+          class="font-medium text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+        >
+          ← Back to Projects
+        </a>
+        <span class="text-slate-400 dark:text-slate-600" aria-hidden="true">/</span>
+        <a
+          href={caseStudyHref}
+          class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-teal-400"
+        >
+          CRyPTIC Case Study
+        </a>
+      </nav>
+
+      <!-- Mandatory research-use-only notice -->
+      <aside
+        role="note"
+        aria-label="Research disclaimer"
+        class="mt-5 border-l-2 border-amber-600 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100"
+      >
+        <strong class="font-semibold">Research Use Only — Not a Validated Clinical Diagnostic:</strong>{' '}
+        This static dashboard is generated at build time directly from committed Results Manifest v1 JSON files covering both a public CRyPTIC WGS baseline cohort (<code class="font-mono text-xs">n=30</code>) and synthetic pipeline/tNGS/LIMS demonstration batches (<code class="font-mono text-xs">n=12</code>). No patient-identifiable data is included.
+      </aside>
+
+      <!-- Header -->
+      <header class="mt-6 border-b border-slate-200 pb-8 dark:border-slate-800">
+        <p class="text-sm font-medium text-teal-800 dark:text-teal-300">
+          Static Manifest Dashboard · Contract v{dashboardData.schema_version} · Zero Backend
+        </p>
+        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
+          Mycobacterium tuberculosis Genomics Dashboard
+        </h1>
+        <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Interactive cohort summary compiled from <strong class="font-semibold text-slate-900 dark:text-slate-100">{batches.length} committed Batch Results Manifest v1 files</strong> ({totals.total_samples} isolates total). Filter by batch, CRyPTIC/synthetic site, assay (<code class="font-mono text-sm">wgs</code> / <code class="font-mono text-sm">tngs_amplicon</code>), or main lineage to inspect QC gating, WHO v3 resistance prevalence, lineage structure, transmission clusters, and exploratory heteroresistance flags.
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-4 text-sm">
+          <a
+            href={caseStudyHref}
+            class="inline-flex items-center rounded-md bg-teal-700 px-4 py-2 font-medium text-white transition-colors hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
+          >
+            Read CRyPTIC validation case study
+          </a>
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-slate-700 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-teal-700 dark:text-slate-200 dark:decoration-slate-600 dark:hover:text-teal-300"
+          >
+            View pipeline &amp; v1 contracts on GitHub
+          </a>
+        </div>
+      </header>
+
+      <!-- Filter controls -->
+      <section aria-labelledby="filters-heading" class="mt-8 rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="filters-heading" class="text-base font-semibold text-slate-900 dark:text-slate-100">
+            Filter Cohorts
+          </h2>
+          <button
+            id="btn-reset-filters"
+            type="button"
+            class="rounded-md border border-slate-300 bg-stone-50 px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-teal-700 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300"
+          >
+            Reset all filters
+          </button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label for="filter-batch" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              Batch
+            </label>
+            <select
+              id="filter-batch"
+              class="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            >
+              <option value="ALL">All batches ({batches.length})</option>
+              {
+                filter_options.batches.map((b) => (
+                  <option value={b.id}>{b.label}</option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-site" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              Site / Source
+            </label>
+            <select
+              id="filter-site"
+              class="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            >
+              <option value="ALL">All sites ({filter_options.sites.length})</option>
+              {
+                filter_options.sites.map((site) => (
+                  <option value={site}>{site}</option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-assay" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              Assay
+            </label>
+            <select
+              id="filter-assay"
+              class="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            >
+              <option value="ALL">All assays ({filter_options.assays.length})</option>
+              {
+                filter_options.assays.map((assay) => (
+                  <option value={assay}>{assay === 'wgs' ? 'WGS (wgs)' : 'Targeted NGS (tngs_amplicon)'}</option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-lineage" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              Main Lineage
+            </label>
+            <select
+              id="filter-lineage"
+              class="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            >
+              <option value="ALL">All lineages ({filter_options.lineages.length})</option>
+              {
+                filter_options.lineages.map((lin) => (
+                  <option value={lin}>{lin}</option>
+                ))
+              }
+            </select>
+          </div>
+        </div>
+
+        <p
+          id="filter-status"
+          role="status"
+          aria-live="polite"
+          class="mt-3 text-xs text-slate-600 dark:text-slate-300"
+        >
+          Showing all {totals.total_samples} isolates across {batches.length} batches.
+        </p>
+      </section>
+
+      <!-- KPI Summary Cards -->
+      <section aria-labelledby="kpi-heading" class="mt-8">
+        <h2 id="kpi-heading" class="sr-only">Key Cohort Summary Metrics</h2>
+        <dl class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">Total Isolates</dt>
+            <dd id="kpi-total" data-metric="total_samples" class="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50">
+              {totals.total_samples}
+            </dd>
+            <dd id="kpi-batches-note" class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+              {batches.length} manifest batches
+            </dd>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">QC Pass Rate</dt>
+            <dd id="kpi-qc-rate" data-metric="qc_pass_rate_pct" class="mt-1 font-mono text-2xl font-semibold text-teal-800 dark:text-teal-300">
+              {totals.qc_pass_rate_pct}%
+            </dd>
+            <dd id="kpi-qc-breakdown" class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+              <span data-metric="qc_pass">{totals.qc_pass}</span> PASS ·
+              <span data-metric="qc_warn">{totals.qc_warn}</span> WARN ·
+              <span data-metric="qc_fail">{totals.qc_fail}</span> FAIL
+            </dd>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">Genotypic Resistant</dt>
+            <dd id="kpi-resistant" data-metric="resistant_samples" class="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50">
+              {totals.resistant_samples}
+            </dd>
+            <dd class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+              RR / HR / MDR / Pre-XDR / XDR
+            </dd>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">Heteroresistance Flags</dt>
+            <dd id="kpi-het" data-metric="flagged_heteroresistance_samples" class="mt-1 font-mono text-2xl font-semibold text-amber-800 dark:text-amber-300">
+              {totals.flagged_heteroresistance_samples}
+            </dd>
+            <dd class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+              Exploratory minority variants
+            </dd>
+          </div>
+
+          <div class="col-span-2 rounded-xl border border-slate-200 bg-white p-4 sm:col-span-1 dark:border-slate-800 dark:bg-slate-900">
+            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">Clustered Isolates</dt>
+            <dd id="kpi-clustered" data-metric="clustered_samples" class="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50">
+              {totals.clustered_samples}
+            </dd>
+            <dd id="kpi-cluster-groups" class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+              <span data-metric="cluster_group_count">{totals.cluster_group_count}</span> cluster groups
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Resistance Prevalence by Drug + Lineage Distribution -->
+      <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-5">
+        <!-- Resistance Prevalence by Drug -->
+        <section aria-labelledby="drug-heading" class="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
+          <h2 id="drug-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            Resistance Prevalence by Drug
+          </h2>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Computed strictly over QC-evaluated isolates (QC-FAIL samples emit no resistance calls). Denominators vary by panel: CRyPTIC baseline covers 6 pDST-validated drugs; pipeline WGS/tNGS manifests cover 13 WHO drugs.
+          </p>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <caption class="sr-only">Genotypic drug resistance prevalence by canonical WHO drug code</caption>
+              <thead>
+                <tr class="border-b border-slate-200 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <th scope="col" class="py-2 pr-3">Drug</th>
+                  <th scope="col" class="py-2 pr-3">Prevalence (% R)</th>
+                  <th scope="col" class="py-2 pr-2 text-right">R</th>
+                  <th scope="col" class="py-2 pr-2 text-right">U</th>
+                  <th scope="col" class="py-2 text-right">S</th>
+                </tr>
+              </thead>
+              <tbody id="drug-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                {
+                  drugRows.map((d) => (
+                    <tr data-drug-row={d.code}>
+                      <td class="py-2.5 pr-3 whitespace-nowrap">
+                        <span class="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">{d.code}</span>
+                        <span class="ml-1.5 text-xs text-slate-600 dark:text-slate-300">{d.display}</span>
+                      </td>
+                      <td class="w-44 py-2.5 pr-3">
+                        <div class="flex items-center gap-2">
+                          <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true">
+                            <div
+                              class="h-full rounded-full bg-teal-700 dark:bg-teal-400"
+                              style={`width: ${d.pctR}%`}
+                            />
+                          </div>
+                          <span class="w-12 text-right font-mono text-xs text-slate-800 dark:text-slate-200">
+                            {d.pctR}%
+                          </span>
+                        </div>
+                      </td>
+                      <td data-drug-r={d.code} class="py-2.5 pr-2 text-right font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
+                        {d.R}
+                      </td>
+                      <td data-drug-u={d.code} class="py-2.5 pr-2 text-right font-mono text-xs text-amber-800 dark:text-amber-300">
+                        {d.U}
+                      </td>
+                      <td data-drug-s={d.code} class="py-2.5 text-right font-mono text-xs text-slate-600 dark:text-slate-300">
+                        {d.S}
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Lineage Distribution -->
+        <section aria-labelledby="lineage-heading" class="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+          <h2 id="lineage-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            Lineage Distribution
+          </h2>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Main MTBC lineages assigned from TB-Profiler Coll barcode SNPs. Target-gene smoke runs without full-genome barcode coverage appear as <code class="font-mono">Unassigned</code>.
+          </p>
+
+          <ul id="lineage-list" class="mt-5 space-y-3">
+            {
+              lineageEntries.map(([lin, count]) => {
+                const pct = ((count / totals.total_samples) * 100).toFixed(1);
+                const widthPct = ((count / maxLineageCount) * 100).toFixed(1);
+                return (
+                  <li data-lineage-row={lin}>
+                    <div class="flex items-baseline justify-between text-sm">
+                      <span class="font-mono text-xs font-medium text-slate-900 dark:text-slate-100">{lin}</span>
+                      <span class="font-mono text-xs text-slate-700 dark:text-slate-300">
+                        <strong data-lineage-count={lin}>{count}</strong> ({pct}%)
+                      </span>
+                    </div>
+                    <div class="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true">
+                      <div
+                        class="h-full rounded-full bg-slate-700 dark:bg-slate-300"
+                        style={`width: ${widthPct}%`}
+                      />
+                    </div>
+                  </li>
+                );
+              })
+            }
+          </ul>
+
+          <!-- Cluster Overview (embedded cleanly under Lineage on desktop) -->
+          <div class="mt-8 border-t border-slate-200 pt-5 dark:border-slate-800">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
+              Transmission Cluster Overview
+            </h3>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Clusters below come exclusively from synthetic method-demonstration cohorts (not an outbreak investigation). CRyPTIC full-cohort phylogeny requires local ENA download (<code class="font-mono">TODO: run locally</code>).
+            </p>
+
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <caption class="sr-only">Detected SNP clusters in filtered cohorts</caption>
+                <thead>
+                  <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                    <th scope="col" class="py-2 pr-2">Cluster</th>
+                    <th scope="col" class="py-2 pr-2">Batch</th>
+                    <th scope="col" class="py-2 pr-2 text-right">n</th>
+                    <th scope="col" class="py-2 text-right">NN SNP</th>
+                  </tr>
+                </thead>
+                <tbody id="cluster-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                  {
+                    totals.clusters.map((c) => (
+                      <tr>
+                        <td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">{c.cluster_id}</td>
+                        <td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">{c.batch_id}</td>
+                        <td class="py-2 pr-2 text-right font-mono text-slate-900 dark:text-slate-100">{c.member_count}</td>
+                        <td class="py-2 text-right font-mono text-slate-700 dark:text-slate-300">
+                          {c.min_nn_snp === c.max_nn_snp ? `${c.min_nn_snp}` : `${c.min_nn_snp}–${c.max_nn_snp}`} (≤{c.snp_threshold})
+                        </td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Flagged Samples: QC WARN/FAIL + Exploratory Heteroresistance -->
+      <section aria-labelledby="flagged-heading" class="mt-10 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <h2 id="flagged-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          Flagged Samples (QC Gate &amp; Exploratory Heteroresistance)
+        </h2>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          QC-FAIL isolates are blocked from resistance interpretation. Heteroresistance flags are strictly exploratory and never silently modify primary <code class="font-mono">S/R/U</code> calls.
+        </p>
+
+        <div class="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <!-- QC WARN / FAIL Table -->
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              QC Gate Alerts (WARN / FAIL)
+            </h3>
+            <div class="mt-2 overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <caption class="sr-only">Samples with QC WARN or FAIL status</caption>
+                <thead>
+                  <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                    <th scope="col" class="py-2 pr-2">Sample</th>
+                    <th scope="col" class="py-2 pr-2">Batch</th>
+                    <th scope="col" class="py-2 pr-2">Status</th>
+                    <th scope="col" class="py-2">Reasons</th>
+                  </tr>
+                </thead>
+                <tbody id="qc-flags-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                  {
+                    flaggedQcSamples.map((s) => (
+                      <tr>
+                        <td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">{s.sample_id}</td>
+                        <td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">{s.batch_id}</td>
+                        <td class="py-2 pr-2 whitespace-nowrap">
+                          <span class={`inline-block rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${qcBadgeClass(s.qc_status)}`}>
+                            {qcSymbol(s.qc_status)} {s.qc_status}
+                          </span>
+                        </td>
+                        <td class="py-2 font-mono text-slate-700 dark:text-slate-300">{s.qc_reasons.join(', ') || '—'}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Heteroresistance Flags Table -->
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              Exploratory Heteroresistance Flags
+            </h3>
+            <div class="mt-2 overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <caption class="sr-only">Sub-threshold or minority heteroresistance variant flags</caption>
+                <thead>
+                  <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                    <th scope="col" class="py-2 pr-2">Sample</th>
+                    <th scope="col" class="py-2 pr-2">Drug</th>
+                    <th scope="col" class="py-2 pr-2">Variant</th>
+                    <th scope="col" class="py-2 text-right">AF / Depth</th>
+                  </tr>
+                </thead>
+                <tbody id="het-flags-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                  {
+                    flaggedHetRows.map((h) => (
+                      <tr>
+                        <td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">{h.sample_id}</td>
+                        <td class="py-2 pr-2 font-mono text-slate-800 dark:text-slate-200">{h.drug_code}</td>
+                        <td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">
+                          {h.gene} {h.hgvs}
+                        </td>
+                        <td class="py-2 text-right font-mono text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                          {(h.allele_frequency * 100).toFixed(1)}% ({h.depth}×)
+                        </td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Per-Sample Explorer -->
+      <section aria-labelledby="samples-heading" class="mt-10 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="samples-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            Isolate Explorer
+          </h2>
+          <span id="samples-count-badge" class="font-mono text-xs text-slate-600 dark:text-slate-300">
+            {samples.length} isolates
+          </span>
+        </div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <caption class="sr-only">Per-isolate manifest records</caption>
+            <thead>
+              <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                <th scope="col" class="py-2 pr-3">Sample ID</th>
+                <th scope="col" class="py-2 pr-3">Batch / Site</th>
+                <th scope="col" class="py-2 pr-3">Assay</th>
+                <th scope="col" class="py-2 pr-3">QC</th>
+                <th scope="col" class="py-2 pr-3">DR Type &amp; R Drugs</th>
+                <th scope="col" class="py-2 pr-3">Sub-lineage</th>
+                <th scope="col" class="py-2">Cluster</th>
+              </tr>
+            </thead>
+            <tbody id="samples-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+              {
+                samples.map((s) => (
+                  <tr>
+                    <td class="py-2.5 pr-3 font-mono font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                      {s.sample_id}
+                    </td>
+                    <td class="py-2.5 pr-3">
+                      <div class="font-mono text-slate-800 dark:text-slate-200">{s.batch_id}</div>
+                      <div class="text-[11px] text-slate-600 dark:text-slate-300">{s.site}</div>
+                    </td>
+                    <td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">{s.assay}</td>
+                    <td class="py-2.5 pr-3 whitespace-nowrap">
+                      <span class={`inline-block rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${qcBadgeClass(s.qc_status)}`}>
+                        {qcSymbol(s.qc_status)} {s.qc_status}
+                      </span>
+                    </td>
+                    <td class="py-2.5 pr-3">
+                      <span class="font-semibold text-slate-900 dark:text-slate-100">{s.dr_type}</span>
+                      {s.resistant_drugs.length > 0 && (
+                        <div class="font-mono text-[11px] text-slate-700 dark:text-slate-300">
+                          R: {s.resistant_drugs.join(', ')}
+                        </div>
+                      )}
+                      {s.uncertain_drugs.length > 0 && (
+                        <div class="font-mono text-[11px] text-amber-800 dark:text-amber-300">
+                          U: {s.uncertain_drugs.join(', ')}
+                        </div>
+                      )}
+                    </td>
+                    <td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">{s.sub_lineage}</td>
+                    <td class="py-2.5 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                      {s.cluster_id ? `${s.cluster_id} (${s.nearest_neighbour_snp_distance ?? '—'} SNP)` : '—'}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Batch Provenance -->
+      <section aria-labelledby="provenance-heading" class="mt-10 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <h2 id="provenance-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          Committed Manifest Provenance
+        </h2>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          Every number on this page is generated at build time from the committed JSON files below and verified against an automated manifest-to-HTML consistency test.
+        </p>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <caption class="sr-only">Provenance metadata for each committed batch manifest</caption>
+            <thead>
+              <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                <th scope="col" class="py-2 pr-3">Batch ID</th>
+                <th scope="col" class="py-2 pr-3">Cohort Type</th>
+                <th scope="col" class="py-2 pr-3">Pipeline &amp; Catalogue</th>
+                <th scope="col" class="py-2 pr-3 text-right">n</th>
+                <th scope="col" class="py-2">Manifest SHA-256 (prefix)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+              {
+                batches.map((b) => (
+                  <tr>
+                    <td class="py-2.5 pr-3 font-mono font-semibold text-slate-900 dark:text-slate-100">{b.batch_id}</td>
+                    <td class="py-2.5 pr-3 text-slate-700 dark:text-slate-300">{b.cohort_type}</td>
+                    <td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">
+                      {b.pipeline_name} v{b.pipeline_version} · {b.catalogue.version} ({b.catalogue.commit})
+                    </td>
+                    <td class="py-2.5 pr-3 text-right font-mono text-slate-900 dark:text-slate-100">{b.total_samples}</td>
+                    <td class="py-2.5 font-mono text-slate-700 dark:text-slate-300" title={b.source_sha256}>
+                      {b.source_sha256.slice(0, 12)}…
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+
+  <script id="tb-dashboard-data" type="application/json" set:html={serializedDashboard}></script>
+  <script is:inline>
+    (function () {
+      var dataEl = document.getElementById('tb-dashboard-data');
+      if (!dataEl) return;
+      var DATA = JSON.parse(dataEl.textContent || '{}');
+      var RESISTANT_TYPES = { 'HR-TB': 1, 'RR-TB': 1, 'MDR-TB': 1, 'Pre-XDR-TB': 1, 'XDR-TB': 1, 'Other': 1 };
+
+      var selBatch = document.getElementById('filter-batch');
+      var selSite = document.getElementById('filter-site');
+      var selAssay = document.getElementById('filter-assay');
+      var selLineage = document.getElementById('filter-lineage');
+      var btnReset = document.getElementById('btn-reset-filters');
+      var statusEl = document.getElementById('filter-status');
+
+      function esc(str) {
+        return String(str === null || str === undefined ? '' : str).replace(/[&<>"]/g, function (c) {
+          return '&#' + c.charCodeAt(0) + ';';
+        });
+      }
+
+      function badgeHtml(st) {
+        var sym = st === 'PASS' ? '✓' : st === 'WARN' ? '▲' : '✕';
+        var cls = st === 'PASS'
+          ? 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 border border-teal-300 dark:border-teal-800'
+          : st === 'WARN'
+            ? 'bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-800'
+            : 'bg-rose-100 text-rose-950 dark:bg-rose-950 dark:text-rose-200 border border-rose-300 dark:border-rose-800';
+        return '<span class="inline-block rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ' + cls + '">' + sym + ' ' + esc(st) + '</span>';
+      }
+
+      function render() {
+        var fBatch = selBatch.value;
+        var fSite = selSite.value;
+        var fAssay = selAssay.value;
+        var fLineage = selLineage.value;
+
+        var filtered = DATA.samples.filter(function (s) {
+          if (fBatch !== 'ALL' && s.batch_id !== fBatch) return false;
+          if (fSite !== 'ALL' && s.site !== fSite) return false;
+          if (fAssay !== 'ALL' && s.assay !== fAssay) return false;
+          if (fLineage !== 'ALL' && s.main_lineage !== fLineage) return false;
+          return true;
+        });
+
+        var batchSet = new Set();
+        var qcPass = 0, qcWarn = 0, qcFail = 0, resCount = 0, hetCount = 0, clSamples = 0;
+        var drugCounts = {};
+        DATA.drug_catalog.forEach(function (d) {
+          drugCounts[d.code] = { R: 0, U: 0, S: 0, evaluated: 0 };
+        });
+        var linCounts = {};
+        var clusterMap = new Map();
+        var qcFlags = [];
+        var hetRows = [];
+
+        filtered.forEach(function (s) {
+          batchSet.add(s.batch_id);
+          if (s.qc_status === 'PASS') qcPass++;
+          else if (s.qc_status === 'WARN') { qcWarn++; qcFlags.push(s); }
+          else { qcFail++; qcFlags.push(s); }
+
+          if (s.qc_status !== 'FAIL' && (s.resistant_drugs.length > 0 || RESISTANT_TYPES[s.dr_type])) {
+            resCount++;
+          }
+          if (s.heteroresistance_flags.length > 0) {
+            hetCount++;
+            s.heteroresistance_flags.forEach(function (f) {
+              hetRows.push({ sample_id: s.sample_id, flag: f });
+            });
+          }
+
+          linCounts[s.main_lineage] = (linCounts[s.main_lineage] || 0) + 1;
+          Object.keys(s.calls).forEach(function (dc) {
+            if (!drugCounts[dc]) return;
+            drugCounts[dc][s.calls[dc]]++;
+            drugCounts[dc].evaluated++;
+          });
+
+          if (s.cluster_id) {
+            clSamples++;
+            var key = s.batch_id + '::' + s.cluster_id;
+            if (!clusterMap.has(key)) {
+              clusterMap.set(key, {
+                batch_id: s.batch_id,
+                cluster_id: s.cluster_id,
+                snp_threshold: s.snp_threshold,
+                count: 0,
+                minDist: null,
+                maxDist: null
+              });
+            }
+            var g = clusterMap.get(key);
+            g.count++;
+            if (s.nearest_neighbour_snp_distance !== null) {
+              g.minDist = g.minDist === null ? s.nearest_neighbour_snp_distance : Math.min(g.minDist, s.nearest_neighbour_snp_distance);
+              g.maxDist = g.maxDist === null ? s.nearest_neighbour_snp_distance : Math.max(g.maxDist, s.nearest_neighbour_snp_distance);
+            }
+          }
+        });
+
+        var total = filtered.length;
+        var passRate = total > 0 ? ((qcPass / total) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('kpi-total').textContent = String(total);
+        document.getElementById('kpi-batches-note').textContent = batchSet.size + ' manifest batch' + (batchSet.size === 1 ? '' : 'es');
+        document.getElementById('kpi-qc-rate').textContent = passRate + '%';
+        document.getElementById('kpi-qc-breakdown').innerHTML =
+          '<span data-metric="qc_pass">' + qcPass + '</span> PASS · ' +
+          '<span data-metric="qc_warn">' + qcWarn + '</span> WARN · ' +
+          '<span data-metric="qc_fail">' + qcFail + '</span> FAIL';
+        document.getElementById('kpi-resistant').textContent = String(resCount);
+        document.getElementById('kpi-het').textContent = String(hetCount);
+        document.getElementById('kpi-clustered').textContent = String(clSamples);
+        document.getElementById('kpi-cluster-groups').innerHTML =
+          '<span data-metric="cluster_group_count">' + clusterMap.size + '</span> cluster group' + (clusterMap.size === 1 ? '' : 's');
+
+        statusEl.textContent =
+          'Showing ' + total + ' of ' + DATA.samples.length + ' isolates across ' + batchSet.size + ' batch' + (batchSet.size === 1 ? '' : 'es') + '.';
+
+        // Drugs table
+        var drugHtml = DATA.drug_catalog.map(function (d) {
+          var c = drugCounts[d.code];
+          if (c.evaluated === 0) return '';
+          var pctR = ((c.R / c.evaluated) * 100).toFixed(1);
+          return '<tr data-drug-row="' + esc(d.code) + '">' +
+            '<td class="py-2.5 pr-3 whitespace-nowrap"><span class="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">' + esc(d.code) + '</span><span class="ml-1.5 text-xs text-slate-600 dark:text-slate-300">' + esc(d.display) + '</span></td>' +
+            '<td class="w-44 py-2.5 pr-3"><div class="flex items-center gap-2"><div class="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true"><div class="h-full rounded-full bg-teal-700 dark:bg-teal-400" style="width:' + pctR + '%"></div></div><span class="w-12 text-right font-mono text-xs text-slate-800 dark:text-slate-200">' + pctR + '%</span></div></td>' +
+            '<td class="py-2.5 pr-2 text-right font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">' + c.R + '</td>' +
+            '<td class="py-2.5 pr-2 text-right font-mono text-xs text-amber-800 dark:text-amber-300">' + c.U + '</td>' +
+            '<td class="py-2.5 text-right font-mono text-xs text-slate-600 dark:text-slate-300">' + c.S + '</td>' +
+            '</tr>';
+        }).filter(Boolean).join('');
+        document.getElementById('drug-tbody').innerHTML = drugHtml ||
+          '<tr><td colspan="5" class="py-4 text-center text-xs text-slate-600 dark:text-slate-300">No QC-evaluated resistance calls match the active filters.</td></tr>';
+
+        // Lineage bars
+        var linEntries = Object.entries(linCounts).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
+        var maxLin = Math.max.apply(null, [1].concat(linEntries.map(function (e) { return e[1]; })));
+        document.getElementById('lineage-list').innerHTML = linEntries.length
+          ? linEntries.map(function (e) {
+              var pct = ((e[1] / total) * 100).toFixed(1);
+              var w = ((e[1] / maxLin) * 100).toFixed(1);
+              return '<li><div class="flex items-baseline justify-between text-sm"><span class="font-mono text-xs font-medium text-slate-900 dark:text-slate-100">' + esc(e[0]) + '</span><span class="font-mono text-xs text-slate-700 dark:text-slate-300"><strong>' + e[1] + '</strong> (' + pct + '%)</span></div><div class="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true"><div class="h-full rounded-full bg-slate-700 dark:bg-slate-300" style="width:' + w + '%"></div></div></li>';
+            }).join('')
+          : '<li class="text-xs text-slate-600 dark:text-slate-300">No isolates match the active filters.</li>';
+
+        // Clusters table
+        var clRows = Array.from(clusterMap.values()).map(function (g) {
+          var range = g.minDist === null ? '—' : (g.minDist === g.maxDist ? String(g.minDist) : g.minDist + '–' + g.maxDist);
+          return '<tr><td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">' + esc(g.cluster_id) + '</td><td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">' + esc(g.batch_id) + '</td><td class="py-2 pr-2 text-right font-mono text-slate-900 dark:text-slate-100">' + g.count + '</td><td class="py-2 text-right font-mono text-slate-700 dark:text-slate-300">' + esc(range) + ' (≤' + esc(g.snp_threshold) + ')</td></tr>';
+        }).join('');
+        document.getElementById('cluster-tbody').innerHTML = clRows ||
+          '<tr><td colspan="4" class="py-3 text-slate-600 dark:text-slate-300">No clusters in the filtered selection.</td></tr>';
+
+        // QC Flags
+        document.getElementById('qc-flags-tbody').innerHTML = qcFlags.length
+          ? qcFlags.map(function (s) {
+              return '<tr><td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">' + esc(s.sample_id) + '</td><td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">' + esc(s.batch_id) + '</td><td class="py-2 pr-2 whitespace-nowrap">' + badgeHtml(s.qc_status) + '</td><td class="py-2 font-mono text-slate-700 dark:text-slate-300">' + esc(s.qc_reasons.join(', ') || '—') + '</td></tr>';
+            }).join('')
+          : '<tr><td colspan="4" class="py-3 text-slate-600 dark:text-slate-300">No QC WARN/FAIL isolates in this selection.</td></tr>';
+
+        // Heteroresistance Flags
+        document.getElementById('het-flags-tbody').innerHTML = hetRows.length
+          ? hetRows.map(function (item) {
+              var h = item.flag;
+              return '<tr><td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">' + esc(item.sample_id) + '</td><td class="py-2 pr-2 font-mono text-slate-800 dark:text-slate-200">' + esc(h.drug_code) + '</td><td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">' + esc(h.gene + ' ' + h.hgvs) + '</td><td class="py-2 text-right font-mono text-slate-800 dark:text-slate-200 whitespace-nowrap">' + (h.allele_frequency * 100).toFixed(1) + '% (' + esc(h.depth) + '×)</td></tr>';
+            }).join('')
+          : '<tr><td colspan="4" class="py-3 text-slate-600 dark:text-slate-300">No heteroresistance flags in this selection.</td></tr>';
+
+        // Sample explorer
+        document.getElementById('samples-count-badge').textContent = total + ' isolate' + (total === 1 ? '' : 's');
+        document.getElementById('samples-tbody').innerHTML = filtered.length
+          ? filtered.map(function (s) {
+              var rLine = s.resistant_drugs.length ? '<div class="font-mono text-[11px] text-slate-700 dark:text-slate-300">R: ' + esc(s.resistant_drugs.join(', ')) + '</div>' : '';
+              var uLine = s.uncertain_drugs.length ? '<div class="font-mono text-[11px] text-amber-800 dark:text-amber-300">U: ' + esc(s.uncertain_drugs.join(', ')) + '</div>' : '';
+              var cl = s.cluster_id ? esc(s.cluster_id) + ' (' + (s.nearest_neighbour_snp_distance === null ? '—' : esc(s.nearest_neighbour_snp_distance)) + ' SNP)' : '—';
+              return '<tr>' +
+                '<td class="py-2.5 pr-3 font-mono font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">' + esc(s.sample_id) + '</td>' +
+                '<td class="py-2.5 pr-3"><div class="font-mono text-slate-800 dark:text-slate-200">' + esc(s.batch_id) + '</div><div class="text-[11px] text-slate-600 dark:text-slate-300">' + esc(s.site) + '</div></td>' +
+                '<td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">' + esc(s.assay) + '</td>' +
+                '<td class="py-2.5 pr-3 whitespace-nowrap">' + badgeHtml(s.qc_status) + '</td>' +
+                '<td class="py-2.5 pr-3"><span class="font-semibold text-slate-900 dark:text-slate-100">' + esc(s.dr_type) + '</span>' + rLine + uLine + '</td>' +
+                '<td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">' + esc(s.sub_lineage) + '</td>' +
+                '<td class="py-2.5 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">' + cl + '</td>' +
+                '</tr>';
+            }).join('')
+          : '<tr><td colspan="7" class="py-4 text-center text-xs text-slate-600 dark:text-slate-300">No isolates match the active filters.</td></tr>';
+      }
+
+      [selBatch, selSite, selAssay, selLineage].forEach(function (el) {
+        if (el) el.addEventListener('change', render);
+      });
+      if (btnReset) {
+        btnReset.addEventListener('click', function () {
+          selBatch.value = 'ALL';
+          selSite.value = 'ALL';
+          selAssay.value = 'ALL';
+          selLineage.value = 'ALL';
+          render();
+          selBatch.focus();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
