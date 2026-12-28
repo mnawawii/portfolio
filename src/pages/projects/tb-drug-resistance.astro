@@ -2,10 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
+import WorkflowSeriesDiagram from '../../components/WorkflowSeriesDiagram.astro';
 import { withBase } from '../../utils/helpers';
 
 const repoUrl = 'https://github.com/mnawawii/tb-drug-resistance-pipeline';
 const projectsHomeHref = `${withBase('/')}#projects`;
+const dashboardHref = withBase('projects/tb-dashboard/');
 const reportHref = withBase('previews/tb-drug-resistance/tb_resistance_report.html');
 const figPerf = withBase('previews/tb-drug-resistance/performance_wilson_ci.svg');
 const figHeatmap = withBase('previews/tb-drug-resistance/resistance_heatmap.svg');
@@ -301,6 +303,12 @@ const techStack = [
             View GitHub repository
           </a>
           <a
+            href={dashboardHref}
+            class="inline-flex items-center rounded-md border border-teal-700 px-4 py-2 font-medium text-teal-800 transition-colors hover:bg-teal-50 dark:border-teal-400 dark:text-teal-300 dark:hover:bg-teal-950/50"
+          >
+            Open static manifest dashboard
+          </a>
+          <a
             href={reportHref}
             target="_blank"
             rel="noopener noreferrer"
@@ -310,11 +318,15 @@ const techStack = [
           </a>
         </div>
 
-        <p class="mt-5 text-xs text-slate-500 dark:text-slate-400">
+        <p class="mt-5 text-xs text-slate-600 dark:text-slate-300">
           <span class="font-medium text-slate-700 dark:text-slate-300">Tools:</span>{' '}
           {techStack.join(' · ')}
         </p>
       </header>
+
+      <div class="mt-8">
+        <WorkflowSeriesDiagram activeStage="case-study" compact />
+      </div>
 
       <!-- Key metrics strip -->
       <dl
@@ -737,13 +749,37 @@ const techStack = [
         </ul>
       </section>
 
-      <!-- 7. My Role & Links -->
+      <!-- 7. Connected Workflow & Contract Extensions -->
+      <section class="mt-10 space-y-3 border-t border-slate-200 pt-8 dark:border-slate-800">
+        <h2 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+          7. Connected Workflow &amp; Contract Extensions (v1.0.0)
+        </h2>
+        <p class="max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          Beyond the 30-isolate CRyPTIC pDST baseline above, I connected this pipeline to the rest of my portfolio using shared versioned contracts (<code class="font-mono text-xs">Samplesheet v1 CSV</code>, <code class="font-mono text-xs">Results Manifest v1 JSON</code>, and a canonical 19-drug WHO vocabulary):
+        </p>
+        <ul class="max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          <li>
+            <strong>Shared DSL2 modules:</strong> Reuses digest-pinned <code class="font-mono text-xs">VALIDATE_SAMPLESHEET</code>, <code class="font-mono text-xs">PREPROCESS_QC</code>, and <code class="font-mono text-xs">MULTIQC</code> from <a href="https://github.com/mnawawii/nf-variant-calling" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-800 underline decoration-teal-700/40 underline-offset-4 dark:text-teal-300">nf-variant-calling v2.0.0</a>, verified by a SHA-256 lockfile.
+          </li>
+          <li>
+            <strong>Formal QC gate &amp; independent VCF interpretation:</strong> Pre-interpretation H37Rv coverage + Kraken2 (<code class="font-mono text-xs">2.17.2</code>) contamination gate (<code class="font-mono text-xs">PASS/WARN/FAIL</code>) blocks <code class="font-mono text-xs">FAIL</code> isolates from interpretation while retaining them in schema-validated manifests; a zero-dependency WHO <code class="font-mono text-xs">who_v3</code> VCF re-annotator cross-checks TB-Profiler calls (<code class="font-mono text-xs">13/13</code> exact match on synthetic CI reads).
+          </li>
+          <li>
+            <strong>Exploratory heteroresistance &amp; phylogeny demos:</strong> Pooled-continuous FreeBayes (<code class="font-mono text-xs">1.3.10</code>) flags 3%–25% AF minority resistance variants without silently altering primary <code class="font-mono text-xs">S/R/U</code> calls (benchmarked across 15 synthetic spike-in conditions); masked core-SNP alignment + IQ-TREE (<code class="font-mono text-xs">3.1.4</code>) demonstrates 5- and 12-SNP single-linkage clustering on a 6-isolate synthetic cohort (full 30-isolate CRyPTIC re-run for Kraken2/phylogeny is marked <code class="font-mono text-xs">TODO: run locally</code> to avoid a 7.52 GB ENA re-download).
+          </li>
+          <li>
+            <strong>Manifest-only HTML/tNGS reports, LIMS loop &amp; static dashboard:</strong> Self-contained WCAG AA reports (plus a synthetic tNGS R Markdown adapter) render directly from manifests; <a href="https://mnawawii.github.io/lims-simulation/" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-800 underline decoration-teal-700/40 underline-offset-4 dark:text-teal-300">lims-simulation</a> exports Samplesheet v1 CSVs and imports Batch Results Manifest v1 back onto masked records (verified live in batch <code class="font-mono text-xs">LIMS-RT-01</code>); and the <a href={dashboardHref} class="font-medium text-teal-800 underline decoration-teal-700/40 underline-offset-4 dark:text-teal-300">static TB dashboard</a> aggregates 4 committed manifests (42 isolates) at build time.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8. My Role & Links -->
       <section class="mt-10 border-t border-slate-200 pt-8 dark:border-slate-800">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          7. My Role &amp; Links
+          8. My Role &amp; Links
         </h2>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-          I built this project end-to-end: CRyPTIC/ENA cohort selection with MD5 checks, the Nextflow DSL2 + BioContainers pipeline with pinned <code class="font-mono text-xs">who_v3</code> database verification and WGS QC thresholds, unit-tested Python validation scripts (95% Wilson intervals and discordant-case checks), HTML and SVG report generation, and GitHub Actions CI.
+          I built this workflow end-to-end: CRyPTIC/ENA cohort selection with MD5 checks, shared Nextflow DSL2 + digest-pinned BioContainers modules, formal QC gating and v1 JSON Schema contracts, unit-tested Python validation and reporting scripts, client-side LIMS contract integration, and the static Astro dashboard.
         </p>
         <div class="mt-4 flex flex-wrap items-center gap-5 text-sm">
           <a
@@ -753,6 +789,12 @@ const techStack = [
             class="font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
           >
             github.com/mnawawii/tb-drug-resistance-pipeline
+          </a>
+          <a
+            href={dashboardHref}
+            class="font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+          >
+            Static TB dashboard
           </a>
           <a
             href={reportHref}

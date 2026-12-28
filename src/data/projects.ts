@@ -43,6 +43,8 @@ export interface FeaturedProjectItem {
   tools: string[];
   /** Internal path to a dedicated case study page (resolved via withBase). */
   caseStudyUrl?: string;
+  /** Optional internal path to the build-time static dashboard (resolved via withBase). */
+  dashboardUrl?: string;
   /** Optional internal path to a standalone HTML report (resolved via withBase). */
   reportUrl?: string;
   /** Public repository URL. */
@@ -64,6 +66,7 @@ export interface ProjectsSectionData {
   labels: {
     tools: string;
     caseStudyLink: string;
+    dashboardLink: string;
     reportLink: string;
     demoLink: string;
     repoLink: string;
@@ -74,10 +77,11 @@ export interface ProjectsSectionData {
 
 export const projectsSection: ProjectsSectionData = {
   heading: 'Projects',
-  otherHeading: 'Other projects',
+  otherHeading: 'Other projects in the series & prior work',
   labels: {
     tools: 'Tools',
     caseStudyLink: 'Read full case study',
+    dashboardLink: 'Open static dashboard',
     reportLink: 'Open HTML report',
     demoLink: 'Live demo',
     repoLink: 'GitHub repository'
@@ -85,55 +89,56 @@ export const projectsSection: ProjectsSectionData = {
   featured: [
     {
       id: 'tb-drug-resistance-pipeline',
-      title: 'Mycobacterium tuberculosis WGS Drug-Resistance Prediction & pDST Validation',
-      subtitle: 'Nextflow DSL2 · BioContainers · CRyPTIC public cohort (n = 30)',
+      title: 'Mycobacterium tuberculosis WGS Drug-Resistance Prediction, QC Gate & Reporting Pipeline',
+      subtitle: 'Stage 03–06 · Nextflow DSL2 · Digest-Pinned BioContainers · Shared v1.0.0 Contracts',
       paragraphs: [
-        'I built a containerized Nextflow pipeline to predict M. tuberculosis drug resistance from whole-genome sequencing reads and compare the calls against phenotypic DST (pDST). It runs FastQC, fastp, TB-Profiler 7.0.1 (pinned WHO v3 catalogue, commit 618cf0ff), samtools coverage checks, and MultiQC across 30 public CRyPTIC Consortium isolates from 8 sites. This is a research project built on public data, not a clinical diagnostic tool.',
-        'All 30 isolates finished cleanly. One isolate (ERR2184327) failed the genome coverage check (87.3% at ≥10×) due to GC-bias dropout and was excluded from validation. Across the remaining 29 isolates and 6 drugs, predictions matched pDST in 155/174 tests (89.1% overall; sensitivity: RIF 95.5%, INH 94.1%, EMB 87.5%, LEV 87.5%, MXF 85.7%, AMI 66.7%). All 19 discordant calls came from 6 isolates, pointing to suspected sample swaps, sub-threshold embB Q497R heteroresistance (9.2% allele frequency), and borderline gyrA MICs.'
+        'I built a containerized Nextflow DSL2 workflow to take M. tuberculosis sequencing reads from a versioned Samplesheet v1 CSV through a formal pre-interpretation QC gate (H37Rv coverage + Kraken2 2.17.2 contamination check), TB-Profiler 7.0.1 (pinned WHO v3 catalogue, commit 618cf0ff), independent WHO v3 VCF re-annotation, exploratory FreeBayes heteroresistance screening, masked core-SNP phylogeny (IQ-TREE 3.1.4), and manifest-only WCAG AA HTML reports. Core preprocessing and QC modules are reused directly from nf-variant-calling v2.0.0 via a SHA-256 lockfile. This is a research project built on public and synthetic data, not a validated clinical diagnostic tool.',
+        'On the 30-isolate public CRyPTIC Consortium baseline (8 sites), one isolate (ERR2184327) failed the genome coverage check (87.29% at ≥10×) due to GC-bias dropout and was blocked from interpretation. Across the remaining 29 isolates and 6 antibiotics, predictions matched broth microdilution pDST in 155/174 tests (89.1% overall; sensitivity: RIF 95.5%, INH 94.1%, EMB 87.5%, LEV 87.5%, MXF 85.7%, AMI 66.7%). All 19 discordant calls came from 6 isolates, pointing to two suspected sample swaps, sub-threshold embB p.Gln497Arg heteroresistance (9.18% AF, depth 98×), and borderline gyrA MICs. Outputs feed the build-time static dashboard (4 batches, 42 isolates) and import cleanly back into the LIMS simulation.'
       ],
       metrics: [
-        { label: 'Public cohort', value: '30 isolates', note: '8 CRyPTIC sites' },
-        { label: 'WGS QC gate', value: '29 / 30', note: '1 GC-bias dropout' },
-        { label: 'Concordance', value: '89.1%', note: '155 / 174 drug tests' },
-        { label: 'Discordant pairs', value: '19', note: 'Across 6 isolates' }
+        { label: 'CRyPTIC baseline', value: '29 / 30', note: '1 QC-FAIL (ERR2184327)' },
+        { label: 'pDST concordance', value: '89.1%', note: '155 / 174 drug tests' },
+        { label: 'Dashboard cohorts', value: '42 isolates', note: '4 validated v1 manifests' },
+        { label: 'Automated tests', value: '46 + 5', note: 'Python + live nf-test' }
       ],
       figures: [
         {
           src: 'previews/tb-drug-resistance/performance_wilson_ci.svg',
           alt: 'Forest plot of sensitivity and specificity with 95 percent Wilson confidence intervals across six drugs',
-          caption: 'Sensitivity and specificity with 95% Wilson CIs across 6 drugs (n = 29 QC-passing isolates).'
+          caption: 'Sensitivity and specificity with 95% Wilson CIs across 6 drugs (n = 29 QC-passing CRyPTIC isolates).'
         },
         {
           src: 'previews/tb-drug-resistance/qc_coverage_depth.svg',
           alt: 'Scatter plot of genome median depth versus genome breadth at 10x depth highlighting ERR2184327 below the 95 percent cutoff',
-          caption: 'WGS QC gate: 29/30 passed; ERR2184327 flagged at 87.29% breadth ≥10×.'
+          caption: 'WGS QC gate: 29/30 passed; ERR2184327 excluded at 87.29% breadth ≥10×.'
         }
       ],
       tools: [
         'Nextflow DSL2',
-        'Docker',
-        'TB-Profiler 7.0.1',
-        'WHO v3',
-        'FastQC',
-        'fastp',
-        'MultiQC',
-        'Python',
-        'GitHub Actions'
+        'Docker (Digest-Pinned)',
+        'TB-Profiler 7.0.1 (who_v3)',
+        'Kraken2 2.17.2',
+        'FreeBayes 1.3.10',
+        'IQ-TREE 3.1.4',
+        'JSON Schema v1',
+        'Python 3',
+        'nf-test'
       ],
       caseStudyUrl: 'projects/tb-drug-resistance/',
+      dashboardUrl: 'projects/tb-dashboard/',
       reportUrl: 'previews/tb-drug-resistance/tb_resistance_report.html',
       repoUrl: 'https://github.com/mnawawii/tb-drug-resistance-pipeline'
     },
     {
       id: 'nf-variant-calling',
-      title: 'Paired-End Variant Calling Pipeline (nf-variant-calling)',
-      subtitle: 'Nextflow DSL2 · Pinned BioContainers · Automated CI functional test',
+      title: 'Paired-End Variant Calling Pipeline & Shared DSL2 Module Library (nf-variant-calling)',
+      subtitle: 'Stage 02 · Nextflow DSL2 · Pinned v2.0.0 Module Library · nf-test CI',
       paragraphs: [
-        'I wrote a Nextflow DSL2 pipeline for short-read paired-end variant calling so I could run the same workflow without unpinned tools or ad-hoc shell scripts. It reads a CSV samplesheet and runs FastQC, fastp, BWA-MEM with Samtools, BCFtools calling and filtering (QUAL ≥ 20, DP ≥ 5), and MultiQC inside version-pinned BioContainers.',
-        'To test the workflow end-to-end in GitHub Actions without storing large FASTQ files, I added a small Python script (seed 42) that generates synthetic PE150 reads from a 50 kb reference with 5 planted homozygous SNPs. In CI runs, all 6,666 synthetic reads align cleanly and the pipeline recovers all 5 planted SNPs, outputting indexed VCF files and a MultiQC report.'
+        'I refactored my short-read paired-end variant calling pipeline into a modular, digest-pinned Nextflow DSL2 library (v2.0.0) so both general variant calling and the TB AMR workflow share one verified implementation of Samplesheet v1 validation, FastQC 0.13.0, fastp 1.4.0, BWA-MEM/Samtools, BCFtools 1.25, and MultiQC 1.35 without duplicated process definitions.',
+        'Every module is verified with nf-test (7/7 passing) alongside a self-contained synthetic PE150 CI test (seed 42, 50 kb reference, 5 planted homozygous SNPs). All 6,666 synthetic reads align cleanly and all 5 planted SNPs are recovered automatically in GitHub Actions without storing large FASTQ files.'
       ],
       pipelinePreview: {
-        displayPath: 'mnawawii/nf-variant-calling · nextflow run main.nf -profile test,docker',
+        displayPath: 'mnawawii/nf-variant-calling v2.0.0 · nextflow run main.nf -profile test,docker',
         multiqcPath: 'previews/nf-variant-calling/multiqc_report.html',
         iframeTitle: 'MultiQC report for nf-variant-calling synthetic test run',
         caption:
@@ -142,7 +147,7 @@ export const projectsSection: ProjectsSectionData = {
         validationNote:
           'Functional test on synthetic data: 50 kb chr1 reference with 5 planted homozygous SNPs (all 5 recovered).',
         validationSummary:
-          '20.0× synthetic PE150 reads (3,333 pairs, seed 42) · 6,666/6,666 reads mapped · run automatically in GitHub Actions CI.',
+          '20.0× synthetic PE150 reads (3,333 pairs, seed 42) · 6,666/6,666 reads mapped · 7/7 nf-test checks passing.',
         variants: [
           {
             chrom: 'chr1',
@@ -198,14 +203,14 @@ export const projectsSection: ProjectsSectionData = {
       },
       tools: [
         'Nextflow DSL2',
-        'Docker',
-        'BWA-MEM',
-        'Samtools',
-        'BCFtools',
-        'FastQC',
-        'fastp',
-        'MultiQC',
-        'GitHub Actions'
+        'Docker / Singularity',
+        'BWA-MEM 0.7.19',
+        'Samtools 1.22.1',
+        'BCFtools 1.25',
+        'FastQC 0.13.0',
+        'fastp 1.4.0',
+        'MultiQC 1.35',
+        'nf-test'
       ],
       repoUrl: 'https://github.com/mnawawii/nf-variant-calling'
     }
@@ -213,19 +218,20 @@ export const projectsSection: ProjectsSectionData = {
   other: [
     {
       id: 'lims-sample-simulation',
-      title: 'Laboratory Sample Management LIMS (Browser Simulation)',
+      title: 'Stage 01 & Loopback — Laboratory Sample Management LIMS (Browser Simulation)',
       description:
-        'I built a static browser-based LIMS prototype to track 9×9 freezer cryobox slots, remaining tube volumes, and freeze-thaw cycles without juggling spreadsheets. It runs on synthetic client-side data with sample search, check-out and return logging, audit trails, and separate Lab Officer and Researcher views with masked IDs.',
-      tools: ['HTML', 'CSS', 'JavaScript', 'localStorage', 'GitHub Pages'],
+        'A zero-dependency static client-side LIMS on 100% synthetic data tracking 9×9 cryobox slots, tube volumes, freeze-thaw cycles, and sequencing linkage. Lab Officers export schema-validated Samplesheet v1 CSVs for Nextflow and import Batch Results Manifest v1 JSON or flattened CSVs back onto sample records with full audit trails; Researcher view deterministically masks sample IDs (RES-####), patient names, neighbour IDs, report paths, and logs. Verified in a live LIMS → Docker pipeline → LIMS round-trip (batch LIMS-RT-01, 8/8 Node tests).',
+      tools: ['HTML', 'CSS', 'Vanilla JS', 'Samplesheet v1', 'Results Manifest v1', 'Node Test CI'],
       demoUrl: 'https://mnawawii.github.io/lims-simulation/',
       repoUrl: 'https://github.com/mnawawii/lims-simulation'
     },
     {
       id: 'tngs-batch-rmarkdown-pipeline',
-      title: 'TB Targeted NGS Batch Reporting (RC3ID)',
+      title: 'TB Targeted NGS Batch Reporting (RC3ID · Public Synthetic Manifest Adapter)',
       description:
-        'At RC3ID, I wrote an R Markdown workflow that combines Deeplex Myc-TB outputs, Illumina MiSeq i100 Plus run summaries, and lab spreadsheets into one batch report. It maps detected variants to resistance grades using the WHO mutation catalogue (2nd edition) and has supported 24+ processed samples without exposing patient-identifying data.',
-      tools: ['R Markdown', 'R', 'Deeplex Myc-TB', 'Illumina MiSeq i100 Plus', 'WHO Catalogue v2']
+        'At RC3ID, I built a private R Markdown workflow combining Deeplex Myc-TB outputs, Illumina MiSeq i100 Plus run metrics, and lab sheets against the WHO mutation catalogue (v2) across 24+ samples. Keeping real lab data strictly private, I published a parameterized R Markdown template and synthetic tNGS manifest (SYNTHETIC-TNGS-01) in tb-drug-resistance-pipeline so WGS and tNGS amplicon assays share identical v1 manifest semantics and report layouts.',
+      tools: ['R Markdown', 'Deeplex Myc-TB', 'MiSeq i100 Plus', 'Results Manifest v1', 'WHO Catalogue'],
+      repoUrl: 'https://github.com/mnawawii/tb-drug-resistance-pipeline/tree/main/reports/tngs_rmarkdown'
     },
     {
       id: 'stingless-bee-dna-barcoding',

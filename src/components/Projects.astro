@@ -3,6 +3,7 @@ import { projectsSection } from '../data/projects';
 import { profile } from '../data/profile';
 import { isTodo, withBase } from '../utils/helpers';
 import PipelinePreview from './PipelinePreview.astro';
+import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
 ---
 
 <section
@@ -18,11 +19,16 @@ import PipelinePreview from './PipelinePreview.astro';
       {projectsSection.heading}
     </h2>
 
+    <div class="mt-6">
+      <WorkflowSeriesDiagram />
+    </div>
+
     <!-- Featured projects: detailed full-width layout with real output evidence -->
-    <div class="mt-8 divide-y divide-slate-200 dark:divide-slate-800">
+    <div class="mt-10 divide-y divide-slate-200 dark:divide-slate-800">
       {
         projectsSection.featured.map((project) => {
           const hasCaseStudy = !isTodo(project.caseStudyUrl);
+          const hasDashboard = !isTodo(project.dashboardUrl);
           const hasReport = !isTodo(project.reportUrl);
           const hasRepo = !isTodo(project.repoUrl);
           return (
@@ -32,7 +38,7 @@ import PipelinePreview from './PipelinePreview.astro';
                   <h3 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
                     {project.title}
                   </h3>
-                  <p class="mt-1 text-sm text-teal-700 dark:text-teal-400">
+                  <p class="mt-1 text-sm text-teal-800 dark:text-teal-300">
                     {project.subtitle}
                   </p>
                 </div>
@@ -44,6 +50,14 @@ import PipelinePreview from './PipelinePreview.astro';
                       class="rounded-md bg-teal-700 px-3.5 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
                     >
                       {projectsSection.labels.caseStudyLink}
+                    </a>
+                  )}
+                  {hasDashboard && project.dashboardUrl && (
+                    <a
+                      href={withBase(project.dashboardUrl)}
+                      class="rounded-md border border-teal-700 px-3.5 py-2 text-xs font-medium text-teal-800 transition-colors duration-150 hover:bg-teal-50 dark:border-teal-400 dark:text-teal-300 dark:hover:bg-teal-950/50"
+                    >
+                      {projectsSection.labels.dashboardLink}
                     </a>
                   )}
                   {hasReport && project.reportUrl && (
