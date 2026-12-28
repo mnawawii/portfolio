@@ -4,7 +4,7 @@
 
 All versioned data contracts for the connected TB genomics portfolio are maintained in one canonical location:
 
-- **Canonical source:** [`tb-drug-resistance-pipeline/docs/contracts/`](https://github.com/mnawawii/tb-drug-resistance-pipeline/tree/phase-1-contracts/docs/contracts) (Contract version `1.0.0`)
+- **Canonical source:** [`tb-drug-resistance-pipeline/docs/contracts/`](https://github.com/mnawawii/tb-drug-resistance-pipeline/tree/main/docs/contracts) (Contract version `1.0.0`)
 
 ## Contracts Consumed by `portfolio` (Phases 9–10)
 

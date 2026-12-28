@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Connected Mycobacterium tuberculosis Genomics Portfolio"
+message: "If you reference this portfolio, dashboard, or workflow documentation, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: "Muhamad"
+    family-names: "Nawawi"
+    affiliation: "Research Center for Care and Control of Infectious Disease (RC3ID), Universitas Padjadjaran"
+repository-code: "https://github.com/mnawawii/portfolio"
+url: "https://mnawawii.github.io/portfolio/"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-28"
+keywords:
+  - "Mycobacterium tuberculosis"
+  - "bioinformatics"
+  - "genomic surveillance"
+  - "Nextflow"
+  - "Astro"
+abstract: >-
+  Static Astro and Tailwind CSS portfolio presenting an end-to-end, contract-linked
+  Mycobacterium tuberculosis genomics workflow spanning a client-side LIMS simulation,
+  shared Nextflow DSL2 modules, WGS drug-resistance prediction and pDST validation,
+  manifest-only reporting, and a build-time static surveillance dashboard. Research use
+  only; not a validated clinical diagnostic tool.
