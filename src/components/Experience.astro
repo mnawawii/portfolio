@@ -15,10 +15,11 @@ import { experienceSection } from '../data/experience';
       {experienceSection.heading}
     </h2>
 
-    <ol class="mt-8 divide-y divide-slate-200/80 dark:divide-slate-800/80">
+    <ol class="mt-10 ml-2 space-y-10 border-l-2 border-slate-200 dark:border-slate-800">
       {
         experienceSection.items.map((item) => (
-          <li class="py-7 first:pt-0 last:pb-0">
+          <li class="reveal relative pl-6 sm:pl-8">
+            <span class="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-teal-600 bg-stone-50 dark:border-teal-400 dark:bg-slate-950" aria-hidden="true"></span>
             <article class="grid gap-3 md:grid-cols-12 md:gap-8">
               <div class="md:col-span-3">
                 <p class="font-mono text-xs text-slate-600 dark:text-slate-400">

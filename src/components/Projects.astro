@@ -9,7 +9,7 @@ import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
 <section
   id="projects"
   aria-labelledby="projects-heading"
-  class="border-b border-slate-200/80 py-14 sm:py-18 dark:border-slate-800/80"
+  class=""
 >
   <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
     <h2
@@ -24,7 +24,7 @@ import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
     </div>
 
     <!-- Featured projects: detailed full-width layout with real output evidence -->
-    <div class="mt-10 divide-y divide-slate-200 dark:divide-slate-800">
+    <div class="mt-10 space-y-8">
       {
         projectsSection.featured.map((project) => {
           const hasCaseStudy = !isTodo(project.caseStudyUrl);
@@ -32,7 +32,7 @@ import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
           const hasReport = !isTodo(project.reportUrl);
           const hasRepo = !isTodo(project.repoUrl);
           return (
-            <article class="py-10 first:pt-0">
+            <article class="reveal rounded-3xl border border-slate-200 bg-white/70 p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-teal-900/5 sm:p-8 dark:border-slate-800 dark:bg-slate-900/60">
               <div class="flex flex-wrap items-start justify-between gap-4">
                 <div class="max-w-3xl">
                   <h3 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
@@ -47,7 +47,7 @@ import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
                   {hasCaseStudy && project.caseStudyUrl && (
                     <a
                       href={withBase(project.caseStudyUrl)}
-                      class="rounded-md bg-teal-700 px-3.5 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
+                      class="rounded-full bg-teal-700 px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
                     >
                       {projectsSection.labels.caseStudyLink}
                     </a>
@@ -55,7 +55,7 @@ import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
                   {hasDashboard && project.dashboardUrl && (
                     <a
                       href={withBase(project.dashboardUrl)}
-                      class="rounded-md border border-teal-700 px-3.5 py-2 text-xs font-medium text-teal-800 transition-colors duration-150 hover:bg-teal-50 dark:border-teal-400 dark:text-teal-300 dark:hover:bg-teal-950/50"
+                      class="rounded-full border border-teal-700 px-4 py-2 text-xs font-semibold text-teal-800 transition-colors duration-150 hover:bg-teal-50 dark:border-teal-400 dark:text-teal-300 dark:hover:bg-teal-950/50"
                     >
                       {projectsSection.labels.dashboardLink}
                     </a>
@@ -86,7 +86,7 @@ import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
               </div>
 
               {project.metrics && project.metrics.length > 0 && (
-                <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-slate-200/80 py-4 sm:grid-cols-4 dark:border-slate-800/80">
+                <dl class="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-teal-500/5 p-4 sm:grid-cols-4">
                   {project.metrics.map((metric) => (
                     <div>
                       <dt class="text-xs text-slate-500 dark:text-slate-400">
@@ -161,7 +161,7 @@ import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
             const hasDemo = !isTodo(project.demoUrl);
             const hasRepo = !isTodo(project.repoUrl);
             return (
-              <article class="border-t border-slate-200/80 pt-4 dark:border-slate-800/80">
+              <article class="reveal rounded-2xl border border-slate-200 bg-white/70 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-teal-500/60 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/60">
                 <h4 class="text-base font-semibold text-slate-900 dark:text-slate-100">
                   {project.title}
                 </h4>
