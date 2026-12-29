@@ -1,21 +1,115 @@
 ---
 import { profile } from '../data/profile';
+import { withBase } from '../utils/helpers';
 
-const currentYear = new Date().getFullYear();
-const footerNote = profile.ui.footerNote.trim();
+const year = new Date().getFullYear();
+const cvHref = withBase(profile.links.cv);
 ---
 
-<footer class="mt-auto border-t border-slate-200/80 py-8 dark:border-slate-800/80">
-  <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 px-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-slate-400">
-    <p>
-      &copy; {currentYear} {profile.name}
-      {footerNote ? `. ${footerNote}` : ''}
-    </p>
-    <a
-      href="#top"
-      class="font-medium text-teal-700 transition-colors duration-150 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
-    >
-      {profile.ui.backToTopLabel}
-    </a>
+<footer id="contact" class="mt-12 border-t border-[#F5EAE2] bg-[#FFF8F4]">
+  <div class="editorial-container py-14 sm:py-16">
+    <div class="grid grid-cols-1 items-start gap-10 md:grid-cols-12">
+      <!-- Left CTA Headline -->
+      <div class="md:col-span-5">
+        <h2 class="font-display text-2xl font-extrabold leading-snug tracking-tight text-[#111827] sm:text-[1.75rem]">
+          Let&apos;s build something<br />
+          meaningful <span class="text-[#F36B21]">together.</span>
+        </h2>
+        <div class="mt-3 h-0.5 w-10 rounded-full bg-[#F36B21]" aria-hidden="true"></div>
+      </div>
+
+      <!-- Middle Contact Details -->
+      <div class="space-y-3.5 md:col-span-4">
+        <a
+          href={`mailto:${profile.links.email}`}
+          class="flex items-center gap-3 text-sm font-medium text-[#27272A] transition-colors hover:text-[#F36B21]"
+        >
+          <svg class="h-4 w-4 shrink-0 text-[#111827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>{profile.links.email}</span>
+        </a>
+
+        <div class="flex items-center gap-3 text-sm font-medium text-[#27272A]">
+          <svg class="h-4 w-4 shrink-0 text-[#111827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18" />
+            <path d="M5 21V7l8-4v18" />
+            <path d="M19 21V11l-6-4" />
+          </svg>
+          <span>{profile.institution}</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-sm font-medium text-[#27272A]">
+          <svg class="h-4 w-4 shrink-0 text-[#111827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>{profile.location}</span>
+        </div>
+      </div>
+
+      <!-- Right Social Icon Squares -->
+      <div class="md:col-span-3">
+        <p class="text-sm font-bold text-[#111827]">Let&apos;s Connect</p>
+        <div class="mt-3.5 flex items-center gap-2.5">
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#EFE3DA] bg-white text-[#111827] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F36B21] hover:text-[#F36B21]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+            </svg>
+          </a>
+
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#EFE3DA] bg-white text-[#111827] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F36B21] hover:text-[#F36B21]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+            </svg>
+          </a>
+
+          <a
+            href={cvHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download CV (PDF)"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#EFE3DA] bg-white text-[#111827] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F36B21] hover:text-[#F36B21]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6" />
+              <path d="M9 13h6" />
+              <path d="M9 17h4" />
+            </svg>
+          </a>
+
+          <a
+            href={`mailto:${profile.links.email}`}
+            aria-label="Send Email"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#EFE3DA] bg-white text-[#111827] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F36B21] hover:text-[#F36B21]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="mt-12 border-t border-[#F0E3DA] pt-6 text-center text-xs text-[#71717A]">
+      &copy; {year} {profile.name}. All rights reserved.{' '}
+      <span class="text-[#F36B21]" aria-hidden="true">&#9829;</span>
+    </div>
   </div>
 </footer>

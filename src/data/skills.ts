@@ -1,3 +1,9 @@
+export interface SkillTile {
+  id: string;
+  label: string;
+  icon: 'nextflow' | 'python' | 'r' | 'ngs' | 'tb' | 'docker' | 'qpcr' | 'git';
+}
+
 export interface SkillCategory {
   id: string;
   name: string;
@@ -6,11 +12,22 @@ export interface SkillCategory {
 
 export interface SkillsSectionData {
   heading: string;
+  featuredTiles: SkillTile[];
   categories: SkillCategory[];
 }
 
 export const skillsSection: SkillsSectionData = {
-  heading: 'Skills',
+  heading: 'Skills & Technologies',
+  featuredTiles: [
+    { id: 'nextflow', label: 'Nextflow', icon: 'nextflow' },
+    { id: 'python', label: 'Python', icon: 'python' },
+    { id: 'r-markdown', label: 'R / Rmd', icon: 'r' },
+    { id: 'illumina-ngs', label: 'Illumina NGS', icon: 'ngs' },
+    { id: 'tb-profiler', label: 'TB-Profiler', icon: 'tb' },
+    { id: 'docker', label: 'Docker', icon: 'docker' },
+    { id: 'qpcr-ivd', label: 'qPCR & IVD', icon: 'qpcr' },
+    { id: 'linux-git', label: 'Linux & Git', icon: 'git' }
+  ],
   categories: [
     {
       id: 'molecular',

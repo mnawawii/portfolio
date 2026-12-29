@@ -5,6 +5,12 @@ export interface NavItem {
   requiresPublications?: boolean;
 }
 
+export interface AboutTrait {
+  id: string;
+  label: string;
+  icon: 'bulb' | 'target' | 'code' | 'book' | 'team' | 'dna';
+}
+
 export interface Education {
   label: string;
   degree: string;
@@ -17,8 +23,12 @@ export interface Education {
 
 export interface ProfileData {
   name: string;
+  firstName: string;
+  lastName: string;
+  monogram: string;
   shortName: string;
   role: string;
+  heroSubtitle: string;
   specialty: string;
   institution: string;
   roleSince: string;
@@ -29,7 +39,9 @@ export interface ProfileData {
     alt: string;
   };
   aboutHeading: string;
+  aboutSummary: string;
   aboutParagraphs: string[];
+  aboutTraits: AboutTrait[];
   education: Education;
   certificationsLabel: string;
   certifications: string[];
@@ -80,22 +92,36 @@ export interface ProfileData {
 
 export const profile: ProfileData = {
   name: 'Muhamad Nawawi',
+  firstName: 'Muhamad',
+  lastName: 'Nawawi',
+  monogram: 'MN',
   shortName: 'Muhamad Nawawi',
   role: 'Biomolecular Analyst',
+  heroSubtitle: 'Biomolecular Analyst & TB Bioinformatics',
   specialty: 'Molecular Biology, NGS & TB Bioinformatics',
   institution: 'RC3ID, Universitas Padjadjaran',
   roleSince: 'July 2026 – Present',
   location: 'Bandung, Indonesia',
   tagline:
-    'I run tuberculosis molecular testing and Illumina sequencing at RC3ID, Universitas Padjadjaran. I also write Nextflow, Python, and R workflows to check sequencing quality and analyze results.',
+    'I bridge the BSL2+ wet lab and the command line—running Illumina WGS and targeted TB sequencing at RC3ID, Universitas Padjadjaran, and building reproducible Nextflow, Python, and R pipelines.',
   photo: {
     src: 'images/profile.jpg',
     alt: 'Portrait of Muhamad Nawawi, Biomolecular Analyst'
   },
-  aboutHeading: 'About',
+  aboutHeading: 'About Me',
+  aboutSummary:
+    'Passionate about bridging clinical molecular diagnostics with clean, reproducible bioinformatics. From sputum DNA extraction and Illumina MiSeq i100 Plus runs to containerized Nextflow pipelines and R Markdown batch reports, I turn complex genomic data into reliable insights.',
   aboutParagraphs: [
     'My day-to-day work splits between the BSL2+ lab and the command line. I handle sputum decontamination, DNA extraction, Xpert MTB/RIF testing, and whole-genome and targeted sequencing on the Illumina MiSeq i100 Plus, then check run quality and process batch outputs in Linux, Python, and R.',
     'Before this role, I interned in the IVD Division at the Stem Cell and Cancer Institute (PT Kalbe Farma Tbk.), helping develop real-time PCR diagnostic kits and running Sanger and clinical NGS workflows. Outside infectious disease work, I used plant DNA barcoding for my undergraduate thesis and cleaned biodiversity occurrence records in Darwin Core for KOBI.'
+  ],
+  aboutTraits: [
+    { id: 'solver', label: 'Problem Solver', icon: 'bulb' },
+    { id: 'detail', label: 'GCLP & SOP Oriented', icon: 'target' },
+    { id: 'code', label: 'Reproducible Pipelines', icon: 'code' },
+    { id: 'learning', label: 'Always Learning', icon: 'book' },
+    { id: 'team', label: 'Cross-Disciplinary', icon: 'team' },
+    { id: 'curious', label: 'Wet & Dry Lab Bridge', icon: 'dna' }
   ],
   education: {
     label: 'Education',
@@ -125,7 +151,6 @@ export const profile: ProfileData = {
     linkedin: 'https://linkedin.com/in/muhamad-nawawi',
     cv: 'cv.pdf',
     email: 'contact.nawawi@gmail.com',
-    // Replace 'TODO' with your ORCID profile URL (e.g. 'https://orcid.org/0000-0000-0000-0000')
     orcid: 'TODO'
   },
   seo: {
@@ -148,7 +173,7 @@ export const profile: ProfileData = {
     themeLightLabel: 'Light',
     githubButtonLabel: 'GitHub',
     linkedinButtonLabel: 'LinkedIn',
-    cvButtonLabel: 'CV (PDF)',
+    cvButtonLabel: 'Download CV',
     emailButtonLabel: 'Email',
     orcidButtonLabel: 'ORCID',
     externalLinkHint: '(opens in a new tab)',
@@ -160,16 +185,11 @@ export const profile: ProfileData = {
     footerNote: ''
   },
   navigation: [
+    { id: 'home', label: 'Home', href: '#home' },
     { id: 'about', label: 'About', href: '#about' },
-    { id: 'experience', label: 'Experience', href: '#experience' },
-    { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'skills', label: 'Skills', href: '#skills' },
-    {
-      id: 'publications',
-      label: 'Publications',
-      href: '#publications',
-      requiresPublications: true
-    },
+    { id: 'projects', label: 'Work', href: '#projects' },
+    { id: 'experience', label: 'Experience', href: '#experience' },
     { id: 'contact', label: 'Contact', href: '#contact' }
   ]
 };

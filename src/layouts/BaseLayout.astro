@@ -32,7 +32,7 @@ const ogImageUrl = new URL(
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={profile.seo.author} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
 
@@ -50,33 +50,21 @@ const ogImageUrl = new URL(
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-
-    <!-- Prevent theme flash before paint -->
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = stored === 'dark' || (!stored && prefersDark);
-          document.documentElement.classList.toggle('dark', isDark);
-          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-        } catch (e) {}
-      })();
-    </script>
   </head>
-  <body class="min-h-screen flex flex-col selection:bg-teal-200/70 selection:text-slate-900 dark:selection:bg-teal-800/70 dark:selection:text-slate-100">
+  <body class="min-h-screen flex flex-col bg-white text-[#111827] selection:bg-[#FFE4D4] selection:text-[#111827]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white dark:focus:bg-teal-400 dark:focus:text-slate-950"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[#F36B21] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
     >
       {profile.ui.skipToContent}
     </a>
-    <div id="scroll-progress" class="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-teal-600 to-cyan-400" aria-hidden="true"></div>
+    <div id="scroll-progress" class="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-[#F36B21]" aria-hidden="true"></div>
     <slot />
     <script is:inline>
       (function () {
         var bar = document.getElementById('scroll-progress');
         function onScroll() {
+          if (!bar) return;
           var h = document.documentElement.scrollHeight - innerHeight;
           bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
         }
@@ -85,23 +73,33 @@ const ogImageUrl = new URL(
         if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (es) {
             es.forEach(function (e) {
-              if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
             });
-          }, { threshold: 0.12 });
+          }, { threshold: 0.1 });
           document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
           var links = document.querySelectorAll('.nav-link');
-          var so = new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              links.forEach(function (a) {
-                var on = a.getAttribute('href').split('#')[1] === e.target.id;
-                a.classList.toggle('text-teal-700', on);
-                a.classList.toggle('bg-teal-500/10', on);
-                if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (links.length > 0) {
+            var so = new IntersectionObserver(function (es) {
+              var activeId = null;
+              es.forEach(function (e) {
+                if (e.isIntersecting) activeId = e.target.id;
               });
-            });
-          }, { rootMargin: '-40% 0px -55% 0px' });
-          document.querySelectorAll('section[id]').forEach(function (s) { so.observe(s); });
+              if (!activeId) return;
+              links.forEach(function (a) {
+                var href = a.getAttribute('href') || '';
+                var hash = href.indexOf('#') !== -1 ? href.split('#')[1] : '';
+                var on = hash === activeId;
+                a.classList.toggle('is-active', on);
+                if (on) a.setAttribute('aria-current', 'true');
+                else a.removeAttribute('aria-current');
+              });
+            }, { rootMargin: '-35% 0px -55% 0px' });
+            document.querySelectorAll('section[id], footer[id]').forEach(function (s) { so.observe(s); });
+          }
         } else {
           document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
         }

@@ -1,210 +1,235 @@
 ---
 import { projectsSection } from '../data/projects';
-import { profile } from '../data/profile';
-import { isTodo, withBase } from '../utils/helpers';
-import PipelinePreview from './PipelinePreview.astro';
-import WorkflowSeriesDiagram from './WorkflowSeriesDiagram.astro';
+import { withBase } from '../utils/helpers';
+
+interface SelectedWorkCard {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  external?: boolean;
+  tags: string[];
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const selectedWork: SelectedWorkCard[] = [
+  {
+    id: 'tb-drug-resistance-pipeline',
+    title: 'TB Resistance Pipeline',
+    description:
+      'Containerized Nextflow DSL2 WGS workflow with formal QC gate, WHO v3 drug-resistance prediction, and batch reporting.',
+    image: withBase('images/project-tb-pipeline.jpg'),
+    imageAlt: 'Illustrated desktop monitor showing TB genomic resistance dashboard and QC indicator',
+    href: withBase('projects/tb-drug-resistance/'),
+    external: false,
+    tags: ['Nextflow', 'Docker', 'TB-Profiler'],
+    secondaryHref: withBase('projects/tb-dashboard/'),
+    secondaryLabel: 'Dashboard'
+  },
+  {
+    id: 'nf-variant-calling',
+    title: 'nf-variant-calling',
+    description:
+      'Modular, digest-pinned Nextflow DSL2 paired-end variant calling library with BWA-MEM, BCFtools, MultiQC, and nf-test CI.',
+    image: withBase('images/project-nf-variant.jpg'),
+    imageAlt: 'Illustrated browser window showing paired-end variant calling pipeline diagram and QC metrics',
+    href: 'https://github.com/mnawawii/nf-variant-calling',
+    external: true,
+    tags: ['Nextflow', 'BWA-MEM', 'BCFtools']
+  },
+  {
+    id: 'lims-sample-simulation',
+    title: 'LIMS Sample Manager',
+    description:
+      'Zero-dependency browser LIMS tracking 9×9 cryobox slots, Samplesheet v1 exports, and role-based privacy masking.',
+    image: withBase('images/project-lims.jpg'),
+    imageAlt: 'Illustrated tablet showing 9x9 laboratory cryobox sample grid and status list',
+    href: 'https://mnawawii.github.io/lims-simulation/',
+    external: true,
+    tags: ['Vanilla JS', 'Samplesheet v1', 'LIMS'],
+    secondaryHref: 'https://github.com/mnawawii/lims-simulation',
+    secondaryLabel: 'Repo'
+  }
+];
+
+const additionalProjects = [
+  {
+    title: 'TB Genomics Static Dashboard (42 Isolates)',
+    description:
+      'Build-time static dashboard aggregating 4 validated v1 batch manifests across CRyPTIC, synthetic tNGS, and LIMS round-trip runs.',
+    tools: ['Astro', 'JSON Schema v1', 'WHO v3'],
+    href: withBase('projects/tb-dashboard/'),
+    external: false
+  },
+  ...projectsSection.other
+    .filter((p) => p.id !== 'lims-sample-simulation')
+    .map((p) => ({
+      title: p.title,
+      description: p.description,
+      tools: p.tools.slice(0, 4),
+      href: p.demoUrl || p.repoUrl || '',
+      external: Boolean(p.demoUrl || p.repoUrl)
+    }))
+];
 ---
 
-<section
-  id="projects"
-  aria-labelledby="projects-heading"
-  class=""
->
-  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-    <h2
-      id="projects-heading"
-      class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50"
-    >
-      {projectsSection.heading}
-    </h2>
+<section id="projects" class="py-14 sm:py-20">
+  <div class="editorial-container reveal">
+    <!-- Section Header Row -->
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="section-heading">Selected Work</h2>
 
-    <div class="mt-6">
-      <WorkflowSeriesDiagram />
+      <button
+        id="projects-all-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="all-projects-drawer"
+        class="group inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[#111827] transition-colors hover:text-[#F36B21]"
+      >
+        <span id="projects-all-label">View All Projects</span>
+        <span class="inline-flex items-center border-b-2 border-[#F36B21] pb-0.5 text-[#F36B21] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </button>
     </div>
 
-    <!-- Featured projects: detailed full-width layout with real output evidence -->
-    <div class="mt-10 space-y-8">
+    <!-- 3-Column Featured Project Cards -->
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
       {
-        projectsSection.featured.map((project) => {
-          const hasCaseStudy = !isTodo(project.caseStudyUrl);
-          const hasDashboard = !isTodo(project.dashboardUrl);
-          const hasReport = !isTodo(project.reportUrl);
-          const hasRepo = !isTodo(project.repoUrl);
-          return (
-            <article class="reveal rounded-3xl border border-slate-200 bg-white/70 p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-teal-900/5 sm:p-8 dark:border-slate-800 dark:bg-slate-900/60">
-              <div class="flex flex-wrap items-start justify-between gap-4">
-                <div class="max-w-3xl">
-                  <h3 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-                    {project.title}
-                  </h3>
-                  <p class="mt-1 text-sm text-teal-800 dark:text-teal-300">
-                    {project.subtitle}
-                  </p>
-                </div>
+        selectedWork.map((project) => (
+          <article class="project-card group">
+            <!-- Soft Peach Illustrated Preview Frame -->
+            <a
+              href={project.href}
+              target={project.external ? '_blank' : undefined}
+              rel={project.external ? 'noopener noreferrer' : undefined}
+              class="block overflow-hidden bg-[#FFF4EC]"
+              aria-label={`Open ${project.title}`}
+            >
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width="1024"
+                height="576"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </a>
 
-                <div class="flex flex-wrap items-center gap-4 text-sm">
-                  {hasCaseStudy && project.caseStudyUrl && (
-                    <a
-                      href={withBase(project.caseStudyUrl)}
-                      class="rounded-full bg-teal-700 px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
-                    >
-                      {projectsSection.labels.caseStudyLink}
-                    </a>
-                  )}
-                  {hasDashboard && project.dashboardUrl && (
-                    <a
-                      href={withBase(project.dashboardUrl)}
-                      class="rounded-full border border-teal-700 px-4 py-2 text-xs font-semibold text-teal-800 transition-colors duration-150 hover:bg-teal-50 dark:border-teal-400 dark:text-teal-300 dark:hover:bg-teal-950/50"
-                    >
-                      {projectsSection.labels.dashboardLink}
-                    </a>
-                  )}
-                  {hasReport && project.reportUrl && (
-                    <a
-                      href={withBase(project.reportUrl)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-teal-700 hover:decoration-teal-700 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-teal-400 dark:hover:decoration-teal-400"
-                    >
-                      <span>{projectsSection.labels.reportLink}</span>
-                      <span class="sr-only">{profile.ui.externalLinkHint}</span>
-                    </a>
-                  )}
-                  {hasRepo && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-4 transition-colors hover:text-teal-800 dark:text-teal-400 dark:decoration-teal-400/40 dark:hover:text-teal-300"
-                    >
-                      <span>{projectsSection.labels.repoLink}</span>
-                      <span class="sr-only">{profile.ui.externalLinkHint}</span>
-                    </a>
-                  )}
-                </div>
+            <!-- Card Body -->
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-center justify-between gap-2">
+                <a
+                  href={project.href}
+                  target={project.external ? '_blank' : undefined}
+                  rel={project.external ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center gap-1.5 font-display text-base font-bold text-[#111827] transition-colors hover:text-[#F36B21]"
+                >
+                  <span>{project.title}</span>
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#F36B21]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6" />
+                    <path d="M10 14 21 3" />
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </a>
+
+                {project.secondaryHref && (
+                  <a
+                    href={project.secondaryHref}
+                    target={project.secondaryHref.startsWith('http') ? '_blank' : undefined}
+                    rel={project.secondaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    class="text-xs font-medium text-[#71717A] transition-colors hover:text-[#F36B21]"
+                  >
+                    {project.secondaryLabel} ↗
+                  </a>
+                )}
               </div>
 
-              {project.metrics && project.metrics.length > 0 && (
-                <dl class="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-teal-500/5 p-4 sm:grid-cols-4">
-                  {project.metrics.map((metric) => (
-                    <div>
-                      <dt class="text-xs text-slate-500 dark:text-slate-400">
-                        {metric.label}
-                      </dt>
-                      <dd class="mt-0.5 font-mono text-lg font-semibold text-teal-700 dark:text-teal-400">
-                        {metric.value}
-                      </dd>
-                      <dd class="text-xs text-slate-600 dark:text-slate-400">
-                        {metric.note}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+              <p class="mt-2.5 flex-1 text-[0.84rem] leading-relaxed text-[#52525B]">
+                {project.description}
+              </p>
 
-              <div class="mt-5 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
-                {project.paragraphs.map((paragraph) => (
-                  <p>{paragraph}</p>
+              <!-- Dot-separated Tech Stack -->
+              <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#71717A]">
+                {project.tags.map((tag, idx) => (
+                  <>
+                    <span>{tag}</span>
+                    {idx < project.tags.length - 1 && (
+                      <span class="text-[#F36B21]" aria-hidden="true">•</span>
+                    )}
+                  </>
                 ))}
               </div>
-
-              {project.figures && project.figures.length > 0 && (
-                <div class="mt-6 grid gap-5 lg:grid-cols-2">
-                  {project.figures.map((fig) => (
-                    <figure class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-                      <div class="bg-white p-3">
-                        <img
-                          src={withBase(fig.src)}
-                          alt={fig.alt}
-                          loading="lazy"
-                          decoding="async"
-                          class="block h-auto w-full"
-                        />
-                      </div>
-                      <figcaption class="border-t border-slate-200 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
-                        {fig.caption}
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              )}
-
-              {project.pipelinePreview && (
-                <PipelinePreview
-                  projectId={project.id}
-                  preview={project.pipelinePreview}
-                />
-              )}
-
-              <p class="mt-5 text-xs text-slate-500 dark:text-slate-400">
-                <span class="font-medium text-slate-700 dark:text-slate-300">
-                  {projectsSection.labels.tools}:
-                </span>{' '}
-                {project.tools.join(' · ')}
-              </p>
-            </article>
-          );
-        })
+            </div>
+          </article>
+        ))
       }
     </div>
 
-    <!-- Other projects: compact two-column layout without heavy bordered cards -->
-    <div class="mt-10 border-t border-slate-200 pt-10 dark:border-slate-800">
-      <h3 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-        {projectsSection.otherHeading}
-      </h3>
-
-      <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+    <!-- Expandable Additional Projects & Research Work -->
+    <div id="all-projects-drawer" class="mt-6 hidden rounded-2xl border border-[#F5EAE2] bg-[#FFFBF8] p-6">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
         {
-          projectsSection.other.map((project) => {
-            const hasDemo = !isTodo(project.demoUrl);
-            const hasRepo = !isTodo(project.repoUrl);
-            return (
-              <article class="reveal rounded-2xl border border-slate-200 bg-white/70 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-teal-500/60 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/60">
-                <h4 class="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  {project.title}
-                </h4>
-
-                <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                  {project.description}
-                </p>
-
-                <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                  {project.tools.join(' · ')}
-                </p>
-
-                {(hasDemo || hasRepo) && (
-                  <div class="mt-3 flex flex-wrap items-center gap-4 text-xs font-medium">
-                    {hasDemo && project.demoUrl && (
+          additionalProjects.map((item) => (
+            <div class="flex flex-col justify-between rounded-xl border border-[#F3E4D8] bg-white p-4">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-sm font-bold text-[#111827]">
+                    {item.href ? (
                       <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-teal-700 underline decoration-teal-700/40 underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:decoration-teal-400/40 dark:hover:text-teal-300"
+                        href={item.href}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noopener noreferrer' : undefined}
+                        class="transition-colors hover:text-[#F36B21]"
                       >
-                        <span>{projectsSection.labels.demoLink}</span>
-                        <span class="sr-only">{profile.ui.externalLinkHint}</span>
+                        {item.title}{' '}
+                        <span class="inline-block text-[#F36B21]" aria-hidden="true">↗</span>
                       </a>
+                    ) : (
+                      item.title
                     )}
-                    {hasRepo && project.repoUrl && (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-teal-400"
-                      >
-                        <span>{projectsSection.labels.repoLink}</span>
-                        <span class="sr-only">{profile.ui.externalLinkHint}</span>
-                      </a>
+                  </h3>
+                </div>
+                <p class="mt-1.5 text-xs leading-relaxed text-[#52525B]">
+                  {item.description}
+                </p>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.72rem] font-medium text-[#71717A]">
+                {item.tools.map((tool, idx) => (
+                  <>
+                    <span>{tool}</span>
+                    {idx < item.tools.length - 1 && (
+                      <span class="text-[#F36B21]" aria-hidden="true">•</span>
                     )}
-                  </div>
-                )}
-              </article>
-            );
-          })
+                  </>
+                ))}
+              </div>
+            </div>
+          ))
         }
       </div>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('projects-all-toggle');
+    var drawer = document.getElementById('all-projects-drawer');
+    var label = document.getElementById('projects-all-label');
+    if (!btn || !drawer) return;
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      drawer.classList.toggle('hidden', expanded);
+      if (label) label.textContent = expanded ? 'View All Projects' : 'Hide Extra Projects';
+    });
+  })();
+</script>
