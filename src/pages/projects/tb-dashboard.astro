@@ -36,12 +36,12 @@ const drugRows = drug_catalog.map((d) => {
 
 function qcBadgeClass(status: string): string {
   if (status === 'PASS') {
-    return 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 border border-teal-300 dark:border-teal-800';
+    return 'bg-emerald-50 text-emerald-800 border border-emerald-200';
   }
   if (status === 'WARN') {
-    return 'bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-800';
+    return 'bg-amber-50 text-amber-800 border border-amber-200';
   }
-  return 'bg-rose-100 text-rose-950 dark:bg-rose-950 dark:text-rose-200 border border-rose-300 dark:border-rose-800';
+  return 'bg-rose-50 text-rose-800 border border-rose-200';
 }
 
 function qcSymbol(status: string): string {
@@ -60,19 +60,19 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
   <Navbar />
 
   <main id="main-content" class="flex-1">
-    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="editorial-container py-10 sm:py-14">
       <!-- Navigation breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-3 text-sm">
         <a
           href={projectsHomeHref}
-          class="font-medium text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+          class="font-semibold text-[#F36B21] transition-colors hover:text-[#DC5A14]"
         >
           ← Back to Projects
         </a>
-        <span class="text-slate-400 dark:text-slate-600" aria-hidden="true">/</span>
+        <span class="text-[#D4C7BE]" aria-hidden="true">/</span>
         <a
           href={caseStudyHref}
-          class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-teal-400"
+          class="font-medium text-[#52525B] underline decoration-[#F0EAE6] underline-offset-4 transition-colors hover:text-[#F36B21] hover:decoration-[#F36B21]"
         >
           CRyPTIC Case Study
         </a>
@@ -82,28 +82,28 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
       <aside
         role="note"
         aria-label="Research disclaimer"
-        class="mt-5 border-l-2 border-amber-600 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100"
+        class="mt-5 rounded-xl border border-[#F5E6DC] border-l-4 border-l-[#F36B21] bg-[#FFF8F4] px-4 py-3.5 text-sm text-[#3F3F46]"
       >
-        <strong class="font-semibold">Research Use Only — Not a Validated Clinical Diagnostic:</strong>{' '}
-        This static dashboard is generated at build time directly from committed Results Manifest v1 JSON files covering both a public CRyPTIC WGS baseline cohort (<code class="font-mono text-xs">n=30</code>) and synthetic pipeline/tNGS/LIMS demonstration batches (<code class="font-mono text-xs">n=12</code>). No patient-identifiable data is included.
+        <strong class="font-semibold text-[#111827]">Research Use Only — Not a Validated Clinical Diagnostic:</strong>{' '}
+        This static dashboard is generated at build time directly from committed Results Manifest v1 JSON files covering both a public CRyPTIC WGS baseline cohort (<code class="font-mono text-xs text-[#111827]">n=30</code>) and synthetic pipeline/tNGS/LIMS demonstration batches (<code class="font-mono text-xs text-[#111827]">n=12</code>). No patient-identifiable data is included.
       </aside>
 
       <!-- Header -->
-      <header class="mt-6 border-b border-slate-200 pb-8 dark:border-slate-800">
-        <p class="text-sm font-medium text-teal-800 dark:text-teal-300">
+      <header class="mt-7 border-b border-[#F0EAE6] pb-9">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wide text-[#F36B21]">
           Static Manifest Dashboard · Contract v{dashboardData.schema_version} · Zero Backend
         </p>
-        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
+        <h1 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
           Mycobacterium tuberculosis Genomics Dashboard
         </h1>
-        <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
-          Interactive cohort summary compiled from <strong class="font-semibold text-slate-900 dark:text-slate-100">{batches.length} committed Batch Results Manifest v1 files</strong> ({totals.total_samples} isolates total). Filter by batch, CRyPTIC/synthetic site, assay (<code class="font-mono text-sm">wgs</code> / <code class="font-mono text-sm">tngs_amplicon</code>), or main lineage to inspect QC gating, WHO v3 resistance prevalence, lineage structure, transmission clusters, and exploratory heteroresistance flags.
+        <p class="mt-3.5 max-w-3xl text-base leading-relaxed text-[#52525B]">
+          Interactive cohort summary compiled from <strong class="font-semibold text-[#111827]">{batches.length} committed Batch Results Manifest v1 files</strong> ({totals.total_samples} isolates total). Filter by batch, CRyPTIC/synthetic site, assay (<code class="rounded bg-[#FFF7F2] px-1.5 py-0.5 font-mono text-sm text-[#111827]">wgs</code> / <code class="rounded bg-[#FFF7F2] px-1.5 py-0.5 font-mono text-sm text-[#111827]">tngs_amplicon</code>), or main lineage to inspect QC gating, WHO v3 resistance prevalence, lineage structure, transmission clusters, and exploratory heteroresistance flags.
         </p>
 
-        <div class="mt-5 flex flex-wrap items-center gap-4 text-sm">
+        <div class="mt-6 flex flex-wrap items-center gap-3.5 text-sm">
           <a
             href={caseStudyHref}
-            class="inline-flex items-center rounded-md bg-teal-700 px-4 py-2 font-medium text-white transition-colors hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
+            class="btn-primary"
           >
             Read CRyPTIC validation case study
           </a>
@@ -111,23 +111,23 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-medium text-slate-700 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-teal-700 dark:text-slate-200 dark:decoration-slate-600 dark:hover:text-teal-300"
+            class="btn-outline"
           >
-            View pipeline &amp; v1 contracts on GitHub
+            View pipeline &amp; v1 contracts on GitHub ↗
           </a>
         </div>
       </header>
 
       <!-- Filter controls -->
-      <section aria-labelledby="filters-heading" class="mt-8 rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <section aria-labelledby="filters-heading" class="mt-8 rounded-2xl border border-[#F0EAE6] bg-[#FFFBF8] p-5 shadow-[0_2px_12px_rgba(17,24,39,0.03)] sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="filters-heading" class="text-base font-semibold text-slate-900 dark:text-slate-100">
+          <h2 id="filters-heading" class="font-display text-base font-bold text-[#111827]">
             Filter Cohorts
           </h2>
           <button
             id="btn-reset-filters"
             type="button"
-            class="rounded-md border border-slate-300 bg-stone-50 px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-teal-700 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300"
+            class="cursor-pointer rounded-lg border border-[#E4D7CE] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#F36B21] hover:text-[#F36B21]"
           >
             Reset all filters
           </button>
@@ -135,12 +135,12 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
 
         <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label for="filter-batch" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label for="filter-batch" class="block text-xs font-semibold text-[#52525B]">
               Batch
             </label>
             <select
               id="filter-batch"
-              class="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              class="mt-1.5 w-full rounded-lg border border-[#E4D7CE] bg-white px-3 py-2 text-sm text-[#111827] transition-colors focus:border-[#F36B21] focus:outline-none"
             >
               <option value="ALL">All batches ({batches.length})</option>
               {
@@ -152,12 +152,12 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           </div>
 
           <div>
-            <label for="filter-site" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label for="filter-site" class="block text-xs font-semibold text-[#52525B]">
               Site / Source
             </label>
             <select
               id="filter-site"
-              class="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              class="mt-1.5 w-full rounded-lg border border-[#E4D7CE] bg-white px-3 py-2 text-sm text-[#111827] transition-colors focus:border-[#F36B21] focus:outline-none"
             >
               <option value="ALL">All sites ({filter_options.sites.length})</option>
               {
@@ -169,12 +169,12 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           </div>
 
           <div>
-            <label for="filter-assay" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label for="filter-assay" class="block text-xs font-semibold text-[#52525B]">
               Assay
             </label>
             <select
               id="filter-assay"
-              class="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              class="mt-1.5 w-full rounded-lg border border-[#E4D7CE] bg-white px-3 py-2 text-sm text-[#111827] transition-colors focus:border-[#F36B21] focus:outline-none"
             >
               <option value="ALL">All assays ({filter_options.assays.length})</option>
               {
@@ -186,12 +186,12 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           </div>
 
           <div>
-            <label for="filter-lineage" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label for="filter-lineage" class="block text-xs font-semibold text-[#52525B]">
               Main Lineage
             </label>
             <select
               id="filter-lineage"
-              class="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              class="mt-1.5 w-full rounded-lg border border-[#E4D7CE] bg-white px-3 py-2 text-sm text-[#111827] transition-colors focus:border-[#F36B21] focus:outline-none"
             >
               <option value="ALL">All lineages ({filter_options.lineages.length})</option>
               {
@@ -207,7 +207,7 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           id="filter-status"
           role="status"
           aria-live="polite"
-          class="mt-3 text-xs text-slate-600 dark:text-slate-300"
+          class="mt-3.5 text-xs font-medium text-[#71717A]"
         >
           Showing all {totals.total_samples} isolates across {batches.length} batches.
         </p>
@@ -217,54 +217,54 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
       <section aria-labelledby="kpi-heading" class="mt-8">
         <h2 id="kpi-heading" class="sr-only">Key Cohort Summary Metrics</h2>
         <dl class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">Total Isolates</dt>
-            <dd id="kpi-total" data-metric="total_samples" class="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50">
+          <div class="rounded-2xl border border-[#F0EAE6] bg-white p-5 shadow-[0_2px_12px_rgba(17,24,39,0.03)]">
+            <dt class="text-xs font-medium text-[#71717A]">Total Isolates</dt>
+            <dd id="kpi-total" data-metric="total_samples" class="mt-1.5 font-mono text-2xl font-bold text-[#111827]">
               {totals.total_samples}
             </dd>
-            <dd id="kpi-batches-note" class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+            <dd id="kpi-batches-note" class="mt-1 text-xs text-[#52525B]">
               {batches.length} manifest batches
             </dd>
           </div>
 
-          <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">QC Pass Rate</dt>
-            <dd id="kpi-qc-rate" data-metric="qc_pass_rate_pct" class="mt-1 font-mono text-2xl font-semibold text-teal-800 dark:text-teal-300">
+          <div class="rounded-2xl border border-[#F0EAE6] bg-white p-5 shadow-[0_2px_12px_rgba(17,24,39,0.03)]">
+            <dt class="text-xs font-medium text-[#71717A]">QC Pass Rate</dt>
+            <dd id="kpi-qc-rate" data-metric="qc_pass_rate_pct" class="mt-1.5 font-mono text-2xl font-bold text-[#F36B21]">
               {totals.qc_pass_rate_pct}%
             </dd>
-            <dd id="kpi-qc-breakdown" class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+            <dd id="kpi-qc-breakdown" class="mt-1 text-xs text-[#52525B]">
               <span data-metric="qc_pass">{totals.qc_pass}</span> PASS ·
               <span data-metric="qc_warn">{totals.qc_warn}</span> WARN ·
               <span data-metric="qc_fail">{totals.qc_fail}</span> FAIL
             </dd>
           </div>
 
-          <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">Genotypic Resistant</dt>
-            <dd id="kpi-resistant" data-metric="resistant_samples" class="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50">
+          <div class="rounded-2xl border border-[#F0EAE6] bg-white p-5 shadow-[0_2px_12px_rgba(17,24,39,0.03)]">
+            <dt class="text-xs font-medium text-[#71717A]">Genotypic Resistant</dt>
+            <dd id="kpi-resistant" data-metric="resistant_samples" class="mt-1.5 font-mono text-2xl font-bold text-[#111827]">
               {totals.resistant_samples}
             </dd>
-            <dd class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+            <dd class="mt-1 text-xs text-[#52525B]">
               RR / HR / MDR / Pre-XDR / XDR
             </dd>
           </div>
 
-          <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">Heteroresistance Flags</dt>
-            <dd id="kpi-het" data-metric="flagged_heteroresistance_samples" class="mt-1 font-mono text-2xl font-semibold text-amber-800 dark:text-amber-300">
+          <div class="rounded-2xl border border-[#F0EAE6] bg-white p-5 shadow-[0_2px_12px_rgba(17,24,39,0.03)]">
+            <dt class="text-xs font-medium text-[#71717A]">Heteroresistance Flags</dt>
+            <dd id="kpi-het" data-metric="flagged_heteroresistance_samples" class="mt-1.5 font-mono text-2xl font-bold text-amber-700">
               {totals.flagged_heteroresistance_samples}
             </dd>
-            <dd class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+            <dd class="mt-1 text-xs text-[#52525B]">
               Exploratory minority variants
             </dd>
           </div>
 
-          <div class="col-span-2 rounded-xl border border-slate-200 bg-white p-4 sm:col-span-1 dark:border-slate-800 dark:bg-slate-900">
-            <dt class="text-xs font-medium text-slate-600 dark:text-slate-300">Clustered Isolates</dt>
-            <dd id="kpi-clustered" data-metric="clustered_samples" class="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50">
+          <div class="col-span-2 rounded-2xl border border-[#F0EAE6] bg-white p-5 shadow-[0_2px_12px_rgba(17,24,39,0.03)] sm:col-span-1">
+            <dt class="text-xs font-medium text-[#71717A]">Clustered Isolates</dt>
+            <dd id="kpi-clustered" data-metric="clustered_samples" class="mt-1.5 font-mono text-2xl font-bold text-[#111827]">
               {totals.clustered_samples}
             </dd>
-            <dd id="kpi-cluster-groups" class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+            <dd id="kpi-cluster-groups" class="mt-1 text-xs text-[#52525B]">
               <span data-metric="cluster_group_count">{totals.cluster_group_count}</span> cluster groups
             </dd>
           </div>
@@ -274,11 +274,11 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
       <!-- Resistance Prevalence by Drug + Lineage Distribution -->
       <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-5">
         <!-- Resistance Prevalence by Drug -->
-        <section aria-labelledby="drug-heading" class="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
-          <h2 id="drug-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+        <section aria-labelledby="drug-heading" class="rounded-2xl border border-[#F0EAE6] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.03)] lg:col-span-3">
+          <h2 id="drug-heading" class="font-display text-lg font-bold text-[#111827]">
             Resistance Prevalence by Drug
           </h2>
-          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p class="mt-1.5 text-xs leading-relaxed text-[#52525B]">
             Computed strictly over QC-evaluated isolates (QC-FAIL samples emit no resistance calls). Denominators vary by panel: CRyPTIC baseline covers 6 pDST-validated drugs; pipeline WGS/tNGS manifests cover 13 WHO drugs.
           </p>
 
@@ -286,42 +286,42 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
             <table class="w-full text-left text-sm">
               <caption class="sr-only">Genotypic drug resistance prevalence by canonical WHO drug code</caption>
               <thead>
-                <tr class="border-b border-slate-200 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
-                  <th scope="col" class="py-2 pr-3">Drug</th>
-                  <th scope="col" class="py-2 pr-3">Prevalence (% R)</th>
-                  <th scope="col" class="py-2 pr-2 text-right">R</th>
-                  <th scope="col" class="py-2 pr-2 text-right">U</th>
-                  <th scope="col" class="py-2 text-right">S</th>
+                <tr class="border-b border-[#F0EAE6] text-xs font-semibold text-[#71717A]">
+                  <th scope="col" class="py-2.5 pr-3">Drug</th>
+                  <th scope="col" class="py-2.5 pr-3">Prevalence (% R)</th>
+                  <th scope="col" class="py-2.5 pr-2 text-right">R</th>
+                  <th scope="col" class="py-2.5 pr-2 text-right">U</th>
+                  <th scope="col" class="py-2.5 text-right">S</th>
                 </tr>
               </thead>
-              <tbody id="drug-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody id="drug-tbody" class="divide-y divide-[#F5EFEA]">
                 {
                   drugRows.map((d) => (
-                    <tr data-drug-row={d.code}>
+                    <tr data-drug-row={d.code} class="transition-colors hover:bg-[#FFFBF8]">
                       <td class="py-2.5 pr-3 whitespace-nowrap">
-                        <span class="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">{d.code}</span>
-                        <span class="ml-1.5 text-xs text-slate-600 dark:text-slate-300">{d.display}</span>
+                        <span class="font-mono text-xs font-semibold text-[#111827]">{d.code}</span>
+                        <span class="ml-1.5 text-xs text-[#52525B]">{d.display}</span>
                       </td>
                       <td class="w-44 py-2.5 pr-3">
                         <div class="flex items-center gap-2">
-                          <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true">
+                          <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-[#F5E6DC]" aria-hidden="true">
                             <div
-                              class="h-full rounded-full bg-teal-700 dark:bg-teal-400"
+                              class="h-full rounded-full bg-[#F36B21]"
                               style={`width: ${d.pctR}%`}
                             />
                           </div>
-                          <span class="w-12 text-right font-mono text-xs text-slate-800 dark:text-slate-200">
+                          <span class="w-12 text-right font-mono text-xs text-[#3F3F46]">
                             {d.pctR}%
                           </span>
                         </div>
                       </td>
-                      <td data-drug-r={d.code} class="py-2.5 pr-2 text-right font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
+                      <td data-drug-r={d.code} class="py-2.5 pr-2 text-right font-mono text-xs font-semibold text-[#111827]">
                         {d.R}
                       </td>
-                      <td data-drug-u={d.code} class="py-2.5 pr-2 text-right font-mono text-xs text-amber-800 dark:text-amber-300">
+                      <td data-drug-u={d.code} class="py-2.5 pr-2 text-right font-mono text-xs font-medium text-amber-700">
                         {d.U}
                       </td>
-                      <td data-drug-s={d.code} class="py-2.5 text-right font-mono text-xs text-slate-600 dark:text-slate-300">
+                      <td data-drug-s={d.code} class="py-2.5 text-right font-mono text-xs text-[#71717A]">
                         {d.S}
                       </td>
                     </tr>
@@ -333,15 +333,15 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
         </section>
 
         <!-- Lineage Distribution -->
-        <section aria-labelledby="lineage-heading" class="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
-          <h2 id="lineage-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+        <section aria-labelledby="lineage-heading" class="rounded-2xl border border-[#F0EAE6] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.03)] lg:col-span-2">
+          <h2 id="lineage-heading" class="font-display text-lg font-bold text-[#111827]">
             Lineage Distribution
           </h2>
-          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
-            Main MTBC lineages assigned from TB-Profiler Coll barcode SNPs. Target-gene smoke runs without full-genome barcode coverage appear as <code class="font-mono">Unassigned</code>.
+          <p class="mt-1.5 text-xs leading-relaxed text-[#52525B]">
+            Main MTBC lineages assigned from TB-Profiler Coll barcode SNPs. Target-gene smoke runs without full-genome barcode coverage appear as <code class="font-mono text-[#111827]">Unassigned</code>.
           </p>
 
-          <ul id="lineage-list" class="mt-5 space-y-3">
+          <ul id="lineage-list" class="mt-5 space-y-3.5">
             {
               lineageEntries.map(([lin, count]) => {
                 const pct = ((count / totals.total_samples) * 100).toFixed(1);
@@ -349,14 +349,14 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
                 return (
                   <li data-lineage-row={lin}>
                     <div class="flex items-baseline justify-between text-sm">
-                      <span class="font-mono text-xs font-medium text-slate-900 dark:text-slate-100">{lin}</span>
-                      <span class="font-mono text-xs text-slate-700 dark:text-slate-300">
-                        <strong data-lineage-count={lin}>{count}</strong> ({pct}%)
+                      <span class="font-mono text-xs font-semibold text-[#111827]">{lin}</span>
+                      <span class="font-mono text-xs text-[#52525B]">
+                        <strong data-lineage-count={lin} class="text-[#111827]">{count}</strong> ({pct}%)
                       </span>
                     </div>
-                    <div class="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true">
+                    <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#F0EAE6]" aria-hidden="true">
                       <div
-                        class="h-full rounded-full bg-slate-700 dark:bg-slate-300"
+                        class="h-full rounded-full bg-[#111827]"
                         style={`width: ${widthPct}%`}
                       />
                     </div>
@@ -367,33 +367,33 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           </ul>
 
           <!-- Cluster Overview (embedded cleanly under Lineage on desktop) -->
-          <div class="mt-8 border-t border-slate-200 pt-5 dark:border-slate-800">
-            <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
+          <div class="mt-8 border-t border-[#F0EAE6] pt-5">
+            <h3 class="font-display text-base font-bold text-[#111827]">
               Transmission Cluster Overview
             </h3>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
-              Clusters below come exclusively from synthetic method-demonstration cohorts (not an outbreak investigation). CRyPTIC full-cohort phylogeny requires local ENA download (<code class="font-mono">TODO: run locally</code>).
+            <p class="mt-1 text-xs leading-relaxed text-[#52525B]">
+              Clusters below come exclusively from synthetic method-demonstration cohorts (not an outbreak investigation). CRyPTIC full-cohort phylogeny requires local ENA download (<code class="font-mono text-[#111827]">TODO: run locally</code>).
             </p>
 
             <div class="mt-3 overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <caption class="sr-only">Detected SNP clusters in filtered cohorts</caption>
                 <thead>
-                  <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <tr class="border-b border-[#F0EAE6] font-semibold text-[#71717A]">
                     <th scope="col" class="py-2 pr-2">Cluster</th>
                     <th scope="col" class="py-2 pr-2">Batch</th>
                     <th scope="col" class="py-2 pr-2 text-right">n</th>
                     <th scope="col" class="py-2 text-right">NN SNP</th>
                   </tr>
                 </thead>
-                <tbody id="cluster-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                <tbody id="cluster-tbody" class="divide-y divide-[#F5EFEA]">
                   {
                     totals.clusters.map((c) => (
                       <tr>
-                        <td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">{c.cluster_id}</td>
-                        <td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">{c.batch_id}</td>
-                        <td class="py-2 pr-2 text-right font-mono text-slate-900 dark:text-slate-100">{c.member_count}</td>
-                        <td class="py-2 text-right font-mono text-slate-700 dark:text-slate-300">
+                        <td class="py-2 pr-2 font-mono font-semibold text-[#111827]">{c.cluster_id}</td>
+                        <td class="py-2 pr-2 font-mono text-[#52525B]">{c.batch_id}</td>
+                        <td class="py-2 pr-2 text-right font-mono font-semibold text-[#111827]">{c.member_count}</td>
+                        <td class="py-2 text-right font-mono text-[#52525B]">
                           {c.min_nn_snp === c.max_nn_snp ? `${c.min_nn_snp}` : `${c.min_nn_snp}–${c.max_nn_snp}`} (≤{c.snp_threshold})
                         </td>
                       </tr>
@@ -407,43 +407,43 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
       </div>
 
       <!-- Flagged Samples: QC WARN/FAIL + Exploratory Heteroresistance -->
-      <section aria-labelledby="flagged-heading" class="mt-10 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 id="flagged-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+      <section aria-labelledby="flagged-heading" class="mt-10 rounded-2xl border border-[#F0EAE6] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.03)]">
+        <h2 id="flagged-heading" class="font-display text-lg font-bold text-[#111827]">
           Flagged Samples (QC Gate &amp; Exploratory Heteroresistance)
         </h2>
-        <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
-          QC-FAIL isolates are blocked from resistance interpretation. Heteroresistance flags are strictly exploratory and never silently modify primary <code class="font-mono">S/R/U</code> calls.
+        <p class="mt-1.5 text-xs leading-relaxed text-[#52525B]">
+          QC-FAIL isolates are blocked from resistance interpretation. Heteroresistance flags are strictly exploratory and never silently modify primary <code class="font-mono text-[#111827]">S/R/U</code> calls.
         </p>
 
         <div class="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <!-- QC WARN / FAIL Table -->
           <div>
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 class="font-display text-sm font-bold text-[#111827]">
               QC Gate Alerts (WARN / FAIL)
             </h3>
-            <div class="mt-2 overflow-x-auto">
+            <div class="mt-2.5 overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <caption class="sr-only">Samples with QC WARN or FAIL status</caption>
                 <thead>
-                  <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <tr class="border-b border-[#F0EAE6] font-semibold text-[#71717A]">
                     <th scope="col" class="py-2 pr-2">Sample</th>
                     <th scope="col" class="py-2 pr-2">Batch</th>
                     <th scope="col" class="py-2 pr-2">Status</th>
                     <th scope="col" class="py-2">Reasons</th>
                   </tr>
                 </thead>
-                <tbody id="qc-flags-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                <tbody id="qc-flags-tbody" class="divide-y divide-[#F5EFEA]">
                   {
                     flaggedQcSamples.map((s) => (
-                      <tr>
-                        <td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">{s.sample_id}</td>
-                        <td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">{s.batch_id}</td>
-                        <td class="py-2 pr-2 whitespace-nowrap">
+                      <tr class="transition-colors hover:bg-[#FFFBF8]">
+                        <td class="py-2.5 pr-2 font-mono font-semibold text-[#111827]">{s.sample_id}</td>
+                        <td class="py-2.5 pr-2 font-mono text-[#52525B]">{s.batch_id}</td>
+                        <td class="py-2.5 pr-2 whitespace-nowrap">
                           <span class={`inline-block rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${qcBadgeClass(s.qc_status)}`}>
                             {qcSymbol(s.qc_status)} {s.qc_status}
                           </span>
                         </td>
-                        <td class="py-2 font-mono text-slate-700 dark:text-slate-300">{s.qc_reasons.join(', ') || '—'}</td>
+                        <td class="py-2.5 font-mono text-[#52525B]">{s.qc_reasons.join(', ') || '—'}</td>
                       </tr>
                     ))
                   }
@@ -454,30 +454,30 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
 
           <!-- Heteroresistance Flags Table -->
           <div>
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 class="font-display text-sm font-bold text-[#111827]">
               Exploratory Heteroresistance Flags
             </h3>
-            <div class="mt-2 overflow-x-auto">
+            <div class="mt-2.5 overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <caption class="sr-only">Sub-threshold or minority heteroresistance variant flags</caption>
                 <thead>
-                  <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <tr class="border-b border-[#F0EAE6] font-semibold text-[#71717A]">
                     <th scope="col" class="py-2 pr-2">Sample</th>
                     <th scope="col" class="py-2 pr-2">Drug</th>
                     <th scope="col" class="py-2 pr-2">Variant</th>
                     <th scope="col" class="py-2 text-right">AF / Depth</th>
                   </tr>
                 </thead>
-                <tbody id="het-flags-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                <tbody id="het-flags-tbody" class="divide-y divide-[#F5EFEA]">
                   {
                     flaggedHetRows.map((h) => (
-                      <tr>
-                        <td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">{h.sample_id}</td>
-                        <td class="py-2 pr-2 font-mono text-slate-800 dark:text-slate-200">{h.drug_code}</td>
-                        <td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">
+                      <tr class="transition-colors hover:bg-[#FFFBF8]">
+                        <td class="py-2.5 pr-2 font-mono font-semibold text-[#111827]">{h.sample_id}</td>
+                        <td class="py-2.5 pr-2 font-mono font-semibold text-[#F36B21]">{h.drug_code}</td>
+                        <td class="py-2.5 pr-2 font-mono text-[#52525B]">
                           {h.gene} {h.hgvs}
                         </td>
-                        <td class="py-2 text-right font-mono text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                        <td class="py-2.5 text-right font-mono text-[#3F3F46] whitespace-nowrap">
                           {(h.allele_frequency * 100).toFixed(1)}% ({h.depth}×)
                         </td>
                       </tr>
@@ -491,12 +491,12 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
       </section>
 
       <!-- Per-Sample Explorer -->
-      <section aria-labelledby="samples-heading" class="mt-10 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <section aria-labelledby="samples-heading" class="mt-10 rounded-2xl border border-[#F0EAE6] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.03)]">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="samples-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          <h2 id="samples-heading" class="font-display text-lg font-bold text-[#111827]">
             Isolate Explorer
           </h2>
-          <span id="samples-count-badge" class="font-mono text-xs text-slate-600 dark:text-slate-300">
+          <span id="samples-count-badge" class="rounded-full bg-[#FFF7F2] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#F36B21]">
             {samples.length} isolates
           </span>
         </div>
@@ -505,48 +505,48 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           <table class="w-full text-left text-xs">
             <caption class="sr-only">Per-isolate manifest records</caption>
             <thead>
-              <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
-                <th scope="col" class="py-2 pr-3">Sample ID</th>
-                <th scope="col" class="py-2 pr-3">Batch / Site</th>
-                <th scope="col" class="py-2 pr-3">Assay</th>
-                <th scope="col" class="py-2 pr-3">QC</th>
-                <th scope="col" class="py-2 pr-3">DR Type &amp; R Drugs</th>
-                <th scope="col" class="py-2 pr-3">Sub-lineage</th>
-                <th scope="col" class="py-2">Cluster</th>
+              <tr class="border-b border-[#F0EAE6] font-semibold text-[#71717A]">
+                <th scope="col" class="py-2.5 pr-3">Sample ID</th>
+                <th scope="col" class="py-2.5 pr-3">Batch / Site</th>
+                <th scope="col" class="py-2.5 pr-3">Assay</th>
+                <th scope="col" class="py-2.5 pr-3">QC</th>
+                <th scope="col" class="py-2.5 pr-3">DR Type &amp; R Drugs</th>
+                <th scope="col" class="py-2.5 pr-3">Sub-lineage</th>
+                <th scope="col" class="py-2.5">Cluster</th>
               </tr>
             </thead>
-            <tbody id="samples-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <tbody id="samples-tbody" class="divide-y divide-[#F5EFEA]">
               {
                 samples.map((s) => (
-                  <tr>
-                    <td class="py-2.5 pr-3 font-mono font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                  <tr class="transition-colors hover:bg-[#FFFBF8]">
+                    <td class="py-2.5 pr-3 font-mono font-semibold text-[#111827] whitespace-nowrap">
                       {s.sample_id}
                     </td>
                     <td class="py-2.5 pr-3">
-                      <div class="font-mono text-slate-800 dark:text-slate-200">{s.batch_id}</div>
-                      <div class="text-[11px] text-slate-600 dark:text-slate-300">{s.site}</div>
+                      <div class="font-mono text-[#3F3F46]">{s.batch_id}</div>
+                      <div class="text-[11px] text-[#71717A]">{s.site}</div>
                     </td>
-                    <td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">{s.assay}</td>
+                    <td class="py-2.5 pr-3 font-mono text-[#52525B]">{s.assay}</td>
                     <td class="py-2.5 pr-3 whitespace-nowrap">
                       <span class={`inline-block rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${qcBadgeClass(s.qc_status)}`}>
                         {qcSymbol(s.qc_status)} {s.qc_status}
                       </span>
                     </td>
                     <td class="py-2.5 pr-3">
-                      <span class="font-semibold text-slate-900 dark:text-slate-100">{s.dr_type}</span>
+                      <span class="font-semibold text-[#111827]">{s.dr_type}</span>
                       {s.resistant_drugs.length > 0 && (
-                        <div class="font-mono text-[11px] text-slate-700 dark:text-slate-300">
+                        <div class="font-mono text-[11px] text-[#52525B]">
                           R: {s.resistant_drugs.join(', ')}
                         </div>
                       )}
                       {s.uncertain_drugs.length > 0 && (
-                        <div class="font-mono text-[11px] text-amber-800 dark:text-amber-300">
+                        <div class="font-mono text-[11px] text-amber-700">
                           U: {s.uncertain_drugs.join(', ')}
                         </div>
                       )}
                     </td>
-                    <td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">{s.sub_lineage}</td>
-                    <td class="py-2.5 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                    <td class="py-2.5 pr-3 font-mono text-[#52525B]">{s.sub_lineage}</td>
+                    <td class="py-2.5 font-mono text-[#52525B] whitespace-nowrap">
                       {s.cluster_id ? `${s.cluster_id} (${s.nearest_neighbour_snp_distance ?? '—'} SNP)` : '—'}
                     </td>
                   </tr>
@@ -558,11 +558,11 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
       </section>
 
       <!-- Batch Provenance -->
-      <section aria-labelledby="provenance-heading" class="mt-10 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 id="provenance-heading" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+      <section aria-labelledby="provenance-heading" class="mt-10 rounded-2xl border border-[#F0EAE6] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.03)]">
+        <h2 id="provenance-heading" class="font-display text-lg font-bold text-[#111827]">
           Committed Manifest Provenance
         </h2>
-        <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+        <p class="mt-1.5 text-xs leading-relaxed text-[#52525B]">
           Every number on this page is generated at build time from the committed JSON files below and verified against an automated manifest-to-HTML consistency test.
         </p>
 
@@ -570,25 +570,25 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           <table class="w-full text-left text-xs">
             <caption class="sr-only">Provenance metadata for each committed batch manifest</caption>
             <thead>
-              <tr class="border-b border-slate-200 font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
-                <th scope="col" class="py-2 pr-3">Batch ID</th>
-                <th scope="col" class="py-2 pr-3">Cohort Type</th>
-                <th scope="col" class="py-2 pr-3">Pipeline &amp; Catalogue</th>
-                <th scope="col" class="py-2 pr-3 text-right">n</th>
-                <th scope="col" class="py-2">Manifest SHA-256 (prefix)</th>
+              <tr class="border-b border-[#F0EAE6] font-semibold text-[#71717A]">
+                <th scope="col" class="py-2.5 pr-3">Batch ID</th>
+                <th scope="col" class="py-2.5 pr-3">Cohort Type</th>
+                <th scope="col" class="py-2.5 pr-3">Pipeline &amp; Catalogue</th>
+                <th scope="col" class="py-2.5 pr-3 text-right">n</th>
+                <th scope="col" class="py-2.5">Manifest SHA-256 (prefix)</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <tbody class="divide-y divide-[#F5EFEA]">
               {
                 batches.map((b) => (
-                  <tr>
-                    <td class="py-2.5 pr-3 font-mono font-semibold text-slate-900 dark:text-slate-100">{b.batch_id}</td>
-                    <td class="py-2.5 pr-3 text-slate-700 dark:text-slate-300">{b.cohort_type}</td>
-                    <td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">
+                  <tr class="transition-colors hover:bg-[#FFFBF8]">
+                    <td class="py-2.5 pr-3 font-mono font-semibold text-[#111827]">{b.batch_id}</td>
+                    <td class="py-2.5 pr-3 text-[#52525B]">{b.cohort_type}</td>
+                    <td class="py-2.5 pr-3 font-mono text-[#52525B]">
                       {b.pipeline_name} v{b.pipeline_version} · {b.catalogue.version} ({b.catalogue.commit})
                     </td>
-                    <td class="py-2.5 pr-3 text-right font-mono text-slate-900 dark:text-slate-100">{b.total_samples}</td>
-                    <td class="py-2.5 font-mono text-slate-700 dark:text-slate-300" title={b.source_sha256}>
+                    <td class="py-2.5 pr-3 text-right font-mono font-semibold text-[#111827]">{b.total_samples}</td>
+                    <td class="py-2.5 font-mono text-[#71717A]" title={b.source_sha256}>
                       {b.source_sha256.slice(0, 12)}…
                     </td>
                   </tr>
@@ -627,10 +627,10 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
       function badgeHtml(st) {
         var sym = st === 'PASS' ? '✓' : st === 'WARN' ? '▲' : '✕';
         var cls = st === 'PASS'
-          ? 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 border border-teal-300 dark:border-teal-800'
+          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
           : st === 'WARN'
-            ? 'bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-800'
-            : 'bg-rose-100 text-rose-950 dark:bg-rose-950 dark:text-rose-200 border border-rose-300 dark:border-rose-800';
+            ? 'bg-amber-50 text-amber-800 border border-amber-200'
+            : 'bg-rose-50 text-rose-800 border border-rose-200';
         return '<span class="inline-block rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ' + cls + '">' + sym + ' ' + esc(st) + '</span>';
       }
 
@@ -728,16 +728,16 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           var c = drugCounts[d.code];
           if (c.evaluated === 0) return '';
           var pctR = ((c.R / c.evaluated) * 100).toFixed(1);
-          return '<tr data-drug-row="' + esc(d.code) + '">' +
-            '<td class="py-2.5 pr-3 whitespace-nowrap"><span class="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">' + esc(d.code) + '</span><span class="ml-1.5 text-xs text-slate-600 dark:text-slate-300">' + esc(d.display) + '</span></td>' +
-            '<td class="w-44 py-2.5 pr-3"><div class="flex items-center gap-2"><div class="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true"><div class="h-full rounded-full bg-teal-700 dark:bg-teal-400" style="width:' + pctR + '%"></div></div><span class="w-12 text-right font-mono text-xs text-slate-800 dark:text-slate-200">' + pctR + '%</span></div></td>' +
-            '<td class="py-2.5 pr-2 text-right font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">' + c.R + '</td>' +
-            '<td class="py-2.5 pr-2 text-right font-mono text-xs text-amber-800 dark:text-amber-300">' + c.U + '</td>' +
-            '<td class="py-2.5 text-right font-mono text-xs text-slate-600 dark:text-slate-300">' + c.S + '</td>' +
+          return '<tr data-drug-row="' + esc(d.code) + '" class="transition-colors hover:bg-[#FFFBF8]">' +
+            '<td class="py-2.5 pr-3 whitespace-nowrap"><span class="font-mono text-xs font-semibold text-[#111827]">' + esc(d.code) + '</span><span class="ml-1.5 text-xs text-[#52525B]">' + esc(d.display) + '</span></td>' +
+            '<td class="w-44 py-2.5 pr-3"><div class="flex items-center gap-2"><div class="h-2.5 flex-1 overflow-hidden rounded-full bg-[#F5E6DC]" aria-hidden="true"><div class="h-full rounded-full bg-[#F36B21]" style="width:' + pctR + '%"></div></div><span class="w-12 text-right font-mono text-xs text-[#3F3F46]">' + pctR + '%</span></div></td>' +
+            '<td class="py-2.5 pr-2 text-right font-mono text-xs font-semibold text-[#111827]">' + c.R + '</td>' +
+            '<td class="py-2.5 pr-2 text-right font-mono text-xs font-medium text-amber-700">' + c.U + '</td>' +
+            '<td class="py-2.5 text-right font-mono text-xs text-[#71717A]">' + c.S + '</td>' +
             '</tr>';
         }).filter(Boolean).join('');
         document.getElementById('drug-tbody').innerHTML = drugHtml ||
-          '<tr><td colspan="5" class="py-4 text-center text-xs text-slate-600 dark:text-slate-300">No QC-evaluated resistance calls match the active filters.</td></tr>';
+          '<tr><td colspan="5" class="py-4 text-center text-xs text-[#71717A]">No QC-evaluated resistance calls match the active filters.</td></tr>';
 
         // Lineage bars
         var linEntries = Object.entries(linCounts).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
@@ -746,51 +746,51 @@ const serializedDashboard = JSON.stringify(dashboardData).replace(/</g, '\\u003c
           ? linEntries.map(function (e) {
               var pct = ((e[1] / total) * 100).toFixed(1);
               var w = ((e[1] / maxLin) * 100).toFixed(1);
-              return '<li><div class="flex items-baseline justify-between text-sm"><span class="font-mono text-xs font-medium text-slate-900 dark:text-slate-100">' + esc(e[0]) + '</span><span class="font-mono text-xs text-slate-700 dark:text-slate-300"><strong>' + e[1] + '</strong> (' + pct + '%)</span></div><div class="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true"><div class="h-full rounded-full bg-slate-700 dark:bg-slate-300" style="width:' + w + '%"></div></div></li>';
+              return '<li><div class="flex items-baseline justify-between text-sm"><span class="font-mono text-xs font-semibold text-[#111827]">' + esc(e[0]) + '</span><span class="font-mono text-xs text-[#52525B]"><strong class="text-[#111827]">' + e[1] + '</strong> (' + pct + '%)</span></div><div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#F0EAE6]" aria-hidden="true"><div class="h-full rounded-full bg-[#111827]" style="width:' + w + '%"></div></div></li>';
             }).join('')
-          : '<li class="text-xs text-slate-600 dark:text-slate-300">No isolates match the active filters.</li>';
+          : '<li class="text-xs text-[#71717A]">No isolates match the active filters.</li>';
 
         // Clusters table
         var clRows = Array.from(clusterMap.values()).map(function (g) {
           var range = g.minDist === null ? '—' : (g.minDist === g.maxDist ? String(g.minDist) : g.minDist + '–' + g.maxDist);
-          return '<tr><td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">' + esc(g.cluster_id) + '</td><td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">' + esc(g.batch_id) + '</td><td class="py-2 pr-2 text-right font-mono text-slate-900 dark:text-slate-100">' + g.count + '</td><td class="py-2 text-right font-mono text-slate-700 dark:text-slate-300">' + esc(range) + ' (≤' + esc(g.snp_threshold) + ')</td></tr>';
+          return '<tr><td class="py-2 pr-2 font-mono font-semibold text-[#111827]">' + esc(g.cluster_id) + '</td><td class="py-2 pr-2 font-mono text-[#52525B]">' + esc(g.batch_id) + '</td><td class="py-2 pr-2 text-right font-mono font-semibold text-[#111827]">' + g.count + '</td><td class="py-2 text-right font-mono text-[#52525B]">' + esc(range) + ' (≤' + esc(g.snp_threshold) + ')</td></tr>';
         }).join('');
         document.getElementById('cluster-tbody').innerHTML = clRows ||
-          '<tr><td colspan="4" class="py-3 text-slate-600 dark:text-slate-300">No clusters in the filtered selection.</td></tr>';
+          '<tr><td colspan="4" class="py-3 text-[#71717A]">No clusters in the filtered selection.</td></tr>';
 
         // QC Flags
         document.getElementById('qc-flags-tbody').innerHTML = qcFlags.length
           ? qcFlags.map(function (s) {
-              return '<tr><td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">' + esc(s.sample_id) + '</td><td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">' + esc(s.batch_id) + '</td><td class="py-2 pr-2 whitespace-nowrap">' + badgeHtml(s.qc_status) + '</td><td class="py-2 font-mono text-slate-700 dark:text-slate-300">' + esc(s.qc_reasons.join(', ') || '—') + '</td></tr>';
+              return '<tr class="transition-colors hover:bg-[#FFFBF8]"><td class="py-2.5 pr-2 font-mono font-semibold text-[#111827]">' + esc(s.sample_id) + '</td><td class="py-2.5 pr-2 font-mono text-[#52525B]">' + esc(s.batch_id) + '</td><td class="py-2.5 pr-2 whitespace-nowrap">' + badgeHtml(s.qc_status) + '</td><td class="py-2.5 font-mono text-[#52525B]">' + esc(s.qc_reasons.join(', ') || '—') + '</td></tr>';
             }).join('')
-          : '<tr><td colspan="4" class="py-3 text-slate-600 dark:text-slate-300">No QC WARN/FAIL isolates in this selection.</td></tr>';
+          : '<tr><td colspan="4" class="py-3 text-[#71717A]">No QC WARN/FAIL isolates in this selection.</td></tr>';
 
         // Heteroresistance Flags
         document.getElementById('het-flags-tbody').innerHTML = hetRows.length
           ? hetRows.map(function (item) {
               var h = item.flag;
-              return '<tr><td class="py-2 pr-2 font-mono font-semibold text-slate-900 dark:text-slate-100">' + esc(item.sample_id) + '</td><td class="py-2 pr-2 font-mono text-slate-800 dark:text-slate-200">' + esc(h.drug_code) + '</td><td class="py-2 pr-2 font-mono text-slate-700 dark:text-slate-300">' + esc(h.gene + ' ' + h.hgvs) + '</td><td class="py-2 text-right font-mono text-slate-800 dark:text-slate-200 whitespace-nowrap">' + (h.allele_frequency * 100).toFixed(1) + '% (' + esc(h.depth) + '×)</td></tr>';
+              return '<tr class="transition-colors hover:bg-[#FFFBF8]"><td class="py-2.5 pr-2 font-mono font-semibold text-[#111827]">' + esc(item.sample_id) + '</td><td class="py-2.5 pr-2 font-mono font-semibold text-[#F36B21]">' + esc(h.drug_code) + '</td><td class="py-2.5 pr-2 font-mono text-[#52525B]">' + esc(h.gene + ' ' + h.hgvs) + '</td><td class="py-2.5 text-right font-mono text-[#3F3F46] whitespace-nowrap">' + (h.allele_frequency * 100).toFixed(1) + '% (' + esc(h.depth) + '×)</td></tr>';
             }).join('')
-          : '<tr><td colspan="4" class="py-3 text-slate-600 dark:text-slate-300">No heteroresistance flags in this selection.</td></tr>';
+          : '<tr><td colspan="4" class="py-3 text-[#71717A]">No heteroresistance flags in this selection.</td></tr>';
 
         // Sample explorer
         document.getElementById('samples-count-badge').textContent = total + ' isolate' + (total === 1 ? '' : 's');
         document.getElementById('samples-tbody').innerHTML = filtered.length
           ? filtered.map(function (s) {
-              var rLine = s.resistant_drugs.length ? '<div class="font-mono text-[11px] text-slate-700 dark:text-slate-300">R: ' + esc(s.resistant_drugs.join(', ')) + '</div>' : '';
-              var uLine = s.uncertain_drugs.length ? '<div class="font-mono text-[11px] text-amber-800 dark:text-amber-300">U: ' + esc(s.uncertain_drugs.join(', ')) + '</div>' : '';
+              var rLine = s.resistant_drugs.length ? '<div class="font-mono text-[11px] text-[#52525B]">R: ' + esc(s.resistant_drugs.join(', ')) + '</div>' : '';
+              var uLine = s.uncertain_drugs.length ? '<div class="font-mono text-[11px] text-amber-700">U: ' + esc(s.uncertain_drugs.join(', ')) + '</div>' : '';
               var cl = s.cluster_id ? esc(s.cluster_id) + ' (' + (s.nearest_neighbour_snp_distance === null ? '—' : esc(s.nearest_neighbour_snp_distance)) + ' SNP)' : '—';
-              return '<tr>' +
-                '<td class="py-2.5 pr-3 font-mono font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">' + esc(s.sample_id) + '</td>' +
-                '<td class="py-2.5 pr-3"><div class="font-mono text-slate-800 dark:text-slate-200">' + esc(s.batch_id) + '</div><div class="text-[11px] text-slate-600 dark:text-slate-300">' + esc(s.site) + '</div></td>' +
-                '<td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">' + esc(s.assay) + '</td>' +
+              return '<tr class="transition-colors hover:bg-[#FFFBF8]">' +
+                '<td class="py-2.5 pr-3 font-mono font-semibold text-[#111827] whitespace-nowrap">' + esc(s.sample_id) + '</td>' +
+                '<td class="py-2.5 pr-3"><div class="font-mono text-[#3F3F46]">' + esc(s.batch_id) + '</div><div class="text-[11px] text-[#71717A]">' + esc(s.site) + '</div></td>' +
+                '<td class="py-2.5 pr-3 font-mono text-[#52525B]">' + esc(s.assay) + '</td>' +
                 '<td class="py-2.5 pr-3 whitespace-nowrap">' + badgeHtml(s.qc_status) + '</td>' +
-                '<td class="py-2.5 pr-3"><span class="font-semibold text-slate-900 dark:text-slate-100">' + esc(s.dr_type) + '</span>' + rLine + uLine + '</td>' +
-                '<td class="py-2.5 pr-3 font-mono text-slate-700 dark:text-slate-300">' + esc(s.sub_lineage) + '</td>' +
-                '<td class="py-2.5 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">' + cl + '</td>' +
+                '<td class="py-2.5 pr-3"><span class="font-semibold text-[#111827]">' + esc(s.dr_type) + '</span>' + rLine + uLine + '</td>' +
+                '<td class="py-2.5 pr-3 font-mono text-[#52525B]">' + esc(s.sub_lineage) + '</td>' +
+                '<td class="py-2.5 font-mono text-[#52525B] whitespace-nowrap">' + cl + '</td>' +
                 '</tr>';
             }).join('')
-          : '<tr><td colspan="7" class="py-4 text-center text-xs text-slate-600 dark:text-slate-300">No isolates match the active filters.</td></tr>';
+          : '<tr><td colspan="7" class="py-4 text-center text-xs text-[#71717A]">No isolates match the active filters.</td></tr>';
       }
 
       [selBatch, selSite, selAssay, selLineage].forEach(function (el) {
