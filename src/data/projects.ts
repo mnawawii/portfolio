@@ -93,7 +93,8 @@ export const projectsSection: ProjectsSectionData = {
       subtitle: 'Stage 03–06 · Nextflow DSL2 · Digest-Pinned BioContainers · Shared v1.0.0 Contracts',
       paragraphs: [
         'I built a containerized Nextflow DSL2 workflow to take M. tuberculosis sequencing reads from a versioned Samplesheet v1 CSV through a formal pre-interpretation QC gate (H37Rv coverage + Kraken2 2.17.2 contamination check), TB-Profiler 7.0.1 (pinned WHO v3 catalogue, commit 618cf0ff), independent WHO v3 VCF re-annotation, exploratory FreeBayes heteroresistance screening, masked core-SNP phylogeny (IQ-TREE 3.1.4), and manifest-only WCAG AA HTML reports. Core preprocessing and QC modules are reused directly from nf-variant-calling v2.0.0 via a SHA-256 lockfile. This is a research project built on public and synthetic data, not a validated clinical diagnostic tool.',
-        'On the 30-isolate public CRyPTIC Consortium baseline (8 sites), one isolate (ERR2184327) failed the genome coverage check (87.29% at ≥10×) due to GC-bias dropout and was blocked from interpretation. Across the remaining 29 isolates and 6 antibiotics, predictions matched broth microdilution pDST in 155/174 tests (89.1% overall; sensitivity: RIF 95.5%, INH 94.1%, EMB 87.5%, LEV 87.5%, MXF 85.7%, AMI 66.7%). All 19 discordant calls came from 6 isolates, pointing to two suspected sample swaps, sub-threshold embB p.Gln497Arg heteroresistance (9.18% AF, depth 98×), and borderline gyrA MICs. Outputs feed the build-time static dashboard (4 batches, 42 isolates) and import cleanly back into the LIMS simulation.'
+        'On the 30-isolate public CRyPTIC Consortium baseline (8 sites), one isolate (ERR2184327) failed the genome coverage check (87.29% at ≥10×) due to GC-bias dropout and was blocked from interpretation. Across the remaining 29 isolates and 6 antibiotics, predictions matched broth microdilution pDST in 155/174 tests (89.1% overall; sensitivity: RIF 95.5%, INH 94.1%, EMB 87.5%, LEV 87.5%, MXF 85.7%, AMI 66.7%). All 19 discordant calls came from 6 isolates, pointing to two suspected sample swaps, sub-threshold embB p.Gln497Arg heteroresistance (9.18% AF, depth 98×), and borderline gyrA MICs. Outputs feed the build-time static dashboard (4 batches, 42 isolates) and import cleanly back into the LIMS simulation.',
+        'To make the workflow accessible to non-technical laboratory users without terminal commands, I am also building TB-Guard (Under Active Development / Beta) — a cross-platform Electron + React desktop workbench (Linux .rpm/.AppImage/.deb, macOS .dmg, Windows .exe + WSL2) with English/Indonesian language switching, automated FASTQ pairing, WGS and tNGS (Deeplex Myc-TB) modes, a full 13-drug WHO v3 resistance matrix, and monochrome A4 print-to-PDF reports.'
       ],
       metrics: [
         { label: 'CRyPTIC baseline', value: '29 / 30', note: '1 QC-FAIL (ERR2184327)' },
@@ -122,7 +123,8 @@ export const projectsSection: ProjectsSectionData = {
         'IQ-TREE 3.1.4',
         'JSON Schema v1',
         'Python 3',
-        'nf-test'
+        'nf-test',
+        'Electron + React (TB-Guard Beta)'
       ],
       caseStudyUrl: 'projects/tb-drug-resistance/',
       dashboardUrl: 'projects/tb-dashboard/',

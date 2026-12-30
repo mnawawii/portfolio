@@ -773,13 +773,97 @@ const techStack = [
         </ul>
       </section>
 
-      <!-- 8. My Role & Links -->
+      <!-- 8. TB-Guard Desktop Workbench (Under Active Development) -->
+      <section id="tb-guard-desktop" class="mt-10 space-y-5 border-t border-slate-200 pt-8 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            8. TB-Guard Desktop Workbench (Zero-CLI Interface)
+          </h2>
+          <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/50 dark:text-amber-300">
+            Under Active Development · Beta
+          </span>
+        </div>
+
+        <p class="max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          Running containerized Nextflow DSL2 pipelines from the command line is a major barrier for non-technical laboratory staff and students. To bridge that gap, I am developing <strong>TB-Guard</strong> (<code class="font-mono text-xs">desktop-app/</code>) — a cross-platform <strong>Electron + React + TypeScript</strong> desktop application (English default, switchable to Bahasa Indonesia) targeting Linux (<code class="font-mono text-xs">.rpm</code>, <code class="font-mono text-xs">.AppImage</code>, <code class="font-mono text-xs">.deb</code>), macOS (<code class="font-mono text-xs">.dmg</code>), and Windows (<code class="font-mono text-xs">.exe</code> with automatic WSL2 bridging).
+        </p>
+
+        <ul class="max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <li><strong>Guided Onboarding &amp; Tools Check:</strong> Automatically checks Docker/Podman, Java, Nextflow, and WSL2, with one-click setup for Nextflow and pinned BioContainers.</li>
+          <li><strong>WGS &amp; tNGS (Deeplex / Amplicon) Modes:</strong> Auto-pairs local <code class="font-mono text-xs">_R1/_R2</code> FASTQ folders (including paths with spaces via clean staging symlinks) and selects appropriate WGS or targeted <code class="font-mono text-xs">tngs_amplicon</code> QC thresholds.</li>
+          <li><strong>Full 13-Drug WHO v3 Matrix &amp; Monochrome A4 Reports:</strong> Displays all 13 canonical antitubercular drugs (<code class="font-mono text-xs">RIF, INH, EMB, PZA, LEV, MXF, BDQ, LZD, CFZ, DLM, AMI, STM, ETH</code>), Wilson 95% CI &amp; Core-SNP visualizations, and clean <em>booktabs</em> A4 print-to-PDF reports directly from Results Manifest v1 JSON.</li>
+        </ul>
+
+        <div class="grid grid-cols-1 gap-5 pt-2 md:grid-cols-2">
+          <figure class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <img
+              src={withBase('images/tb-guard/01-welcome.png')}
+              alt="TB-Guard desktop application welcome screen showing automated Docker, Nextflow, and BioContainers readiness checks"
+              loading="lazy"
+              class="w-full border-b border-slate-200 object-cover dark:border-slate-800"
+            />
+            <figcaption class="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400">
+              Welcome screen with automated local environment and BioContainers readiness checks.
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <img
+              src={withBase('images/tb-guard/02-new-analysis.png')}
+              alt="TB-Guard split-pane New Analysis screen with local FASTQ auto-pairing and run configuration"
+              loading="lazy"
+              class="w-full border-b border-slate-200 object-cover dark:border-slate-800"
+            />
+            <figcaption class="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400">
+              Split-pane New Analysis setup: local FASTQ folder auto-pairing and WGS / tNGS assay selection.
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <img
+              src={withBase('images/tb-guard/03-results-matrix.png')}
+              alt="TB-Guard cohort results drug resistance matrix and sample inspector panel"
+              loading="lazy"
+              class="w-full border-b border-slate-200 object-cover dark:border-slate-800"
+            />
+            <figcaption class="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400">
+              Cohort Results workbench with drug resistance matrix, QC status, and per-sample heteroresistance inspector.
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <img
+              src={withBase('images/tb-guard/04-validation-phylogeny.png')}
+              alt="TB-Guard validation screen displaying SVG Wilson 95% CI forest plot and Core-SNP phylogenetic tree"
+              loading="lazy"
+              class="w-full border-b border-slate-200 object-cover dark:border-slate-800"
+            />
+            <figcaption class="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400">
+              Interactive SVG Wilson 95% CI pDST validation plot, discordance hypotheses, and Core-SNP cladogram.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="mx-auto max-w-xl overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <img
+            src={withBase('images/tb-guard/05-report-a4-sample.png')}
+            alt="TB-Guard monochrome A4 booktabs print-to-PDF sample report"
+            loading="lazy"
+            class="w-full border-b border-slate-200 object-cover dark:border-slate-800"
+          />
+          <figcaption class="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400">
+            Classic monochrome <em>booktabs</em> A4 print-to-PDF sample report generated directly from Results Manifest v1 JSON.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 9. My Role & Links -->
       <section class="mt-10 border-t border-slate-200 pt-8 dark:border-slate-800">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          8. My Role &amp; Links
+          9. My Role &amp; Links
         </h2>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-          I built this workflow end-to-end: CRyPTIC/ENA cohort selection with MD5 checks, shared Nextflow DSL2 + digest-pinned BioContainers modules, formal QC gating and v1 JSON Schema contracts, unit-tested Python validation and reporting scripts, client-side LIMS contract integration, and the static Astro dashboard.
+          I built this workflow end-to-end: CRyPTIC/ENA cohort selection with MD5 checks, shared Nextflow DSL2 + digest-pinned BioContainers modules, formal QC gating and v1 JSON Schema contracts, unit-tested Python validation and reporting scripts, client-side LIMS contract integration, the static Astro dashboard, and the cross-platform TB-Guard desktop workbench (Beta).
         </p>
         <div class="mt-4 flex flex-wrap items-center gap-5 text-sm">
           <a
@@ -789,6 +873,14 @@ const techStack = [
             class="font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
           >
             github.com/mnawawii/tb-drug-resistance-pipeline
+          </a>
+          <a
+            href="https://github.com/mnawawii/tb-drug-resistance-pipeline/tree/main/desktop-app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-teal-700 underline decoration-teal-700/40 underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+          >
+            TB-Guard Desktop App (Beta)
           </a>
           <a
             href={dashboardHref}

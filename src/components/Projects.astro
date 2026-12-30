@@ -18,14 +18,14 @@ interface SelectedWorkCard {
 const selectedWork: SelectedWorkCard[] = [
   {
     id: 'tb-drug-resistance-pipeline',
-    title: 'TB Resistance Pipeline',
+    title: 'TB Resistance Pipeline & TB-Guard UI',
     description:
-      'Containerized Nextflow DSL2 WGS workflow with formal QC gate, WHO v3 drug-resistance prediction, and batch reporting.',
-    image: withBase('images/project-tb-pipeline.jpg'),
-    imageAlt: 'Illustrated desktop monitor showing TB genomic resistance dashboard and QC indicator',
+      'Containerized Nextflow DSL2 WGS/tNGS workflow with formal QC gate, 13-drug WHO v3 prediction, and a cross-platform desktop app (Beta).',
+    image: withBase('images/tb-guard/03-results-matrix.png'),
+    imageAlt: 'TB-Guard desktop workbench showing Mycobacterium tuberculosis resistance matrix and sample inspector',
     href: withBase('projects/tb-drug-resistance/'),
     external: false,
-    tags: ['Nextflow', 'Docker', 'TB-Profiler'],
+    tags: ['Nextflow', 'Docker', 'TB-Profiler', 'Electron UI (Beta)'],
     secondaryHref: withBase('projects/tb-dashboard/'),
     secondaryLabel: 'Dashboard'
   },
@@ -56,6 +56,14 @@ const selectedWork: SelectedWorkCard[] = [
 ];
 
 const additionalProjects = [
+  {
+    title: 'TB-Guard Desktop Workbench (Beta · Under Development)',
+    description:
+      'Cross-platform zero-CLI Electron + React desktop interface for running tb-drug-resistance-pipeline across WGS & Deeplex tNGS cohorts (EN/ID, 13 WHO v3 drugs, A4 PDF reports).',
+    tools: ['Electron', 'React', 'TypeScript', 'Nextflow'],
+    href: withBase('projects/tb-drug-resistance/#tb-guard-desktop'),
+    external: false
+  },
   {
     title: 'TB Genomics Static Dashboard (42 Isolates)',
     description:
