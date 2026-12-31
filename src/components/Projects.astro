@@ -31,14 +31,16 @@ const selectedWork: SelectedWorkCard[] = [
   },
   {
     id: 'nf-variant-calling',
-    title: 'nf-variant-calling',
+    title: 'nf-variant-calling v2.1 & VariantFlow UI',
     description:
-      'Modular, digest-pinned Nextflow DSL2 paired-end variant calling library with BWA-MEM, BCFtools, MultiQC, and nf-test CI.',
-    image: withBase('images/project-nf-variant.jpg'),
-    imageAlt: 'Illustrated browser window showing paired-end variant calling pipeline diagram and QC metrics',
+      'Modular Nextflow DSL2 variant calling (BWA-MEM markdup, BCFtools norm/merge, Podman) paired with the VariantFlow desktop app (Beta).',
+    image: withBase('images/variantflow/01-welcome.png'),
+    imageAlt: 'VariantFlow desktop workbench welcome screen in emerald-slate palette showing automated BioContainers readiness checks',
     href: 'https://github.com/mnawawii/nf-variant-calling',
     external: true,
-    tags: ['Nextflow', 'BWA-MEM', 'BCFtools']
+    tags: ['Nextflow', 'BWA-MEM', 'BCFtools', 'VariantFlow UI'],
+    secondaryHref: 'https://github.com/mnawawii/nf-variant-calling/tree/main/desktop-app',
+    secondaryLabel: 'Desktop App'
   },
   {
     id: 'lims-sample-simulation',
@@ -59,10 +61,18 @@ const additionalProjects = [
   {
     title: 'TB-Guard Desktop Workbench (Beta · Under Development)',
     description:
-      'Cross-platform zero-CLI Electron + React desktop interface for running tb-drug-resistance-pipeline across WGS & Deeplex tNGS cohorts (EN/ID, 13 WHO v3 drugs, A4 PDF reports).',
+      'Cross-platform zero-CLI Electron + React desktop interface for running tb-drug-resistance-pipeline across WGS & tNGS cohorts (EN/ID, 13 WHO v3 drugs, optional Kraken2, A4 PDF & CSV reports).',
     tools: ['Electron', 'React', 'TypeScript', 'Nextflow'],
     href: withBase('projects/tb-drug-resistance/#tb-guard-desktop'),
     external: false
+  },
+  {
+    title: 'VariantFlow Desktop Workbench (Beta · nf-variant-calling v2.1)',
+    description:
+      'Zero-CLI Electron + React desktop app for paired-end variant calling (BWA-MEM markdup, BCFtools norm/merge, ploidy 1/2, BED/GFF3, persistent runs with Hold-to-Confirm delete, CSV/VCF/MultiQC/A4 PDF).',
+    tools: ['Electron', 'React', 'TypeScript', 'BCFtools 1.25'],
+    href: 'https://github.com/mnawawii/nf-variant-calling/tree/main/desktop-app',
+    external: true
   },
   {
     title: 'TB Genomics Static Dashboard (42 Isolates)',

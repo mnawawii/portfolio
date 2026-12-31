@@ -133,14 +133,14 @@ export const projectsSection: ProjectsSectionData = {
     },
     {
       id: 'nf-variant-calling',
-      title: 'Paired-End Variant Calling Pipeline & Shared DSL2 Module Library (nf-variant-calling)',
-      subtitle: 'Stage 02 · Nextflow DSL2 · Pinned v2.0.0 Module Library · nf-test CI',
+      title: 'Paired-End Variant Calling Pipeline, Shared DSL2 Library & VariantFlow Desktop App',
+      subtitle: 'Stage 02 · Nextflow DSL2 v2.1.0 · BWA-MEM Markdup · BCFtools Norm/Merge · VariantFlow UI (Beta)',
       paragraphs: [
-        'I refactored my short-read paired-end variant calling pipeline into a modular, digest-pinned Nextflow DSL2 library (v2.0.0) so both general variant calling and the TB AMR workflow share one verified implementation of Samplesheet v1 validation, FastQC 0.13.0, fastp 1.4.0, BWA-MEM/Samtools, BCFtools 1.25, and MultiQC 1.35 without duplicated process definitions.',
-        'Every module is verified with nf-test (7/7 passing) alongside a self-contained synthetic PE150 CI test (seed 42, 50 kb reference, 5 planted homozygous SNPs). All 6,666 synthetic reads align cleanly and all 5 planted SNPs are recovered automatically in GitHub Actions without storing large FASTQ files.'
+        'I built and upgraded this short-read paired-end variant calling pipeline into a modular, digest-pinned Nextflow DSL2 library (v2.1.0) featuring PCR duplicate marking (samtools fixmate + markdup), normalized VCF calling (bcftools norm + sort), configurable ploidy (1 for haploid/bacteria, 2 for diploid), optional target regions (--regions_bed) and functional annotation (--gff via bcftools csq), cohort VCF merging with unified TSV summaries, Podman/Docker/Singularity profiles, and execution reports.',
+        'Every module is verified with nf-test alongside a deterministic synthetic PE150 CI test (seed 42, 50 kb reference, 5 planted homozygous SNPs — 5/5 recovered cleanly). To make the pipeline accessible without CLI commands, I also built VariantFlow (desktop-app/, Beta) — a cross-platform Electron + React desktop workbench with an emerald-slate theme, EN/ID toggle, bundled 50 kb sample dataset, persistent run history with Hold-to-Confirm delete & instant work/ cache cleanup, interactive Variant Explorer, Excel CSV export, MultiQC launcher, and monochrome A4 PDF reports.'
       ],
       pipelinePreview: {
-        displayPath: 'mnawawii/nf-variant-calling v2.0.0 · nextflow run main.nf -profile test,docker',
+        displayPath: 'mnawawii/nf-variant-calling v2.1.0 · nextflow run main.nf -profile test,docker',
         multiqcPath: 'previews/nf-variant-calling/multiqc_report.html',
         iframeTitle: 'MultiQC report for nf-variant-calling synthetic test run',
         caption:
@@ -149,7 +149,7 @@ export const projectsSection: ProjectsSectionData = {
         validationNote:
           'Functional test on synthetic data: 50 kb chr1 reference with 5 planted homozygous SNPs (all 5 recovered).',
         validationSummary:
-          '20.0× synthetic PE150 reads (3,333 pairs, seed 42) · 6,666/6,666 reads mapped · 7/7 nf-test checks passing.',
+          '20.0× synthetic PE150 reads (3,333 pairs, seed 42) · 6,666/6,666 reads mapped · 5/5 planted SNPs recovered.',
         variants: [
           {
             chrom: 'chr1',
@@ -205,14 +205,15 @@ export const projectsSection: ProjectsSectionData = {
       },
       tools: [
         'Nextflow DSL2',
-        'Docker / Singularity',
+        'Docker / Podman / Singularity',
         'BWA-MEM 0.7.19',
-        'Samtools 1.22.1',
-        'BCFtools 1.25',
+        'Samtools 1.22.1 (markdup)',
+        'BCFtools 1.25 (norm/csq/merge)',
         'FastQC 0.13.0',
         'fastp 1.4.0',
         'MultiQC 1.35',
-        'nf-test'
+        'nf-test',
+        'Electron + React (VariantFlow Beta)'
       ],
       repoUrl: 'https://github.com/mnawawii/nf-variant-calling'
     }
