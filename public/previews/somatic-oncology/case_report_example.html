@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Somatic Case Report — PAIR_HCC1395_EXAMPLE (RUO)</title>
+  <style>
+:root {
+  --ink: #0f172a;
+  --muted: #334155;
+  --border: #cbd5e1;
+  --bg: #ffffff;
+  --panel: #f8fafc;
+  --accent: #0f766e;
+  --pass-bg: #ecfdf5; --pass-ink: #065f46; --pass-bd: #059669;
+  --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-bd: #d97706;
+  --fail-bg: #fef2f2; --fail-ink: #991b1b; --fail-bd: #dc2626;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0 auto;
+  max-width: 980px;
+  padding: 24px 20px 48px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.ruo-banner {
+  background: #fef2f2;
+  color: #7f1d1d;
+  border: 2px solid #991b1b;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+header.report-header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+h1 { font-size: 22px; margin: 0 0 8px; }
+h2 { font-size: 16px; margin: 24px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 4px; color: var(--ink); }
+h3 { font-size: 14px; margin: 14px 0 6px; color: var(--muted); }
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+}
+.meta-item strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  border: 1.5px solid;
+}
+.status-pass { background: var(--pass-bg); color: var(--pass-ink); border-color: var(--pass-bd); }
+.status-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd); }
+.status-fail { background: var(--fail-bg); color: var(--fail-ink); border-color: var(--fail-bd); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+  font-size: 13px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--panel); font-weight: 600; }
+details {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--panel);
+  margin: 12px 0;
+}
+summary { cursor: pointer; font-weight: 600; }
+.signoff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+.signoff-box {
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  background: var(--panel);
+}
+.note { color: var(--muted); font-size: 12.5px; }
+@media print {
+  body { max-width: 100%; padding: 0; font-size: 11px; }
+  details { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <main>
+    <div class="ruo-banner" role="alert">
+      RESEARCH USE ONLY (RUO) — Generated from public/synthetic data by an AMP/ASCO/CAP-inspired research pipeline. Not clinically validated. Presents public evidence associations only; does not provide diagnostic conclusions or patient care directives.
+    </div>
+
+    <header class="report-header">
+      <h1>Somatic Oncology Case Report: PAIR_HCC1395_EXAMPLE</h1>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>Pseudonymous Patient ID</strong>HCC1395</div>
+        <div class="meta-item"><strong>Tumor / Normal Samples</strong>HCC1395_T_REP1 / HCC1395BL_N_REP1</div>
+        <div class="meta-item"><strong>Tumor Type (OncoTree)</strong>TNBC</div>
+        <div class="meta-item"><strong>Assay &amp; Mode</strong>WES (tumor_normal)</div>
+        <div class="meta-item"><strong>Batch / Run ID</strong>BATCH_EXAMPLE_01 / RUN_EXAMPLE_01</div>
+        <div class="meta-item"><strong>Manifest Timestamp (UTC)</strong>2027-01-01T14:00:00Z</div>
+      </div>
+    </header>
+
+    <section aria-labelledby="qc-heading">
+      <h2 id="qc-heading">1. Quality Control Summary</h2>
+      <p><strong>QC Gate Decision:</strong> <span class="badge status-pass">&#10003; PASS</span> &nbsp; <strong>Reasons:</strong> None (all configured QC thresholds satisfied)</p>
+      <table>
+        <thead><tr>
+          <th scope="col">Tumor Depth</th><th scope="col">Normal Depth</th><th scope="col">% On-Target</th>
+          <th scope="col">Duplication</th><th scope="col">Uniformity (&ge;20&times;)</th>
+          <th scope="col">Contamination</th><th scope="col">T/N Concordance</th><th scope="col">Orient. Bias</th>
+        </tr></thead>
+        <tbody><tr>
+          <td>120.5&times;</td>
+          <td>65.2&times;</td>
+          <td>82.4%</td>
+          <td>0.14</td>
+          <td>94.1%</td>
+          <td>0.004</td>
+          <td>0.992</td>
+          <td>0.01</td>
+        </tr></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="variants-heading">
+      <h2 id="variants-heading">2. Somatic Variants (AMP/ASCO/CAP-Inspired Grouping)</h2>
+      <p class="note">Summary counts: <strong>Tier I:</strong> 0 | <strong>Tier II:</strong> 1 | <strong>Tier III (VUS):</strong> 0 | <strong>Tier IV (Benign/Likely Benign):</strong> 0 (count only).</p>
+
+      <h3>Tier I — Strong Clinical Significance Evidence Associations (0)</h3>
+      <p class="note">No variants in this tier.</p>
+
+      <h3>Tier II — Potential Clinical Significance Evidence Associations (1)</h3>
+      <table><thead><tr><th scope="col">Gene / Locus</th><th scope="col">HGVS / Transcript</th><th scope="col">Consequence</th><th scope="col">VAF / Depth</th><th scope="col">Filters / Callers</th><th scope="col">Evidence Associations &amp; Rule Trail</th><th scope="col">Review Status</th></tr></thead><tbody><tr><td><strong>TP53</strong><br><span class='note'>chr17:7675088 C&gt;T</span></td><td>ENST00000269305.9 [MANE Select]<br>c.524G&gt;A<br>p.Arg175His</td><td>missense_variant</td><td>0.950<br><span class='note'>114/120×</span></td><td>PASS<br><span class='note'>callers: 2</span></td><td><strong>CIViC</strong> (Level C, prognostic, BRCA, association: poor_outcome) — CIViC:EID1156 (PMID:11156393; TP53 missense hotspot prognostic association)<br><span class='note'>Rules: RULE_T2_LEVEL_C_OR_D_EVIDENCE, RULE_T2_RECURRENT_HOTSPOT</span></td><td>approved<br><span class='note'>by curator_mn</span></td></tr></tbody></table>
+
+      <details>
+        <summary>Tier III — Variants of Unknown Clinical Significance (0 variants; expand to view)</summary>
+        <p class="note">No variants in this tier.</p>
+      </details>
+
+      <p class="note"><strong>Tier IV (Benign / Likely Benign):</strong> 0 variant(s) filtered from detailed display.</p>
+    </section>
+
+    <section aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading">3. Assay Scope &amp; Benchmarked Limitations</h2>
+      <ul>
+        <li>Held-out SEQC2 chr17 WES benchmark (4 centers, N=228): Recall 0.8465 (95% CI [0.7983, 0.8913]), Precision 0.9104.</li><li>In-silico SNV sensitivity at effective VAF 0.05-0.10 (~107× depth): 0.7843 (95% CI [0.6471, 0.8824]).</li><li>In-silico SNV sensitivity at effective VAF 0.10-0.20 (~107× depth): 0.9189 (95% CI [0.8108, 1.0]).</li><li>In-silico SNV sensitivity at effective VAF &gt;=0.20 (~107× depth): 0.9531 (95% CI [0.8906, 1.0]).</li><li>Cell-line reference (HCC1395/HCC1395BL) has high TMB and ~100% baseline purity; not representative of clinical FFPE tumors.</li><li>In-silico BAM dilution is not a physical DNA mixture and does not model library-prep or capture bias.</li><li>Effective VAF bins below 5% fall beneath the SEQC2 truth set complete-ascertainment boundary and are not formal LoD conclusions.</li><li>Laptop subset evaluates chr17 HC ∩ WES (55 SNVs + 2 indels per center); full-exome evaluation is marked TODO: run on larger machine.</li><li>Regions outside the assay target BED and SEQC2 high-confidence regions are not evaluated.</li><li>Evidence associations listed above are informational research annotations only; no therapeutic or diagnostic action is implied.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="methods-heading">
+      <h2 id="methods-heading">4. Methods, Reference &amp; Knowledge-Base Versions</h2>
+      <p class="note"><strong>Pipeline:</strong> nf-somatic-calling v0.1.0 | <strong>Reference:</strong> GRCh38.d1.vd1 (GRCh38, MD5 <code>3ffbcfe2d05d43206f57f81ebb251dc9</code>) | <strong>Target BED:</strong> S07604624_Covered_human_all_v6_plus_UTR.liftover.to.hg38.bed6.gz</p>
+      <table>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Pinned Version</th></tr></thead>
+        <tbody><tr><td>bcftools</td><td>1.25</td></tr>
+<tr><td>bwa</td><td>0.7.19</td></tr>
+<tr><td>ensembl-vep</td><td>116.3</td></tr>
+<tr><td>gatk4</td><td>4.6.2.0</td></tr>
+<tr><td>nextflow</td><td>26.10.9</td></tr>
+<tr><td>samtools</td><td>1.25</td></tr></tbody>
+      </table>
+      <table>
+        <thead><tr><th scope="col">Annotation / KB Source</th><th scope="col">Version</th><th scope="col">Retrieved Date</th><th scope="col">License</th></tr></thead>
+        <tbody><tr><td>amp_inspired_ruleset</td><td>1.0.0</td><td>2027-01-02</td><td>MIT (AMP/ASCO/CAP-inspired RUO)</td></tr>
+<tr><td>cancerhotspots</td><td>v2</td><td>2027-01-02</td><td>Academic/Research Use (Chang et al. 2016/2018)</td></tr>
+<tr><td>civic</td><td>2026-12-01</td><td>2027-01-02</td><td>CC0 (Public Domain)</td></tr>
+<tr><td>clinvar</td><td>2026-12</td><td>2027-01-02</td><td>Public Domain (NCBI)</td></tr>
+<tr><td>oncotree</td><td>oncotree_2021_11_02</td><td>2027-01-02</td><td>Open-Source Ontology (MSK, attribution required)</td></tr></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="signoff-heading">
+      <h2 id="signoff-heading">5. Curator Review &amp; Sign-Off (Placeholder — RUO)</h2>
+      <div class="signoff">
+        <div class="signoff-box">
+          <strong>Curator / Bioinformatician</strong><br>
+          Name: ________________________<br>
+          Date (UTC): ___________________
+        </div>
+        <div class="signoff-box">
+          <strong>Laboratory Director (Placeholder)</strong><br>
+          Name: ________________________<br>
+          Date (UTC): ___________________
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

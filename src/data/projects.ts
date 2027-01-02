@@ -1,3 +1,9 @@
+import somaticMetrics from './somaticMetrics.generated.json';
+
+const somaticPooled = somaticMetrics.phase3_held_out_pooled;
+const somaticLod10 = somaticMetrics.phase4_lod_by_effective_vaf.find((r) => r.effective_vaf_bin === '0.10-0.20');
+const somaticBestCfg = somaticMetrics.phase4_config_comparison.find((r) => r.configuration === 'Consensus_Intersection_PASS');
+
 export interface VcfVariantRow {
   chrom: string;
   pos: number;
@@ -87,6 +93,63 @@ export const projectsSection: ProjectsSectionData = {
     repoLink: 'GitHub repository'
   },
   featured: [
+    {
+      id: 'somatic-oncology-series',
+      title: 'Somatic Oncology Genomics Series: Calling, SEQC2 Benchmarking, Tiering, Reporting & Run QC',
+      subtitle: '6 Connected Repos · Nextflow DSL2 · SEQC2 v1.2.1 · AMP/ASCO/CAP-Inspired · Research Use Only',
+      paragraphs: [
+        'I designed and built a connected six-repository somatic oncology portfolio (onco-contracts, nf-somatic-calling, somatic-benchmark, variant-tiering, somatic-report, and ngs-run-qc-monitor) that traces tumor/normal sequencing from a validated Samplesheet v1 CSV through QC-gated somatic calling (GATK4 Mutect2 + Strelka2 consensus, germline sample-swap fingerprinting, Ensembl VEP), accuracy validation against the public SEQC2 HCC1395/HCC1395BL truth set (v1.2.1), versioned YAML AMP/ASCO/CAP-inspired variant tiering with curator review logs, manifest-only print-ready HTML reports, and Levey-Jennings Westgard run QC monitoring with LIMS-Target file exchange.',
+        `All displayed numbers are read directly from committed result manifests (somaticMetrics.generated.json). On the held-out four-center SEQC2 chr17 WES subset (EA, IL, NC, LL; N=${somaticPooled.tp + somaticPooled.fn} truth evaluations via rtg vcfeval 3.13 with the Fang et al. >5% VAF FP rule), Mutect2 achieved ${(somaticPooled.recall * 100).toFixed(1)}% recall (95% CI ${(somaticPooled.recall_ci95[0] * 100).toFixed(1)}–${(somaticPooled.recall_ci95[1] * 100).toFixed(1)}%) and ${(somaticPooled.precision * 100).toFixed(1)}% precision (F1 ${(somaticPooled.f1 * 100).toFixed(1)}%). Seeded in-silico dilutions on IL_1 (107.3× depth) reached ${((somaticLod10?.sensitivity ?? 0) * 100).toFixed(1)}% SNV sensitivity at 10–20% effective VAF, and Mutect2 ∩ Strelka2 intersection consensus lifted precision to ${((somaticBestCfg?.precision ?? 0) * 100).toFixed(1)}% (F1 ${((somaticBestCfg?.f1 ?? 0) * 100).toFixed(1)}%).`,
+        'Research Use Only (RUO): Built strictly on public cell-line data (HCC1395/HCC1395BL) and synthetic negative controls; in-silico BAM dilution is not a physical mixture, and full-exome runs are marked for larger compute (>=16 GiB RAM).'
+      ],
+      metrics: [
+        {
+          label: 'Held-out recall',
+          value: `${(somaticPooled.recall * 100).toFixed(1)}%`,
+          note: `4 centers (N=${somaticPooled.tp + somaticPooled.fn}, chr17 WES)`
+        },
+        {
+          label: 'Held-out precision',
+          value: `${(somaticPooled.precision * 100).toFixed(1)}%`,
+          note: `F1 ${(somaticPooled.f1 * 100).toFixed(1)}% (VAF>5% FP rule)`
+        },
+        {
+          label: 'LoD (10–20% VAF)',
+          value: `${((somaticLod10?.sensitivity ?? 0) * 100).toFixed(1)}%`,
+          note: 'In-silico SNV @ 107.3× depth'
+        },
+        {
+          label: 'Consensus F1',
+          value: `${((somaticBestCfg?.f1 ?? 0) * 100).toFixed(1)}%`,
+          note: 'Mutect2 ∩ Strelka2 (1 FP)'
+        }
+      ],
+      figures: [
+        {
+          src: 'previews/somatic-oncology/pr_curve.svg',
+          alt: 'Precision-recall curve across Mutect2 TLOD thresholds on held-out SEQC2 chr17 WES',
+          caption: 'Held-out SEQC2 chr17 WES Precision–Recall curve (4 centers, rtg vcfeval 3.13).'
+        },
+        {
+          src: 'previews/somatic-oncology/lod_purity_curve.svg',
+          alt: 'In-silico tumor purity dilution curve from 5 percent to 100 percent tumor purity',
+          caption: 'Seeded in-silico purity dilution curve on IL_1 (107.3× depth; not a physical mixture).'
+        }
+      ],
+      tools: [
+        'Nextflow DSL2',
+        'GATK4 Mutect2',
+        'Strelka2 + Manta',
+        'Ensembl VEP 116',
+        'RTG Tools vcfeval',
+        'AMP/ASCO/CAP-Inspired YAML',
+        'Levey-Jennings / Westgard'
+      ],
+      caseStudyUrl: 'projects/somatic-oncology/',
+      dashboardUrl: 'previews/somatic-oncology/qc_monitor_dashboard.html',
+      reportUrl: 'previews/somatic-oncology/case_report_example.html',
+      repoUrl: 'https://github.com/mnawawii'
+    },
     {
       id: 'tb-drug-resistance-pipeline',
       title: 'Mycobacterium tuberculosis WGS Drug-Resistance Prediction, QC Gate & Reporting Pipeline',
