@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NGS Run QC Monitor — Levey-Jennings Dashboard (RUO)</title>
+  <style>
+    :root {
+      --ink: #0f172a; --muted: #475569; --border: #cbd5e1; --bg: #f8fafc; --card: #ffffff;
+      --accent: #0f766e; --pass-bg: #ecfdf5; --pass-ink: #065f46; --pass-bd: #059669;
+      --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-bd: #d97706;
+      --fail-bg: #fef2f2; --fail-ink: #991b1b; --fail-bd: #dc2626;
+      --syn-bg: #eff6ff; --syn-ink: #1e40af; --syn-bd: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); margin: 0; padding: 20px; line-height: 1.5; font-size: 14px; }
+    main { max-width: 1120px; margin: 0 auto; }
+    .ruo { background: #fef2f2; color: #7f1d1d; border: 2px solid #991b1b; border-radius: 6px; padding: 10px 14px; font-weight: 600; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    h2 { font-size: 16px; margin: 0 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11.5px; font-weight: 700; border: 1.5px solid; }
+    .b-pass { background: var(--pass-bg); color: var(--pass-ink); border-color: var(--pass-bd); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd); }
+    .b-fail { background: var(--fail-bg); color: var(--fail-ink); border-color: var(--fail-bd); }
+    .b-syn { background: var(--syn-bg); color: var(--syn-ink); border-color: var(--syn-bd); }
+    .b-real { background: #f1f5f9; color: #0f172a; border-color: #64748b; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    th { background: #f1f5f9; }
+    .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    select, input, button { padding: 6px 10px; border: 1px solid var(--border); border-radius: 5px; font-size: 13px; }
+    button { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; font-weight: 600; }
+    .note { color: var(--muted); font-size: 12.5px; }
+    svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="ruo" role="alert">
+      RESEARCH USE ONLY (RUO) — Run-to-run NGS QC monitoring dashboard using real SEQC2 multi-center runs (baseline window N=5) plus clearly labeled [SYNTHETIC] deviation runs and synthetic covariates. Not clinically validated.
+    </div>
+
+    <div class="card">
+      <h1>NGS Run QC Monitor — Levey-Jennings &amp; Westgard Multirule Dashboard</h1>
+      <p class="note">Ruleset v1.0.0 (configured via <code>conf/westgard_rules.yaml</code>) | Active rules: <strong>1_3s, 2_2s, 4_1s, 8_x, R_4s</strong> | Baseline window: first <strong>5</strong> real SEQC2 runs.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Levey-Jennings Control Chart</h2>
+      <div class="controls">
+        <label for="metricSelect"><strong>Metric:</strong></label>
+        <select id="metricSelect"></select>
+        <span id="metricStats" class="note"></span>
+      </div>
+      <div id="chartContainer"></div>
+      <p class="note">Circles = Real SEQC2 runs | Diamonds = <strong>[SYNTHETIC]</strong> stress-test runs | Shaded left region = Baseline window (first N=5 runs).</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Active Westgard-Type Rule Alerts (<span id="alertCount">0</span>)</h2>
+      <table>
+        <thead><tr><th scope="col">Run ID</th><th scope="col">Metric</th><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Z-Score</th><th scope="col">Detail</th></tr></thead>
+        <tbody id="alertBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Run Inventory &amp; Synthetic Covariates</h2>
+      <table>
+        <thead><tr>
+          <th scope="col">Run ID</th><th scope="col">Date</th><th scope="col">Origin</th>
+          <th scope="col">Status</th><th scope="col">Rules</th>
+          <th scope="col">Recovery</th><th scope="col">Depth</th><th scope="col">Dup Rate</th>
+          <th scope="col">Covariates (Synthetic Only)</th>
+        </tr></thead>
+        <tbody id="runBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Human "Hold Run" Decision Log (No Automated Holds)</h2>
+      <form id="holdForm" class="controls">
+        <select id="holdRunId" aria-label="Select Run ID"></select>
+        <input id="holdReviewer" type="text" placeholder="Reviewer ID (e.g. director_mn)" required>
+        <input id="holdReason" type="text" placeholder="Reason for hold decision" required style="min-width:260px">
+        <button type="submit">Record Hold Decision</button>
+      </form>
+      <table>
+        <thead><tr><th scope="col">Timestamp (UTC)</th><th scope="col">Run ID</th><th scope="col">Action</th><th scope="col">Reviewer</th><th scope="col">Reason</th></tr></thead>
+        <tbody id="holdBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const EVAL_DATA = {"schema_version": "somatic-qc-eval-v1.0.0", "research_use_only": true, "ruleset_version": "1.0.0", "baseline_window_n": 5, "enabled_rules": ["1_3s", "2_2s", "4_1s", "8_x", "R_4s"], "metrics": {"pos_control_recovery": {"label": "Positive-Control Variant Recovery (SEQC2 Recall)", "unit": "fraction", "direction": "low_is_bad", "baseline_window_n": 5, "baseline_mean": 0.8281, "baseline_sd": 0.0863, "points": [{"run_id": "RUN_SEQC2_EA_1", "run_date": "2026-11-01", "is_synthetic": false, "value": 0.8947, "z": 0.772, "in_baseline": true}, {"run_id": "RUN_SEQC2_IL_1", "run_date": "2026-11-08", "is_synthetic": false, "value": 0.9123, "z": 0.976, "in_baseline": true}, {"run_id": "RUN_SEQC2_NC_1", "run_date": "2026-11-15", "is_synthetic": false, "value": 0.8596, "z": 0.365, "in_baseline": true}, {"run_id": "RUN_SEQC2_FD_1", "run_date": "2026-11-22", "is_synthetic": false, "value": 0.7544, "z": -0.854, "in_baseline": true}, {"run_id": "RUN_SEQC2_LL_1", "run_date": "2026-11-29", "is_synthetic": false, "value": 0.7193, "z": -1.26, "in_baseline": true}, {"run_id": "RUN_SYN_06_CTRL", "run_date": "2026-12-06", "is_synthetic": true, "value": 0.86, "z": 0.37, "in_baseline": false}, {"run_id": "RUN_SYN_07_DRIFT1", "run_date": "2026-12-10", "is_synthetic": true, "value": 0.72, "z": -1.252, "in_baseline": false}, {"run_id": "RUN_SYN_08_DRIFT2", "run_date": "2026-12-14", "is_synthetic": true, "value": 0.71, "z": -1.368, "in_baseline": false}, {"run_id": "RUN_SYN_09_DRIFT3", "run_date": "2026-12-18", "is_synthetic": true, "value": 0.7, "z": -1.484, "in_baseline": false}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "run_date": "2026-12-22", "is_synthetic": true, "value": 0.69, "z": -1.6, "in_baseline": false}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "run_date": "2026-12-28", "is_synthetic": true, "value": 0.42, "z": -4.729, "in_baseline": false}]}, "mean_depth_tumor": {"label": "Mean Target Depth (chr17 WES)", "unit": "x", "direction": "low_is_bad", "baseline_window_n": 5, "baseline_mean": 84.022, "baseline_sd": 44.0795, "points": [{"run_id": "RUN_SEQC2_EA_1", "run_date": "2026-11-01", "is_synthetic": false, "value": 149.13, "z": 1.477, "in_baseline": true}, {"run_id": "RUN_SEQC2_IL_1", "run_date": "2026-11-08", "is_synthetic": false, "value": 107.31, "z": 0.528, "in_baseline": true}, {"run_id": "RUN_SEQC2_NC_1", "run_date": "2026-11-15", "is_synthetic": false, "value": 70.36, "z": -0.31, "in_baseline": true}, {"run_id": "RUN_SEQC2_FD_1", "run_date": "2026-11-22", "is_synthetic": false, "value": 49.04, "z": -0.794, "in_baseline": true}, {"run_id": "RUN_SEQC2_LL_1", "run_date": "2026-11-29", "is_synthetic": false, "value": 44.27, "z": -0.902, "in_baseline": true}, {"run_id": "RUN_SYN_06_CTRL", "run_date": "2026-12-06", "is_synthetic": true, "value": 78.0, "z": -0.137, "in_baseline": false}, {"run_id": "RUN_SYN_07_DRIFT1", "run_date": "2026-12-10", "is_synthetic": true, "value": 74.0, "z": -0.227, "in_baseline": false}, {"run_id": "RUN_SYN_08_DRIFT2", "run_date": "2026-12-14", "is_synthetic": true, "value": 72.0, "z": -0.273, "in_baseline": false}, {"run_id": "RUN_SYN_09_DRIFT3", "run_date": "2026-12-18", "is_synthetic": true, "value": 70.0, "z": -0.318, "in_baseline": false}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "run_date": "2026-12-22", "is_synthetic": true, "value": 68.0, "z": -0.363, "in_baseline": false}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "run_date": "2026-12-28", "is_synthetic": true, "value": 18.0, "z": -1.498, "in_baseline": false}]}, "duplication_rate": {"label": "Duplication Rate", "unit": "fraction", "direction": "high_is_bad", "baseline_window_n": 5, "baseline_mean": 0.2363, "baseline_sd": 0.1448, "points": [{"run_id": "RUN_SEQC2_EA_1", "run_date": "2026-11-01", "is_synthetic": false, "value": 0.2231, "z": -0.091, "in_baseline": true}, {"run_id": "RUN_SEQC2_IL_1", "run_date": "2026-11-08", "is_synthetic": false, "value": 0.4415, "z": 1.417, "in_baseline": true}, {"run_id": "RUN_SEQC2_NC_1", "run_date": "2026-11-15", "is_synthetic": false, "value": 0.0332, "z": -1.403, "in_baseline": true}, {"run_id": "RUN_SEQC2_FD_1", "run_date": "2026-11-22", "is_synthetic": false, "value": 0.2302, "z": -0.042, "in_baseline": true}, {"run_id": "RUN_SEQC2_LL_1", "run_date": "2026-11-29", "is_synthetic": false, "value": 0.2535, "z": 0.119, "in_baseline": true}, {"run_id": "RUN_SYN_06_CTRL", "run_date": "2026-12-06", "is_synthetic": true, "value": 0.16, "z": -0.527, "in_baseline": false}, {"run_id": "RUN_SYN_07_DRIFT1", "run_date": "2026-12-10", "is_synthetic": true, "value": 0.17, "z": -0.458, "in_baseline": false}, {"run_id": "RUN_SYN_08_DRIFT2", "run_date": "2026-12-14", "is_synthetic": true, "value": 0.18, "z": -0.389, "in_baseline": false}, {"run_id": "RUN_SYN_09_DRIFT3", "run_date": "2026-12-18", "is_synthetic": true, "value": 0.42, "z": 1.269, "in_baseline": false}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "run_date": "2026-12-22", "is_synthetic": true, "value": 0.45, "z": 1.476, "in_baseline": false}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "run_date": "2026-12-28", "is_synthetic": true, "value": 0.05, "z": -1.287, "in_baseline": false}]}, "pos_control_vaf_bias": {"label": "Positive-Control Mean VAF Bias (Measured - Truth)", "unit": "delta_vaf", "direction": "two_sided", "baseline_window_n": 5, "baseline_mean": -0.0036, "baseline_sd": 0.0085, "points": [{"run_id": "RUN_SEQC2_EA_1", "run_date": "2026-11-01", "is_synthetic": false, "value": 0.0018, "z": 0.632, "in_baseline": true}, {"run_id": "RUN_SEQC2_IL_1", "run_date": "2026-11-08", "is_synthetic": false, "value": 0.0035, "z": 0.832, "in_baseline": true}, {"run_id": "RUN_SEQC2_NC_1", "run_date": "2026-11-15", "is_synthetic": false, "value": 0.0022, "z": 0.679, "in_baseline": true}, {"run_id": "RUN_SEQC2_FD_1", "run_date": "2026-11-22", "is_synthetic": false, "value": -0.0103, "z": -0.794, "in_baseline": true}, {"run_id": "RUN_SEQC2_LL_1", "run_date": "2026-11-29", "is_synthetic": false, "value": -0.015, "z": -1.348, "in_baseline": true}, {"run_id": "RUN_SYN_06_CTRL", "run_date": "2026-12-06", "is_synthetic": true, "value": 0.005, "z": 1.009, "in_baseline": false}, {"run_id": "RUN_SYN_07_DRIFT1", "run_date": "2026-12-10", "is_synthetic": true, "value": -0.025, "z": -2.527, "in_baseline": false}, {"run_id": "RUN_SYN_08_DRIFT2", "run_date": "2026-12-14", "is_synthetic": true, "value": -0.028, "z": -2.88, "in_baseline": false}, {"run_id": "RUN_SYN_09_DRIFT3", "run_date": "2026-12-18", "is_synthetic": true, "value": -0.03, "z": -3.116, "in_baseline": false}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "run_date": "2026-12-22", "is_synthetic": true, "value": -0.032, "z": -3.351, "in_baseline": false}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "run_date": "2026-12-28", "is_synthetic": true, "value": -0.085, "z": -9.597, "in_baseline": false}]}, "neg_control_signal": {"label": "Negative-Control Background Signal (FP/Mb)", "unit": "fp_per_mb", "direction": "high_is_bad", "baseline_window_n": 5, "baseline_mean": 0.941, "baseline_sd": 1.0978, "points": [{"run_id": "RUN_SEQC2_EA_1", "run_date": "2026-11-01", "is_synthetic": false, "value": 0.409, "z": -0.485, "in_baseline": true}, {"run_id": "RUN_SEQC2_IL_1", "run_date": "2026-11-08", "is_synthetic": false, "value": 0.409, "z": -0.485, "in_baseline": true}, {"run_id": "RUN_SEQC2_NC_1", "run_date": "2026-11-15", "is_synthetic": false, "value": 0.205, "z": -0.67, "in_baseline": true}, {"run_id": "RUN_SEQC2_FD_1", "run_date": "2026-11-22", "is_synthetic": false, "value": 0.818, "z": -0.112, "in_baseline": true}, {"run_id": "RUN_SEQC2_LL_1", "run_date": "2026-11-29", "is_synthetic": false, "value": 2.864, "z": 1.752, "in_baseline": true}, {"run_id": "RUN_SYN_06_CTRL", "run_date": "2026-12-06", "is_synthetic": true, "value": 0.61, "z": -0.302, "in_baseline": false}, {"run_id": "RUN_SYN_07_DRIFT1", "run_date": "2026-12-10", "is_synthetic": true, "value": 0.82, "z": -0.11, "in_baseline": false}, {"run_id": "RUN_SYN_08_DRIFT2", "run_date": "2026-12-14", "is_synthetic": true, "value": 0.9, "z": -0.037, "in_baseline": false}, {"run_id": "RUN_SYN_09_DRIFT3", "run_date": "2026-12-18", "is_synthetic": true, "value": 1.1, "z": 0.145, "in_baseline": false}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "run_date": "2026-12-22", "is_synthetic": true, "value": 1.25, "z": 0.281, "in_baseline": false}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "run_date": "2026-12-28", "is_synthetic": true, "value": 5.8, "z": 4.426, "in_baseline": false}]}}, "runs": [{"run_id": "RUN_SEQC2_EA_1", "run_date": "2026-11-01", "source_center": "EA", "is_synthetic": false, "synthetic_scenario": null, "reagent_lot": null, "operator": null, "metrics": {"pos_control_recovery": 0.8947, "mean_depth_tumor": 149.13, "duplication_rate": 0.2231, "pos_control_vaf_bias": 0.0018, "neg_control_signal": 0.409}, "in_baseline": true, "qc_status": "PASS", "triggered_rules": [], "alert_count": 0}, {"run_id": "RUN_SEQC2_IL_1", "run_date": "2026-11-08", "source_center": "IL", "is_synthetic": false, "synthetic_scenario": null, "reagent_lot": null, "operator": null, "metrics": {"pos_control_recovery": 0.9123, "mean_depth_tumor": 107.31, "duplication_rate": 0.4415, "pos_control_vaf_bias": 0.0035, "neg_control_signal": 0.409}, "in_baseline": true, "qc_status": "PASS", "triggered_rules": [], "alert_count": 0}, {"run_id": "RUN_SEQC2_NC_1", "run_date": "2026-11-15", "source_center": "NC", "is_synthetic": false, "synthetic_scenario": null, "reagent_lot": null, "operator": null, "metrics": {"pos_control_recovery": 0.8596, "mean_depth_tumor": 70.36, "duplication_rate": 0.0332, "pos_control_vaf_bias": 0.0022, "neg_control_signal": 0.205}, "in_baseline": true, "qc_status": "PASS", "triggered_rules": [], "alert_count": 0}, {"run_id": "RUN_SEQC2_FD_1", "run_date": "2026-11-22", "source_center": "FD", "is_synthetic": false, "synthetic_scenario": null, "reagent_lot": null, "operator": null, "metrics": {"pos_control_recovery": 0.7544, "mean_depth_tumor": 49.04, "duplication_rate": 0.2302, "pos_control_vaf_bias": -0.0103, "neg_control_signal": 0.818}, "in_baseline": true, "qc_status": "PASS", "triggered_rules": [], "alert_count": 0}, {"run_id": "RUN_SEQC2_LL_1", "run_date": "2026-11-29", "source_center": "LL", "is_synthetic": false, "synthetic_scenario": null, "reagent_lot": null, "operator": null, "metrics": {"pos_control_recovery": 0.7193, "mean_depth_tumor": 44.27, "duplication_rate": 0.2535, "pos_control_vaf_bias": -0.015, "neg_control_signal": 2.864}, "in_baseline": true, "qc_status": "PASS", "triggered_rules": [], "alert_count": 0}, {"run_id": "RUN_SYN_06_CTRL", "run_date": "2026-12-06", "source_center": "SYNTHETIC", "is_synthetic": true, "synthetic_scenario": "In-control synthetic run", "reagent_lot": "SYN-LOT-A1 [SYNTHETIC]", "operator": "SYN-OP-01 [SYNTHETIC]", "metrics": {"pos_control_recovery": 0.86, "mean_depth_tumor": 78.0, "duplication_rate": 0.16, "pos_control_vaf_bias": 0.005, "neg_control_signal": 0.61}, "in_baseline": false, "qc_status": "PASS", "triggered_rules": [], "alert_count": 0}, {"run_id": "RUN_SYN_07_DRIFT1", "run_date": "2026-12-10", "source_center": "SYNTHETIC", "is_synthetic": true, "synthetic_scenario": "Seeded 4_1s reagent-lot drift (point 1/4)", "reagent_lot": "SYN-LOT-B2 [SYNTHETIC]", "operator": "SYN-OP-02 [SYNTHETIC]", "metrics": {"pos_control_recovery": 0.72, "mean_depth_tumor": 74.0, "duplication_rate": 0.17, "pos_control_vaf_bias": -0.025, "neg_control_signal": 0.82}, "in_baseline": false, "qc_status": "PASS", "triggered_rules": [], "alert_count": 0}, {"run_id": "RUN_SYN_08_DRIFT2", "run_date": "2026-12-14", "source_center": "SYNTHETIC", "is_synthetic": true, "synthetic_scenario": "Seeded 4_1s reagent-lot drift (point 2/4)", "reagent_lot": "SYN-LOT-B2 [SYNTHETIC]", "operator": "SYN-OP-02 [SYNTHETIC]", "metrics": {"pos_control_recovery": 0.71, "mean_depth_tumor": 72.0, "duplication_rate": 0.18, "pos_control_vaf_bias": -0.028, "neg_control_signal": 0.9}, "in_baseline": false, "qc_status": "FAIL", "triggered_rules": ["2_2s"], "alert_count": 1}, {"run_id": "RUN_SYN_09_DRIFT3", "run_date": "2026-12-18", "source_center": "SYNTHETIC", "is_synthetic": true, "synthetic_scenario": "Seeded 4_1s reagent-lot drift (point 3/4) + 2_2s dup spike (1/2)", "reagent_lot": "SYN-LOT-B2 [SYNTHETIC]", "operator": "SYN-OP-02 [SYNTHETIC]", "metrics": {"pos_control_recovery": 0.7, "mean_depth_tumor": 70.0, "duplication_rate": 0.42, "pos_control_vaf_bias": -0.03, "neg_control_signal": 1.1}, "in_baseline": false, "qc_status": "FAIL", "triggered_rules": ["1_3s", "2_2s"], "alert_count": 2}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "run_date": "2026-12-22", "source_center": "SYNTHETIC", "is_synthetic": true, "synthetic_scenario": "Seeded 4_1s drift (4/4) + 2_2s duplication spike (2/2)", "reagent_lot": "SYN-LOT-B2 [SYNTHETIC]", "operator": "SYN-OP-02 [SYNTHETIC]", "metrics": {"pos_control_recovery": 0.69, "mean_depth_tumor": 68.0, "duplication_rate": 0.45, "pos_control_vaf_bias": -0.032, "neg_control_signal": 1.25}, "in_baseline": false, "qc_status": "FAIL", "triggered_rules": ["1_3s", "2_2s", "4_1s", "8_x"], "alert_count": 5}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "run_date": "2026-12-28", "source_center": "SYNTHETIC", "is_synthetic": true, "synthetic_scenario": "Seeded 1_3s capture failure & R_4s range jump", "reagent_lot": "SYN-LOT-C3 [SYNTHETIC]", "operator": "SYN-OP-01 [SYNTHETIC]", "metrics": {"pos_control_recovery": 0.42, "mean_depth_tumor": 18.0, "duplication_rate": 0.05, "pos_control_vaf_bias": -0.085, "neg_control_signal": 5.8}, "in_baseline": false, "qc_status": "FAIL", "triggered_rules": ["1_3s", "2_2s", "4_1s", "8_x", "R_4s"], "alert_count": 9}], "alerts": [{"run_id": "RUN_SYN_10_DRIFT4_2_2S", "metric": "pos_control_recovery", "rule_id": "4_1s", "severity": "WARN", "z_score": -1.6, "detail": "4 consecutive runs beyond +/-1.0 SD on same side"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "pos_control_recovery", "rule_id": "1_3s", "severity": "REJECT", "z_score": -4.729, "detail": "|z|=4.73 > 3.0"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "pos_control_recovery", "rule_id": "4_1s", "severity": "WARN", "z_score": -4.729, "detail": "4 consecutive runs beyond +/-1.0 SD on same side"}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "metric": "mean_depth_tumor", "rule_id": "8_x", "severity": "WARN", "z_score": -0.363, "detail": "8 consecutive runs on same side of mean"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "mean_depth_tumor", "rule_id": "8_x", "severity": "WARN", "z_score": -1.498, "detail": "8 consecutive runs on same side of mean"}, {"run_id": "RUN_SYN_08_DRIFT2", "metric": "pos_control_vaf_bias", "rule_id": "2_2s", "severity": "REJECT", "z_score": -2.88, "detail": "2 consecutive runs beyond +/-2.0 SD (-2.53, -2.88)"}, {"run_id": "RUN_SYN_09_DRIFT3", "metric": "pos_control_vaf_bias", "rule_id": "1_3s", "severity": "REJECT", "z_score": -3.116, "detail": "|z|=3.12 > 3.0"}, {"run_id": "RUN_SYN_09_DRIFT3", "metric": "pos_control_vaf_bias", "rule_id": "2_2s", "severity": "REJECT", "z_score": -3.116, "detail": "2 consecutive runs beyond +/-2.0 SD (-2.88, -3.12)"}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "metric": "pos_control_vaf_bias", "rule_id": "1_3s", "severity": "REJECT", "z_score": -3.351, "detail": "|z|=3.35 > 3.0"}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "metric": "pos_control_vaf_bias", "rule_id": "2_2s", "severity": "REJECT", "z_score": -3.351, "detail": "2 consecutive runs beyond +/-2.0 SD (-3.12, -3.35)"}, {"run_id": "RUN_SYN_10_DRIFT4_2_2S", "metric": "pos_control_vaf_bias", "rule_id": "4_1s", "severity": "WARN", "z_score": -3.351, "detail": "4 consecutive runs beyond +/-1.0 SD on same side"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "pos_control_vaf_bias", "rule_id": "1_3s", "severity": "REJECT", "z_score": -9.597, "detail": "|z|=9.60 > 3.0"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "pos_control_vaf_bias", "rule_id": "2_2s", "severity": "REJECT", "z_score": -9.597, "detail": "2 consecutive runs beyond +/-2.0 SD (-3.35, -9.60)"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "pos_control_vaf_bias", "rule_id": "R_4s", "severity": "REJECT", "z_score": -9.597, "detail": "consecutive range 6.25 SD > 4.0 SD"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "pos_control_vaf_bias", "rule_id": "4_1s", "severity": "WARN", "z_score": -9.597, "detail": "4 consecutive runs beyond +/-1.0 SD on same side"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "neg_control_signal", "rule_id": "1_3s", "severity": "REJECT", "z_score": 4.426, "detail": "|z|=4.43 > 3.0"}, {"run_id": "RUN_SYN_11_1_3S_CRASH", "metric": "neg_control_signal", "rule_id": "R_4s", "severity": "REJECT", "z_score": 4.426, "detail": "consecutive range 4.15 SD > 4.0 SD"}]};
+    const INITIAL_HOLDS = [{"timestamp_utc": "2027-01-02T07:46:04Z", "run_id": "RUN_SYN_11_1_3S_CRASH", "action": "HOLD_RUN", "reviewer": "director_mn", "reason": "Synthetic 1_3s capture failure and R_4s jump; holding batch pending root-cause review"}];
+    let holds = [...INITIAL_HOLDS];
+
+    const metricSel = document.getElementById("metricSelect");
+    Object.entries(EVAL_DATA.metrics).forEach(([k, m]) => {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = m.label;
+      metricSel.appendChild(opt);
+    });
+
+    function renderChart(metricKey) {
+      const m = EVAL_DATA.metrics[metricKey];
+      document.getElementById("metricStats").textContent =
+        `Baseline Mean = ${m.baseline_mean} | SD = ${m.baseline_sd} (${m.unit})`;
+
+      const W = 980, H = 310, ml = 68, mr = 30, mt = 24, mb = 64;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const pts = m.points;
+      const zMin = -4.5, zMax = 4.5;
+      const sx = (i) => ml + (pts.length > 1 ? (i / (pts.length - 1)) * pw : pw / 2);
+      const sy = (z) => mt + ((zMax - Math.max(zMin, Math.min(zMax, z))) / (zMax - zMin)) * ph;
+
+      const baseEndX = sx(Math.max(0, m.baseline_window_n - 1)) + (pw / Math.max(1, pts.length - 1)) * 0.5;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<rect x="${ml}" y="${mt}" width="${Math.min(pw, baseEndX - ml)}" height="${ph}" fill="#f1f5f9"/>`;
+
+      [[-3, "#dc2626", "3,3"], [-2, "#d97706", "4,4"], [-1, "#94a3b8", "2,4"], [0, "#0f172a", ""], [1, "#94a3b8", "2,4"], [2, "#d97706", "4,4"], [3, "#dc2626", "3,3"]].forEach(([z, col, dash]) => {
+        const y = sy(z);
+        svg += `<line x1="${ml}" y1="${y}" x2="${W-mr}" y2="${y}" stroke="${col}" stroke-width="${z===0?1.6:1}" ${dash?`stroke-dasharray="${dash}"`:""}/>`;
+        svg += `<text x="${ml-8}" y="${y+4}" text-anchor="end" font-size="11" fill="${col}">${z>0?"+":""}${z} SD</text>`;
+      });
+
+      const poly = pts.map((p, i) => `${sx(i).toFixed(1)},${sy(p.z).toFixed(1)}`).join(" ");
+      svg += `<polyline fill="none" stroke="#0f766e" stroke-width="2" points="${poly}"/>`;
+
+      pts.forEach((p, i) => {
+        const x = sx(i), y = sy(p.z);
+        const col = Math.abs(p.z) > 3 ? "#dc2626" : (Math.abs(p.z) > 2 ? "#d97706" : "#0f766e");
+        if (p.is_synthetic) {
+          svg += `<polygon points="${x},${y-6} ${x+6},${y} ${x},${y+6} ${x-6},${y}" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${p.run_id} [SYNTHETIC]: val=${p.value}, z=${p.z}</title></polygon>`;
+        } else {
+          svg += `<circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${p.run_id} (REAL): val=${p.value}, z=${p.z}</title></circle>`;
+        }
+        svg += `<text x="${x}" y="${H-mb+16}" text-anchor="end" font-size="10" fill="#334155" transform="rotate(-28 ${x} ${H-mb+16})">${p.run_id.replace("RUN_", "")}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("chartContainer").innerHTML = svg;
+    }
+
+    metricSel.addEventListener("change", () => renderChart(metricSel.value));
+    renderChart(metricSel.value);
+
+    // Alerts table
+    document.getElementById("alertCount").textContent = EVAL_DATA.alerts.length;
+    document.getElementById("alertBody").innerHTML = EVAL_DATA.alerts.map(a => `
+      <tr>
+        <td><strong>${a.run_id}</strong></td><td>${a.metric}</td><td><strong>${a.rule_id}</strong></td>
+        <td><span class="badge ${a.severity==='REJECT'?'b-fail':'b-warn'}">${a.severity==='REJECT'?'&#10007;':'&#9888;'} ${a.severity}</span></td>
+        <td>${a.z_score}</td><td>${a.detail}</td>
+      </tr>`).join("");
+
+    // Runs table & Hold selector
+    const holdSel = document.getElementById("holdRunId");
+    document.getElementById("runBody").innerHTML = EVAL_DATA.runs.map(r => {
+      const opt = document.createElement("option");
+      opt.value = r.run_id;
+      opt.textContent = r.run_id + (r.is_synthetic ? " [SYNTHETIC]" : " (REAL)");
+      holdSel.appendChild(opt);
+      const stCls = r.qc_status === "PASS" ? "b-pass" : (r.qc_status === "WARN" ? "b-warn" : "b-fail");
+      const stSym = r.qc_status === "PASS" ? "&#10003;" : (r.qc_status === "WARN" ? "&#9888;" : "&#10007;");
+      const orig = r.is_synthetic
+        ? `<span class="badge b-syn">SYNTHETIC</span>`
+        : `<span class="badge b-real">REAL SEQC2 (${r.source_center})</span>`;
+      const cov = r.is_synthetic ? `${r.reagent_lot} / ${r.operator}` : "N/A (public SEQC2)";
+      return `<tr>
+        <td><strong>${r.run_id}</strong></td><td>${r.run_date}</td><td>${orig}</td>
+        <td><span class="badge ${stCls}">${stSym} ${r.qc_status}</span></td>
+        <td>${r.triggered_rules.join(", ") || "None"}</td>
+        <td>${r.metrics.pos_control_recovery}</td><td>${r.metrics.mean_depth_tumor}&times;</td><td>${r.metrics.duplication_rate}</td>
+        <td>${cov}</td>
+      </tr>`;
+    }).join("");
+
+    function renderHolds() {
+      document.getElementById("holdBody").innerHTML = holds.map(h => `
+        <tr><td>${h.timestamp_utc}</td><td><strong>${h.run_id}</strong></td><td><span class="badge b-fail">&#10007; ${h.action}</span></td><td>${h.reviewer}</td><td>${h.reason}</td></tr>
+      `).join("");
+    }
+    renderHolds();
+
+    document.getElementById("holdForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      holds.push({
+        timestamp_utc: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
+        run_id: holdSel.value,
+        action: "HOLD_RUN",
+        reviewer: document.getElementById("holdReviewer").value.trim(),
+        reason: document.getElementById("holdReason").value.trim()
+      });
+      renderHolds();
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

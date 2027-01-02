@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="640" height="400" fill="#ffffff"/>
+  <text x="320.0" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Held-Out SEQC2 chr17 WES Precision-Recall Curve (TLOD Sweep, RUO)</text>
+  <line x1="70" y1="345.0" x2="610" y2="345.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="60" y="349.0" text-anchor="end" font-size="11" fill="#475569">0.00</text><line x1="70.0" y1="45" x2="70.0" y2="345" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="70.0" y="363" text-anchor="middle" font-size="11" fill="#475569">0.00</text><line x1="70" y1="270.0" x2="610" y2="270.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="60" y="274.0" text-anchor="end" font-size="11" fill="#475569">0.25</text><line x1="205.0" y1="45" x2="205.0" y2="345" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="205.0" y="363" text-anchor="middle" font-size="11" fill="#475569">0.25</text><line x1="70" y1="195.0" x2="610" y2="195.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="60" y="199.0" text-anchor="end" font-size="11" fill="#475569">0.50</text><line x1="340.0" y1="45" x2="340.0" y2="345" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="340.0" y="363" text-anchor="middle" font-size="11" fill="#475569">0.50</text><line x1="70" y1="120.0" x2="610" y2="120.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="60" y="124.0" text-anchor="end" font-size="11" fill="#475569">0.75</text><line x1="475.0" y1="45" x2="475.0" y2="345" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="475.0" y="363" text-anchor="middle" font-size="11" fill="#475569">0.75</text><line x1="70" y1="45.0" x2="610" y2="45.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="60" y="49.0" text-anchor="end" font-size="11" fill="#475569">1.00</text><line x1="610.0" y1="45" x2="610.0" y2="345" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="610.0" y="363" text-anchor="middle" font-size="11" fill="#475569">1.00</text>
+  <line x1="70" y1="345" x2="610" y2="345" stroke="#334155" stroke-width="1.5"/>
+  <line x1="70" y1="45" x2="70" y2="345" stroke="#334155" stroke-width="1.5"/>
+  <polyline fill="none" stroke="#0d9488" stroke-width="2.5" points="567.4,284.5 567.4,284.5 555.5,244.7 550.8,219.7 536.6,191.5 522.4,166.5 498.7,126.1 472.6,105.6 432.4,87.1 366.0,65.2 276.1,55.0"/>
+  <circle cx="567.4" cy="284.5" r="3.5" fill="#0f766e"/>
+<circle cx="567.4" cy="284.5" r="3.5" fill="#0f766e"/>
+<circle cx="555.5" cy="244.7" r="3.5" fill="#0f766e"/>
+<circle cx="550.8" cy="219.7" r="3.5" fill="#0f766e"/>
+<circle cx="536.6" cy="191.5" r="3.5" fill="#0f766e"/>
+<circle cx="522.4" cy="166.5" r="3.5" fill="#0f766e"/>
+<circle cx="498.7" cy="126.1" r="3.5" fill="#0f766e"/>
+<circle cx="472.6" cy="105.6" r="3.5" fill="#0f766e"/>
+<circle cx="432.4" cy="87.1" r="3.5" fill="#0f766e"/>
+<circle cx="366.0" cy="65.2" r="3.5" fill="#0f766e"/>
+<circle cx="276.1" cy="55.0" r="3.5" fill="#0f766e"/>
+  <text x="340.0" y="386" text-anchor="middle" font-size="12" fill="#1e293b">Recall (Sensitivity)</text>
+  <text x="20" y="195.0" text-anchor="middle" font-size="12" fill="#1e293b" transform="rotate(-90 20 195.0)">Precision (VAF &gt; 5% FP rule)</text>
+</svg>

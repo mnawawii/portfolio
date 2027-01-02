@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { withBase } from '../../utils/helpers';
+import somaticMetrics from '../../data/somaticMetrics.generated.json';
+
+const projectsHomeHref = `${withBase('/')}#projects`;
+const reportHref = withBase('previews/somatic-oncology/case_report_example.html');
+const dashboardHref = withBase('previews/somatic-oncology/qc_monitor_dashboard.html');
+
+const figPr = withBase('previews/somatic-oncology/pr_curve.svg');
+const figAblation = withBase('previews/somatic-oncology/filter_ablation.svg');
+const figVaf = withBase('previews/somatic-oncology/vaf_stratified_recall.svg');
+const figLod = withBase('previews/somatic-oncology/lod_purity_curve.svg');
+const figCaller = withBase('previews/somatic-oncology/caller_comparison.svg');
+
+const pooled = somaticMetrics.phase3_held_out_pooled;
+const perCenter = somaticMetrics.phase3_per_center;
+const lodVaf = somaticMetrics.phase4_lod_by_effective_vaf;
+const lodDepth = somaticMetrics.phase4_lod_depth;
+const configs = somaticMetrics.phase4_config_comparison;
+
+const seriesNodes = [
+  { id: 'contracts', step: '00', name: 'onco-contracts', role: 'JSON Schemas, Vocabularies & Validators', href: '#architecture' },
+  { id: 'calling', step: 'P1', name: 'nf-somatic-calling', role: 'Nextflow DSL2 Mutect2 + Strelka2 + QC Gate', href: '#calling' },
+  { id: 'benchmark', step: 'P2', name: 'somatic-benchmark', role: 'SEQC2 v1.2.1 Accuracy, LoD & Ablation', href: '#benchmark' },
+  { id: 'tiering', step: 'P3', name: 'variant-tiering', role: 'AMP/ASCO/CAP-Inspired YAML Rules & Review Log', href: '#tiering' },
+  { id: 'report', step: 'P4', name: 'somatic-report', role: 'Manifest-Only Print/PDF Case & Batch Reports', href: reportHref },
+  { id: 'monitor', step: 'P5', name: 'ngs-run-qc-monitor', role: 'Levey-Jennings Westgard Dashboard & LIMS Exchange', href: dashboardHref },
+];
+---
+
+<BaseLayout
+  title="Somatic Oncology Genomics Series — Muhamad Nawawi"
+  description="Six-repository somatic oncology genomics portfolio built on public SEQC2 HCC1395/HCC1395BL data (Research Use Only)."
+>
+  <Navbar />
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+    <div>
+      <a href={projectsHomeHref} class="text-sm font-medium text-teal-700 hover:underline">&larr; Back to Projects</a>
+    </div>
+
+    <div class="rounded-lg border-2 border-red-700 bg-red-50 p-4 text-sm text-red-900" role="alert">
+      <strong>Research Use Only (RUO) &amp; Biological Limitations:</strong> Every repository in this series uses exclusively public cell-line data (SEQC2 HCC1395 / HCC1395BL) and synthetic negative controls. None is a validated clinical diagnostic tool, none claims AMP/ASCO/CAP guideline compliance, and none recommends treatment. Cell-line data (~100% purity, high TMB) does not represent clinical FFPE biopsies, and in-silico BAM dilution is not a physical mixture.
+    </div>
+
+    <header class="space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-teal-700">Connected Clinical-Style Research Portfolio</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+        Somatic Oncology Genomics Series
+      </h1>
+      <p class="text-base text-slate-700 max-w-3xl">
+        One connected workflow across six repositories: Tumor/normal FASTQ &rarr; QC-gated somatic calling &rarr; SEQC2 v1.2.1 accuracy &amp; LoD benchmarking &rarr; transparent YAML variant tiering &rarr; manifest-only HTML/PDF report &rarr; Levey-Jennings run QC monitoring &rarr; file-based LIMS-Target exchange. All numbers below are rendered directly from committed <code>somaticMetrics.generated.json</code>.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href={reportHref} class="inline-flex items-center rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Open Sample Case Report (HTML)</a>
+        <a href={dashboardHref} class="inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">Open Run QC Monitor Dashboard</a>
+      </div>
+    </header>
+
+    <section id="architecture" class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">1. Series Overview (Clickable Nodes)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {seriesNodes.map((n) => (
+          <a href={n.href} class="block rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-teal-600 transition">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700">{n.step}</div>
+            <div class="mt-1 font-semibold text-slate-900">{n.name}</div>
+            <div class="mt-1 text-sm text-slate-600">{n.role}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="benchmark" class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900">2. SEQC2 v1.2.1 Held-Out Accuracy ({somaticMetrics.truth_set})</h2>
+      <p class="text-sm text-slate-700">
+        Scope: <code>{somaticMetrics.evaluation_region}</code>. Tuning center <code>FD_1</code> was committed separately prior to evaluation; final metrics below pool the four held-out centers (<code>EA_1</code>, <code>IL_1</code>, <code>NC_1</code>, <code>LL_1</code>) via <code>rtg vcfeval 3.13</code> with the Fang et al. (2021) &gt;5% VAF novel-call FP rule.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs uppercase text-slate-500 font-semibold">Held-Out Recall</div>
+          <div class="text-2xl font-bold text-slate-900">{(pooled.recall * 100).toFixed(2)}%</div>
+          <div class="text-xs text-slate-600">95% CI: {(pooled.recall_ci95[0] * 100).toFixed(1)}–{(pooled.recall_ci95[1] * 100).toFixed(1)}%</div>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs uppercase text-slate-500 font-semibold">Held-Out Precision</div>
+          <div class="text-2xl font-bold text-slate-900">{(pooled.precision * 100).toFixed(2)}%</div>
+          <div class="text-xs text-slate-600">95% CI: {(pooled.precision_ci95[0] * 100).toFixed(1)}–{(pooled.precision_ci95[1] * 100).toFixed(1)}%</div>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs uppercase text-slate-500 font-semibold">Held-Out F1</div>
+          <div class="text-2xl font-bold text-slate-900">{(pooled.f1 * 100).toFixed(2)}%</div>
+          <div class="text-xs text-slate-600">TP={pooled.tp}, FP={pooled.fp}, FN={pooled.fn}</div>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs uppercase text-slate-500 font-semibold">Dilution Seed</div>
+          <div class="text-2xl font-bold text-slate-900">SEED={somaticMetrics.phase4_dilution_seed}</div>
+          <div class="text-xs text-slate-600">Base: {somaticMetrics.phase4_base_pair}</div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full border border-slate-200 text-sm">
+          <thead class="bg-slate-100">
+            <tr>
+              <th scope="col" class="px-3 py-2 text-left border-b">Split</th>
+              <th scope="col" class="px-3 py-2 text-left border-b">Pair / Center</th>
+              <th scope="col" class="px-3 py-2 text-right border-b">TP / FP / FN</th>
+              <th scope="col" class="px-3 py-2 text-right border-b">Recall</th>
+              <th scope="col" class="px-3 py-2 text-right border-b">Precision</th>
+              <th scope="col" class="px-3 py-2 text-right border-b">F1</th>
+            </tr>
+          </thead>
+          <tbody>
+            {perCenter.map((c) => (
+              <tr class="border-b">
+                <td class="px-3 py-2 font-mono text-xs">{c.split}</td>
+                <td class="px-3 py-2 font-medium">{c.pair_id}</td>
+                <td class="px-3 py-2 text-right">{c.tp} / {c.fp} / {c.fn}</td>
+                <td class="px-3 py-2 text-right">{(c.recall * 100).toFixed(2)}%</td>
+                <td class="px-3 py-2 text-right">{(c.precision * 100).toFixed(2)}%</td>
+                <td class="px-3 py-2 text-right font-semibold">{(c.f1 * 100).toFixed(2)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="rounded-lg border border-slate-200 bg-white p-3">
+          <img src={figPr} alt="Precision-Recall curve on held-out SEQC2 chr17 WES" class="w-full h-auto" />
+          <figcaption class="mt-2 text-xs text-slate-600">Held-out TLOD Precision–Recall curve (4 centers).</figcaption>
+        </figure>
+        <figure class="rounded-lg border border-slate-200 bg-white p-3">
+          <img src={figAblation} alt="Per-filter ablation chart showing recall and precision lift" class="w-full h-auto" />
+          <figcaption class="mt-2 text-xs text-slate-600">FilterMutectCalls ablation: precision rises from 20.15% raw to 91.04% PASS.</figcaption>
+        </figure>
+        <figure class="rounded-lg border border-slate-200 bg-white p-3">
+          <img src={figVaf} alt="VAF stratified sensitivity and precision bar chart" class="w-full h-auto" />
+          <figcaption class="mt-2 text-xs text-slate-600">Held-out accuracy stratified by truth VAF bin.</figcaption>
+        </figure>
+        <figure class="rounded-lg border border-slate-200 bg-white p-3">
+          <img src={figLod} alt="In-silico tumor purity dilution curve from 5 to 100 percent" class="w-full h-auto" />
+          <figcaption class="mt-2 text-xs text-slate-600">In-silico purity dilution on IL_1 (107.3× depth; not a physical mixture).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="calling" class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900">3. Limit of Detection &amp; Multi-Caller Trade-Offs (IL_1)</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="overflow-x-auto">
+          <h3 class="text-base font-semibold text-slate-800 mb-2">Effective VAF Sensitivity (SNVs @ 107.3&times;)</h3>
+          <table class="min-w-full border border-slate-200 text-sm">
+            <thead class="bg-slate-100">
+              <tr>
+                <th scope="col" class="px-3 py-2 text-left border-b">Effective VAF Bin</th>
+                <th scope="col" class="px-3 py-2 text-right border-b">TP / Truth</th>
+                <th scope="col" class="px-3 py-2 text-right border-b">Sensitivity</th>
+                <th scope="col" class="px-3 py-2 text-left border-b">In Scope?</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lodVaf.map((r) => (
+                <tr class="border-b">
+                  <td class="px-3 py-2">{r.effective_vaf_bin}</td>
+                  <td class="px-3 py-2 text-right">{r.tp} / {r.truth_snv_count}</td>
+                  <td class="px-3 py-2 text-right font-semibold">{(r.sensitivity * 100).toFixed(2)}%</td>
+                  <td class="px-3 py-2">{r.within_truth_set_vaf_scope ? 'Yes' : 'No (<5% scope)'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="overflow-x-auto">
+          <h3 class="text-base font-semibold text-slate-800 mb-2">Depth Downsampling (100% Purity)</h3>
+          <table class="min-w-full border border-slate-200 text-sm">
+            <thead class="bg-slate-100">
+              <tr>
+                <th scope="col" class="px-3 py-2 text-left border-b">Depth</th>
+                <th scope="col" class="px-3 py-2 text-right border-b">Recall</th>
+                <th scope="col" class="px-3 py-2 text-right border-b">Precision</th>
+                <th scope="col" class="px-3 py-2 text-right border-b">F1</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lodDepth.map((d) => (
+                <tr class="border-b">
+                  <td class="px-3 py-2">{d.measured_mean_depth_x}&times; ({d.downsample_pct}%)</td>
+                  <td class="px-3 py-2 text-right">{(d.recall * 100).toFixed(2)}%</td>
+                  <td class="px-3 py-2 text-right">{(d.precision * 100).toFixed(2)}%</td>
+                  <td class="px-3 py-2 text-right font-semibold">{(d.f1 * 100).toFixed(2)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <h3 class="text-base font-semibold text-slate-800 mb-2">Caller &amp; Filter Configuration Comparison</h3>
+        <table class="min-w-full border border-slate-200 text-sm">
+          <thead class="bg-slate-100">
+            <tr>
+              <th scope="col" class="px-3 py-2 text-left border-b">Configuration</th>
+              <th scope="col" class="px-3 py-2 text-right border-b">TP / FP / FN</th>
+              <th scope="col" class="px-3 py-2 text-right border-b">Recall</th>
+              <th scope="col" class="px-3 py-2 text-right border-b">Precision</th>
+              <th scope="col" class="px-3 py-2 text-right border-b">F1</th>
+            </tr>
+          </thead>
+          <tbody>
+            {configs.map((cfg) => (
+              <tr class="border-b">
+                <td class="px-3 py-2 font-medium">{cfg.configuration}</td>
+                <td class="px-3 py-2 text-right">{cfg.tp} / {cfg.fp} / {cfg.fn}</td>
+                <td class="px-3 py-2 text-right">{(cfg.recall * 100).toFixed(2)}%</td>
+                <td class="px-3 py-2 text-right">{(cfg.precision * 100).toFixed(2)}%</td>
+                <td class="px-3 py-2 text-right font-semibold">{(cfg.f1 * 100).toFixed(2)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="rounded-lg border border-slate-200 bg-white p-3 max-w-3xl">
+        <img src={figCaller} alt="Caller and filter configuration recall vs precision comparison" class="w-full h-auto" />
+        <figcaption class="mt-2 text-xs text-slate-600">Mutect2 ∩ Strelka2 intersection achieves the highest F1 (94.55%, 1 FP), while tumor-only without PoN/gnomAD yields 3,000 germline FPs.</figcaption>
+      </figure>
+    </section>
+
+    <section id="tiering" class="space-y-3">
+      <h2 class="text-2xl font-bold text-slate-900">4. Honest Limitations &amp; Traceability</h2>
+      <ul class="list-disc pl-6 space-y-1 text-sm text-slate-700">
+        {somaticMetrics.limitations.map((lim) => (
+          <li>{lim}</li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
